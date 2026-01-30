@@ -186,9 +186,9 @@ const EnterpriseSuiteScreen = () => {
   // Acesso liberado para testes (sem bloqueio por plano)
 
   return (
-    <div style={{ minHeight: '100vh', background: `linear-gradient(135deg, #0f2744 0%, ${colors.primary 100%)}` }}>
+    <div style={{ minHeight: '100vh', background: `linear-gradient(135deg, #0f2744 0%, ${colors.primary} 100%)` }}>
       <div style={{
-        background: `linear-gradient(135deg, ${colors.primary 0%, colors.primary 100%)}`,
+        background: `linear-gradient(135deg, ${colors.primary} 0%, ${colors.primary} 100%)`,
         padding: spacing.md,
         boxShadow: '0 4px 20px rgba(0,0,0,0.2)',
         marginBottom: '24px'

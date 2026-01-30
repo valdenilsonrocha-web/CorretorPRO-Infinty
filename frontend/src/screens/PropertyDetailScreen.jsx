@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
+import { colors, spacing, typography, shadows, borderRadius, transitions } from '../config/designSystem';
 
 // Mock de propriedades - em produção viria do localStorage ou API
 const MOCK_PROPERTIES = [
@@ -89,7 +90,7 @@ const PropertyDetailScreen = () => {
             style={{
               padding: '12px 24px',
               background: '#1a4d8f',
-              color: colors.surface,,
+              color: colors.surface,
               border: 'none',
               borderRadius,
               cursor: 'pointer',
@@ -168,7 +169,6 @@ const PropertyDetailScreen = () => {
   };
 
   // Aplica ordenação por importância (IA prioriza maiores estabelecimentos)
-import { colors, spacing, typography, shadows, borderRadius, transitions } from '../config/designSystem';
   const surroundings = {
     ...rawSurroundings,
     schools: sortByImportance(rawSurroundings.schools),
@@ -317,7 +317,7 @@ import { colors, spacing, typography, shadows, borderRadius, transitions } from 
                         top: '50%',
                         transform: 'translateY(-50%)',
                         background: 'rgba(0,0,0,0.6)',
-                        color: colors.surface,,
+                        color: colors.surface,
                         border: 'none',
                         borderRadius: '50%',
                         width: '35px',
@@ -336,7 +336,7 @@ import { colors, spacing, typography, shadows, borderRadius, transitions } from 
                         top: '50%',
                         transform: 'translateY(-50%)',
                         background: 'rgba(0,0,0,0.6)',
-                        color: colors.surface,,
+                        color: colors.surface,
                         border: 'none',
                         borderRadius: '50%',
                         width: '35px',
@@ -352,7 +352,7 @@ import { colors, spacing, typography, shadows, borderRadius, transitions } from 
                       bottom: '10px',
                       right: '10px',
                       background: 'rgba(0,0,0,0.7)',
-                      color: colors.surface,,
+                      color: colors.surface,
                       padding: '4px 12px',
                       borderRadius: '20px',
                       fontSize: '12px',
@@ -412,7 +412,7 @@ import { colors, spacing, typography, shadows, borderRadius, transitions } from 
                     right: '10px',
                     zIndex: 1000,
                     background: 'rgba(26, 77, 143, 0.95)',
-                    color: colors.surface,,
+                    color: colors.surface,
                     border: 'none',
                     padding: '8px 12px',
                     borderRadius,
@@ -739,7 +739,7 @@ import { colors, spacing, typography, shadows, borderRadius, transitions } from 
             {property.regionData && (
               <div style={{
                 background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
-                color: colors.surface,,
+                color: colors.surface,
                 padding: '6px 12px',
                 borderRadius: '20px',
                 fontSize: '11px',
@@ -816,7 +816,7 @@ import { colors, spacing, typography, shadows, borderRadius, transitions } from 
                       top: '-5px',
                       right: '-5px',
                       background: 'linear-gradient(135deg, #FFD700 0%, #FFA500 100%)',
-                      color: colors.surface,,
+                      color: colors.surface,
                       padding: '2px 6px',
                       borderRadius,
                       fontSize: '9px',
@@ -864,7 +864,7 @@ import { colors, spacing, typography, shadows, borderRadius, transitions } from 
                       top: '-5px',
                       right: '-5px',
                       background: 'linear-gradient(135deg, #FFD700 0%, #FFA500 100%)',
-                      color: colors.surface,,
+                      color: colors.surface,
                       padding: '2px 6px',
                       borderRadius,
                       fontSize: '9px',
