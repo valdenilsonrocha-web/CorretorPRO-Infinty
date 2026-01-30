@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { colors, spacing, typography, shadows, borderRadius, transitions } from '../config/designSystem';
 import { getApiBaseUrl } from '../config/api.config';
@@ -347,7 +347,7 @@ const LoginScreen = ({ setIsAuthenticated }) => {
     width: '100%',
     marginTop: '8px',
     boxShadow: '0 4px 12px rgba(26, 77, 143, 0.2)',
-    transition: 'all 0.3s ease',
+    transition: 'none',
     textTransform: 'uppercase',
     letterSpacing: '0.3px',
   };
@@ -376,7 +376,7 @@ const LoginScreen = ({ setIsAuthenticated }) => {
   if (mode === 'login') {
     return (
       <div style={containerStyle}>
-        {/* Marca d'água com logo */}
+        {/* Marca d'água com logo - otimizada */}
         <div style={{
           position: 'fixed',
           top: 0,
@@ -386,11 +386,13 @@ const LoginScreen = ({ setIsAuthenticated }) => {
           pointerEvents: 'none',
           overflow: 'hidden',
           zIndex: 1,
+          willChange: 'auto',
         }}>
           {/* Logo watermark 1 */}
           <img 
             src="/logo.png" 
             alt="" 
+            loading="lazy"
             style={{
               position: 'absolute',
               opacity: 0.06,
@@ -407,6 +409,7 @@ const LoginScreen = ({ setIsAuthenticated }) => {
           <img 
             src="/logo.png" 
             alt="" 
+            loading="lazy"
             style={{
               position: 'absolute',
               opacity: 0.04,
@@ -423,6 +426,7 @@ const LoginScreen = ({ setIsAuthenticated }) => {
           <img 
             src="/logo.png" 
             alt="" 
+            loading="lazy"
             style={{
               position: 'absolute',
               opacity: 0.03,
@@ -454,7 +458,7 @@ const LoginScreen = ({ setIsAuthenticated }) => {
           zIndex: 10,
           border: '1px solid rgba(255, 255, 255, 0.3)',
         }}>
-          {/* Logo/Banner - AUMENTADO */}
+          {/* Logo/Banner - otimizado */}
           <div style={{
             textAlign: 'center',
             marginBottom: '2px',
@@ -471,10 +475,8 @@ const LoginScreen = ({ setIsAuthenticated }) => {
                 marginBottom: '2px',
                 objectFit: 'contain',
                 filter: 'drop-shadow(0 4px 12px rgba(10, 96, 255, 0.1))',
-                transition: 'transform 0.3s ease',
+                transition: 'none',
               }}
-              onMouseEnter={(e) => e.target.style.transform = 'scale(1.05)'}
-              onMouseLeave={(e) => e.target.style.transform = 'scale(1)'}
             />
             <h1 style={{ 
               margin: '0 0 6px 0', 
@@ -520,7 +522,7 @@ const LoginScreen = ({ setIsAuthenticated }) => {
                 borderRadius,
                 fontSize: '14px',
                 fontWeight: 'bold',
-                transition: 'all 0.3s ease',
+                transition: 'none',
                 display: 'flex',
                 flexDirection: 'row',
                 alignItems: 'center',
@@ -529,23 +531,6 @@ const LoginScreen = ({ setIsAuthenticated }) => {
                 boxShadow: selectedUserType === 'corretor' 
                   ? '0 6px 16px rgba(15, 39, 68, 0.25)' 
                   : '0 2px 6px rgba(0, 0, 0, 0.08)',
-                transform: selectedUserType === 'corretor' ? 'translateY(-2px)' : 'none',
-              }}
-              onMouseEnter={(e) => {
-                if (selectedUserType !== 'corretor') {
-                  e.currentTarget.style.background = 'rgba(255, 255, 255, 1)';
-                  e.currentTarget.style.borderColor = '#0f2744';
-                  e.currentTarget.style.transform = 'translateY(-2px)';
-                  e.currentTarget.style.boxShadow = '0 4px 12px rgba(0, 0, 0, 0.12)';
-                }
-              }}
-              onMouseLeave={(e) => {
-                if (selectedUserType !== 'corretor') {
-                  e.currentTarget.style.background = 'rgba(255, 255, 255, 0.8)';
-                  e.currentTarget.style.borderColor = colors.border;
-                  e.currentTarget.style.transform = 'none';
-                  e.currentTarget.style.boxShadow = '0 2px 6px rgba(0, 0, 0, 0.08)';
-                }
               }}
             >
               <img 
@@ -576,7 +561,7 @@ const LoginScreen = ({ setIsAuthenticated }) => {
                 borderRadius,
                 fontSize: '14px',
                 fontWeight: 'bold',
-                transition: 'all 0.3s ease',
+                transition: 'none',
                 display: 'flex',
                 flexDirection: 'row',
                 alignItems: 'center',
@@ -585,23 +570,6 @@ const LoginScreen = ({ setIsAuthenticated }) => {
                 boxShadow: selectedUserType === 'construtor' 
                   ? '0 6px 16px rgba(243, 156, 18, 0.25)' 
                   : '0 2px 6px rgba(0, 0, 0, 0.08)',
-                transform: selectedUserType === 'construtor' ? 'translateY(-2px)' : 'none',
-              }}
-              onMouseEnter={(e) => {
-                if (selectedUserType !== 'construtor') {
-                  e.currentTarget.style.background = 'rgba(255, 255, 255, 1)';
-                  e.currentTarget.style.borderColor = colors.warning;
-                  e.currentTarget.style.transform = 'translateY(-2px)';
-                  e.currentTarget.style.boxShadow = '0 4px 12px rgba(0, 0, 0, 0.12)';
-                }
-              }}
-              onMouseLeave={(e) => {
-                if (selectedUserType !== 'construtor') {
-                  e.currentTarget.style.background = 'rgba(255, 255, 255, 0.8)';
-                  e.currentTarget.style.borderColor = colors.border;
-                  e.currentTarget.style.transform = 'none';
-                  e.currentTarget.style.boxShadow = '0 2px 6px rgba(0, 0, 0, 0.08)';
-                }
               }}
             >
               <img 
@@ -619,35 +587,36 @@ const LoginScreen = ({ setIsAuthenticated }) => {
           </div>
 
           <form onSubmit={handleLogin} style={{ display: 'flex', flexDirection: 'column' }}>
+            <style>{`
+              .login-input {
+                width: 100%;
+                margin-bottom: 0;
+                border: 1px solid #DFE1E6;
+                background: #FFFFFF;
+                padding: 10px 12px;
+                font-size: 13px;
+                border-radius: 8px;
+                transition: none;
+                font-family: Inter, system-ui, -apple-system, sans-serif;
+                will-change: auto;
+              }
+              .login-input:focus {
+                outline: none;
+                border-color: #0A60FF;
+                box-shadow: 0 0 0 3px rgba(10, 96, 255, 0.1);
+              }
+            `}</style>
             <div style={{ marginBottom: '12px' }}>
               <label style={{ display: 'block', color: '#42526E', fontSize: '12px', fontWeight: '600', marginBottom: '6px' }}>
                 📧 E-MAIL
               </label>
               <input
+                className="login-input"
                 type="email"
                 placeholder="seu@email.com"
                 value={loginEmail}
                 onChange={(e) => setLoginEmail(e.target.value)}
                 required
-                style={{
-                  ...inputStyle,
-                  marginBottom: 0,
-                  border: '1px solid #DFE1E6',
-                  background: '#FFFFFF',
-                  padding: '10px 12px',
-                  fontSize: '13px',
-                  borderRadius,
-                  transition: 'all 0.2s ease',
-                  fontFamily: 'Inter, system-ui, -apple-system, sans-serif',
-                }}
-                onFocus={(e) => {
-                  e.target.style.borderColor = '#0A60FF';
-                  e.target.style.boxShadow = '0 0 0 3px rgba(10, 96, 255, 0.1)';
-                }}
-                onBlur={(e) => {
-                  e.target.style.borderColor = '#DFE1E6';
-                  e.target.style.boxShadow = 'none';
-                }}
               />
             </div>
 
@@ -656,30 +625,12 @@ const LoginScreen = ({ setIsAuthenticated }) => {
                 🔐 SENHA
               </label>
               <input
+                className="login-input"
                 type="password"
                 placeholder="••••••••"
                 value={loginPassword}
                 onChange={(e) => setLoginPassword(e.target.value)}
                 required
-                style={{
-                  ...inputStyle,
-                  marginBottom: 0,
-                  border: '1px solid #DFE1E6',
-                  background: '#FFFFFF',
-                  padding: '10px 12px',
-                  fontSize: '13px',
-                  borderRadius,
-                  transition: 'all 0.2s ease',
-                  fontFamily: 'Inter, system-ui, -apple-system, sans-serif',
-                }}
-                onFocus={(e) => {
-                  e.target.style.borderColor = '#0A60FF';
-                  e.target.style.boxShadow = '0 0 0 3px rgba(10, 96, 255, 0.1)';
-                }}
-                onBlur={(e) => {
-                  e.target.style.borderColor = '#DFE1E6';
-                  e.target.style.boxShadow = 'none';
-                }}
               />
             </div>
 
@@ -695,23 +646,15 @@ const LoginScreen = ({ setIsAuthenticated }) => {
                 fontSize: '13px',
                 padding: '0 0 12px 0',
                 textDecoration: 'none',
-                transition: 'all 0.2s ease',
+                transition: 'none',
                 textAlign: 'right',
                 fontWeight: '500',
-              }}
-              onMouseEnter={(e) => {
-                e.target.style.color = '#0850D6';
-                e.target.style.textDecoration = 'underline';
-              }}
-              onMouseLeave={(e) => {
-                e.target.style.color = '#0A60FF';
-                e.target.style.textDecoration = 'none';
               }}
             >
               Esqueceu a senha?
             </button>
 
-            {/* Login Button - DESIGN SYSTEM */}
+            {/* Login Button - otimizado */}
             <button
               type="submit"
               disabled={loading}
@@ -724,14 +667,11 @@ const LoginScreen = ({ setIsAuthenticated }) => {
                 borderRadius,
                 fontSize: '15px',
                 fontWeight: '600',
-                transition: 'all 0.2s ease',
+                transition: 'none',
                 boxShadow: loading ? 'none' : '0px 4px 12px rgba(10, 96, 255, 0.3)',
-                transform: loading ? 'scale(1)' : 'scale(1)',
                 marginBottom: '12px',
                 letterSpacing: '0.5px',
               }}
-              onMouseEnter={(e) => !loading && (e.target.style.boxShadow = '0px 6px 16px rgba(10, 96, 255, 0.4)')}
-              onMouseLeave={(e) => !loading && (e.target.style.boxShadow = '0px 4px 12px rgba(10, 96, 255, 0.3)')}
             >
               {loading ? '⏳ ENTRANDO...' : '→ ENTRAR'}
             </button>

@@ -1,10 +1,11 @@
-import React, { useState, lazy, Suspense } from 'react';
+import React, { useState, lazy, Suspense, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import './App.css';
 import ConsentBanner from './components/ConsentBanner.jsx';
 import { SettingsProvider } from './context/SettingsContext.jsx';
 import { SupportAIProvider } from './context/SupportAIContext.jsx';
 import SupportAIChatWidget from './components/SupportAIChatWidget.jsx';
+import ProtectedRoute from './components/ProtectedRoute.jsx';
 
 // Lazy loading de componentes para melhor performance
 const LoginScreen = lazy(() => import('./screens/LoginScreen.jsx'));
@@ -74,6 +75,14 @@ const LoadingFallback = () => (
 function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
 
+  // Check if user is already authenticated on mount
+  useEffect(() => {
+    const token = localStorage.getItem('token');
+    if (token) {
+      setIsAuthenticated(true);
+    }
+  }, []);
+
   return (
     <SettingsProvider>
       <SupportAIProvider>
@@ -83,31 +92,31 @@ function App() {
           <SupportAIChatWidget />
           <Suspense fallback={<LoadingFallback />}>
             <Routes>
-              <Route path="/" element={<Navigate to="/login" />} />
+              <Route path="/" element={isAuthenticated ? <Navigate to="/dashboard" /> : <Navigate to="/login" />} />
               <Route path="/login" element={<LoginScreen setIsAuthenticated={setIsAuthenticated} />} />
               <Route path="/select-user-type" element={<UserTypeSelectionScreen />} />
-              <Route path="/dashboard" element={<DashboardScreen />} />
-              <Route path="/clients" element={<ClientListScreen />} />
-              <Route path="/clients/new" element={<AddClientScreen />} />
-              <Route path="/client/:id" element={<ClientDetailScreen />} />
-              <Route path="/properties" element={<PropertyListScreen />} />
-              <Route path="/property/:id" element={<PropertyDetailScreen />} />
-              <Route path="/subscription" element={<SubscriptionScreen />} />
-              <Route path="/lessons" element={<LessonScreen />} />
-              <Route path="/financing" element={<FinancingSimulatorScreen />} />
-              <Route path="/team" element={<TeamManagementScreen />} />
-              <Route path="/privacidade" element={<PrivacyCenterScreen />} />
-              <Route path="/pipeline" element={<PipelineScreen />} />
-              <Route path="/gamification" element={<GamificationScreen />} />
-              <Route path="/proposals" element={<ProposalGeneratorScreen />} />
-              <Route path="/tasks" element={<TaskManagerScreen />} />
-              <Route path="/analytics" element={<AnalyticsDashboardScreen />} />
-              <Route path="/goals" element={<GoalsScreen />} />
-              <Route path="/construtora" element={<EnterpriseSuiteScreen />} />
-              <Route path="/empreendimento/novo" element={<EmpreendimentoFormScreen />} />
-              <Route path="/empreendimento/:empreendimentoId/unidades" element={<UnidadesFormScreen />} />
-              <Route path="/settings" element={<SettingsScreen />} />
-              <Route path="/support" element={<SupportScreen />} />
+              <Route path="/dashboard" element={<ProtectedRoute element={<DashboardScreen />} isAuthenticated={isAuthenticated} />} />
+              <Route path="/clients" element={<ProtectedRoute element={<ClientListScreen />} isAuthenticated={isAuthenticated} />} />
+              <Route path="/clients/new" element={<ProtectedRoute element={<AddClientScreen />} isAuthenticated={isAuthenticated} />} />
+              <Route path="/client/:id" element={<ProtectedRoute element={<ClientDetailScreen />} isAuthenticated={isAuthenticated} />} />
+              <Route path="/properties" element={<ProtectedRoute element={<PropertyListScreen />} isAuthenticated={isAuthenticated} />} />
+              <Route path="/property/:id" element={<ProtectedRoute element={<PropertyDetailScreen />} isAuthenticated={isAuthenticated} />} />
+              <Route path="/subscription" element={<ProtectedRoute element={<SubscriptionScreen />} isAuthenticated={isAuthenticated} />} />
+              <Route path="/lessons" element={<ProtectedRoute element={<LessonScreen />} isAuthenticated={isAuthenticated} />} />
+              <Route path="/financing" element={<ProtectedRoute element={<FinancingSimulatorScreen />} isAuthenticated={isAuthenticated} />} />
+              <Route path="/team" element={<ProtectedRoute element={<TeamManagementScreen />} isAuthenticated={isAuthenticated} />} />
+              <Route path="/privacidade" element={<ProtectedRoute element={<PrivacyCenterScreen />} isAuthenticated={isAuthenticated} />} />
+              <Route path="/pipeline" element={<ProtectedRoute element={<PipelineScreen />} isAuthenticated={isAuthenticated} />} />
+              <Route path="/gamification" element={<ProtectedRoute element={<GamificationScreen />} isAuthenticated={isAuthenticated} />} />
+              <Route path="/proposals" element={<ProtectedRoute element={<ProposalGeneratorScreen />} isAuthenticated={isAuthenticated} />} />
+              <Route path="/tasks" element={<ProtectedRoute element={<TaskManagerScreen />} isAuthenticated={isAuthenticated} />} />
+              <Route path="/analytics" element={<ProtectedRoute element={<AnalyticsDashboardScreen />} isAuthenticated={isAuthenticated} />} />
+              <Route path="/goals" element={<ProtectedRoute element={<GoalsScreen />} isAuthenticated={isAuthenticated} />} />
+              <Route path="/construtora" element={<ProtectedRoute element={<EnterpriseSuiteScreen />} isAuthenticated={isAuthenticated} />} />
+              <Route path="/empreendimento/novo" element={<ProtectedRoute element={<EmpreendimentoFormScreen />} isAuthenticated={isAuthenticated} />} />
+              <Route path="/empreendimento/:empreendimentoId/unidades" element={<ProtectedRoute element={<UnidadesFormScreen />} isAuthenticated={isAuthenticated} />} />
+              <Route path="/settings" element={<ProtectedRoute element={<SettingsScreen />} isAuthenticated={isAuthenticated} />} />
+              <Route path="/support" element={<ProtectedRoute element={<SupportScreen />} isAuthenticated={isAuthenticated} />} />
             </Routes>
           </Suspense>
         </Router>
