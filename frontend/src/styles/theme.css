@@ -1,0 +1,178 @@
+/* ⚙️ Tema Global - CorretorPRO */
+
+/* Light Theme (Padrão) */
+html.theme-light,
+html:not([class*="theme-"]) {
+  --primary-bg: #ffffff;
+  --primary-text: #333333;
+  --secondary-bg: #f5f7fa;
+  --secondary-text: #666666;
+  --border-color: #e0e0e0;
+  --input-bg: #ffffff;
+  --input-border: #ddd;
+  --shadow-light: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --shadow-medium: 0 4px 12px rgba(0, 0, 0, 0.12);
+  --shadow-dark: 0 8px 24px rgba(0, 0, 0, 0.15);
+  --success-color: #4caf50;
+  --warning-color: #ff9800;
+  --error-color: #f44336;
+  --info-color: #2196f3;
+}
+
+/* Dark Theme */
+html.theme-dark {
+  --primary-bg: #1a1a1a;
+  --primary-text: #e0e0e0;
+  --secondary-bg: #2a2a2a;
+  --secondary-text: #b0b0b0;
+  --border-color: #333333;
+  --input-bg: #2a2a2a;
+  --input-border: #444444;
+  --shadow-light: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-medium: 0 4px 12px rgba(0, 0, 0, 0.4);
+  --shadow-dark: 0 8px 24px rgba(0, 0, 0, 0.5);
+  --success-color: #66bb6a;
+  --warning-color: #ffa726;
+  --error-color: #ef5350;
+  --info-color: #42a5f5;
+}
+
+/* Aplicar variáveis ao body */
+body {
+  background-color: var(--primary-bg);
+  color: var(--primary-text);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Inputs no tema */
+input,
+textarea,
+select {
+  background-color: var(--input-bg) !important;
+  color: var(--primary-text) !important;
+  border-color: var(--input-border) !important;
+}
+
+/* Focus states */
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: #2665b8 !important;
+  box-shadow: 0 0 0 3px rgba(38, 101, 184, 0.1);
+}
+
+/* Scrollbar personalizado para dark theme */
+html.theme-dark::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+html.theme-dark::-webkit-scrollbar-track {
+  background: #1a1a1a;
+}
+
+html.theme-dark::-webkit-scrollbar-thumb {
+  background: #444444;
+  border-radius: 5px;
+}
+
+html.theme-dark::-webkit-scrollbar-thumb:hover {
+  background: #555555;
+}
+
+/* Light scrollbar */
+html.theme-light::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+html.theme-light::-webkit-scrollbar-track {
+  background: #f5f7fa;
+}
+
+html.theme-light::-webkit-scrollbar-thumb {
+  background: #d0d0d0;
+  border-radius: 5px;
+}
+
+html.theme-light::-webkit-scrollbar-thumb:hover {
+  background: #b0b0b0;
+}
+
+/* Animações de transição suave */
+* {
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+/* Preservar animações específicas */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Desabilitar transição para animações */
+[style*="animation"] {
+  transition: none !important;
+}
+
+/* Acessibilidade - High Contrast Mode */
+html[style*="filter: contrast(1.2)"] {
+  --border-color: #000000;
+}
+
+html.theme-dark[style*="filter: contrast(1.2)"] {
+  --border-color: #ffffff;
+}
+
+/* Acessibilidade - Low Contrast Mode */
+html[style*="filter: contrast(0.8)"] {
+  opacity: 0.95;
+}
+
+/* Fontes customizadas aplicadas dinamicamente via JS */
+/* As famílias de fonte são aplicadas no componente SettingsContext.jsx */
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  html {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  html {
+    font-size: 14px;
+  }
+}
+
+/* Print styles */
+@media print {
+  body {
+    background: white !important;
+    color: black !important;
+  }
+  
+  /* Força tema claro em impressões */
+  input, textarea, select {
+    background: white !important;
+    color: black !important;
+    border: 1px solid #ccc !important;
+  }
+}

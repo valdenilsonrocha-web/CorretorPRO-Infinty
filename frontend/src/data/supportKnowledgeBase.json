@@ -1,0 +1,240 @@
+{
+  "categories": {
+    "getting_started": {
+      "name": "Iniciando",
+      "icon": "🚀",
+      "questions": [
+        {
+          "id": "gs_1",
+          "question": "Como faço para começar a usar o CorretorPRO?",
+          "answer": "Bem-vindo ao CorretorPRO! Para começar:\n1. Faça login com suas credenciais\n2. Escolha seu tipo de perfil (Corretor ou Construtor)\n3. Acesse o Dashboard\n4. Comece adicionando seus primeiros clientes ou imóveis\n5. Explore as funcionalidades do menu\n\nDica: Clique no ícone de Configurações (⚙️) para personalize sua experiência!"
+        },
+        {
+          "id": "gs_2",
+          "question": "Qual é a diferença entre os planos?",
+          "answer": "Temos 5 planos:\n\n📦 Básico (Grátis): 1 corretor, funcionalidades essenciais\n💎 Infinity (R$ 99,80/mês): 1 corretor, IA avançada, ilimitado\n🚀 Equipe (R$ 249,50/mês): Até 20 corretores, gestão de equipe\n🏗️ Construtora (R$ 598,80/mês): Suite Enterprise para construtoras\n🏢 Enterprise (Sob consulta): 100+ funcionários, infraestrutura dedicada\n\nTodos os planos acima do Básico têm suporte IA!"
+        },
+        {
+          "id": "gs_3",
+          "question": "Como faço upgrade de plano?",
+          "answer": "Para fazer upgrade:\n1. Clique em 'Planos' (💳) no menu\n2. Escolha o plano desejado\n3. Clique em 'Escolher Plano'\n4. Complete o pagamento\n\nSeu plano será ativado instantaneamente após o pagamento confirmado. Você pode fazer downgrade a qualquer momento e será reembolsado proporcionalmente."
+        },
+        {
+          "id": "gs_4",
+          "question": "Como adiciono um cliente?",
+          "answer": "Para adicionar um cliente:\n1. Clique em 'Clientes' (🤝) no menu\n2. Clique em '+ Novo Cliente'\n3. Preencha os dados:\n   - Nome completo\n   - Email\n   - Telefone\n   - Cidade\n   - Status (Novo, Qualificação, etc)\n4. Clique em 'Salvar'\n\nTips: Você pode importar múltiplos clientes via CSV em Clientes → Importar"
+        },
+        {
+          "id": "gs_5",
+          "question": "Como adiciono uma propriedade?",
+          "answer": "Para adicionar uma propriedade:\n1. Clique em 'Imóveis' (🏠) no menu\n2. Clique em '+ Novo Imóvel'\n3. Preencha os dados:\n   - Tipo (Casa, Apartamento, Comercial, etc)\n   - Endereço completo\n   - Valor\n   - Características (metros, quartos, etc)\n   - Fotos (opcional)\n4. Clique em 'Salvar'\n\nA IA pode analisar suas fotos automaticamente! Veja em 'Análise de Imagens'"
+        }
+      ]
+    },
+    "dashboard": {
+      "name": "Dashboard & Menu",
+      "icon": "📊",
+      "questions": [
+        {
+          "id": "db_1",
+          "question": "O que significa cada ícone no menu?",
+          "answer": "Ícones do menu:\n🏠 Imóveis - Gerencie suas propriedades\n🤝 Clientes - Gerencie seus clientes\n📊 Pipeline - Visualização em Kanban de leads\n📄 Propostas - Gerador de propostas automáticas\n✅ Tarefas - Tarefas e lembretes\n📈 Analytics - Dashboard com métricas\n🎯 Metas - Acompanhe suas metas\n🏆 Gamificação - Badges e rankings\n💰 Simulador - Simulador de financiamento\n👥 Minha Equipe - Gerencie sua equipe\n💳 Planos - Gerenciar plano\n🎓 Treinamento - Lições e tutoriais\n⚙️ Configurações - Personalize o app"
+        },
+        {
+          "id": "db_2",
+          "question": "Como customizo o tema do aplicativo?",
+          "answer": "Para customizar o tema:\n1. Clique em 'Configurações' (⚙️)\n2. Vá para seção 'Aparência'\n3. Escolha:\n   - Tema: ☀️ Claro ou 🌙 Escuro\n   - Tamanho de Fonte: S/M/L/XL\n   - Família de Fonte: 5 opções (Sistema, Serifada, Mono, etc)\n   - Contraste: Baixo/Normal/Alto\n4. As mudanças são aplicadas instantaneamente!\n\nTodas as configurações são salvas automaticamente no seu dispositivo."
+        },
+        {
+          "id": "db_3",
+          "question": "Como altero meu idioma?",
+          "answer": "Para alterar o idioma:\n1. Clique em 'Configurações' (⚙️)\n2. Vá para 'Idioma & Região'\n3. Escolha entre:\n   - 🇧🇷 Português (Brasil)\n   - 🇺🇸 English (United States)\n   - 🇪🇸 Español (España)\n4. A interface será atualizada imediatamente\n\nNota: Seus dados permanecem em português. Apenas a interface muda de idioma."
+        }
+      ]
+    },
+    "features": {
+      "name": "Funcionalidades",
+      "icon": "✨",
+      "questions": [
+        {
+          "id": "ft_1",
+          "question": "Como uso o Pipeline visual?",
+          "answer": "O Pipeline é um Kanban para gerenciar seus leads:\n\n1. Clique em 'Pipeline' (📊)\n2. Você verá colunas com os estágios:\n   - Novo\n   - Qualificação\n   - Visita\n   - Proposta\n   - Ganho\n   - Perdido\n\n3. Arraste leads entre colunas\n4. Clique em um lead para ver detalhes\n5. O sistema automaticamente calcula valores por estágio\n\nTips: Use filtros para visualizar apenas seus leads, ou por período!"
+        },
+        {
+          "id": "ft_2",
+          "question": "Como gero propostas automáticas?",
+          "answer": "Para gerar uma proposta:\n\n1. Clique em 'Propostas' (📄)\n2. Clique em '+ Nova Proposta'\n3. Escolha um de 4 templates:\n   - Padrão\n   - Premium\n   - Comercial\n   - Executiva\n\n4. Preencha os dados:\n   - Cliente\n   - Imóvel\n   - Condições\n   - Valores\n\n5. A IA completa automaticamente campos\n6. Visualize no PDF\n7. Envie por email ou WhatsApp\n\nTudo em menos de 5 minutos!"
+        },
+        {
+          "id": "ft_3",
+          "question": "Como uso o simulador de financiamento?",
+          "answer": "Para simular um financiamento:\n\n1. Clique em 'Simulador' (💰)\n2. Preencha:\n   - Programa: MCMV, CVA, Caixa, etc\n   - Valor do imóvel\n   - Entrada (em % ou valor)\n   - Subsídio disponível\n   - Prazo desejado (meses)\n\n3. Clique em 'Simular'\n4. A IA calcula:\n   - Valor da parcela\n   - Juros\n   - Análise de viabilidade\n\n5. Compartilhe com clientes!"
+        },
+        {
+          "id": "ft_4",
+          "question": "Como funciona o sistema de gamificação?",
+          "answer": "Gamificação motiva sua equipe:\n\n1. Clique em 'Gamificação' (🏆)\n2. Você verá:\n   - Seu ranking\n   - Badges conquistados\n   - Pontos (XP)\n   - Níveis (1-5)\n\n3. Ganhe pontos por:\n   - Novos clientes (+25 XP)\n   - Propostas enviadas (+10 XP)\n   - Vendas confirmadas (+50 XP)\n   - Milestone em metas (+100 XP)\n\n4. Badges: Bronze, Prata, Ouro, Platina, Diamante\n5. Veja ranking da equipe\n\nDica: Use para motivar seus corretores!"
+        },
+        {
+          "id": "ft_5",
+          "question": "Como acompanho meu Analytics?",
+          "answer": "Para ver seus Analytics:\n\n1. Clique em 'Analytics' (📈)\n2. Você terá acesso a:\n   - 4 KPIs principais\n   - Gráficos interativos\n   - Previsões de IA\n   - Funil de conversão\n\n3. Filtros disponíveis:\n   - Por período (7d, 30d, 90d, ano)\n   - Por imóvel\n   - Por cliente\n   - Por status\n\n4. Exporte relatórios em PDF, Excel, Google Sheets\n\nA IA recomenda ações baseada nos seus dados!"
+        }
+      ]
+    },
+    "team_management": {
+      "name": "Gestão de Equipe",
+      "icon": "👥",
+      "questions": [
+        {
+          "id": "tm_1",
+          "question": "Como adiciono um membro à minha equipe?",
+          "answer": "Para adicionar membro (plano Equipe+):\n\n1. Clique em 'Minha Equipe' (👥)\n2. Clique em '+ Adicionar Membro'\n3. Preencha:\n   - Nome completo\n   - Email\n   - Cargo (Corretor, Coordenador, Gerente)\n   - Permissões (o que pode acessar)\n4. Clique em 'Enviar Convite'\n5. Membro receberá email com link\n6. Após aceitar, estará na sua equipe\n\nLimite: Equipe (20 corretores), Construtora (15), Enterprise (ilimitado)"
+        },
+        {
+          "id": "tm_2",
+          "question": "Como gerencio permissões de equipe?",
+          "answer": "Para gerenciar permissões:\n\n1. Clique em 'Minha Equipe' (👥)\n2. Selecione membro\n3. Clique em 'Editar Permissões'\n4. Escolha o que ele pode ver:\n   - Clientes (próprios/todos)\n   - Imóveis (próprios/todos)\n   - Propostas (criar/editar/deletar)\n   - Analytics (próprios/equipe/total)\n   - Relatórios\n   - Financeiro\n\n5. Configure por cargo ou customizado\n6. Salve alterações\n\nTodo acesso é registrado em logs de auditoria."
+        },
+        {
+          "id": "tm_3",
+          "question": "Como vejo o desempenho da minha equipe?",
+          "answer": "Para ver desempenho da equipe:\n\n1. Clique em 'Analytics' (📈)\n2. Escolha 'Visão Equipe'\n3. Você verá:\n   - Performance individual\n   - Ranking\n   - Metas vs Realizado\n   - Clientes por membro\n   - Propostas por membro\n\n4. Filtros:\n   - Por período\n   - Por membro\n   - Por status\n\n5. Exporte relatório completo\n\nTips: Use para identificar TOP performers e dar feedback!"
+        }
+      ]
+    },
+    "ia_features": {
+      "name": "Recursos de IA",
+      "icon": "🤖",
+      "questions": [
+        {
+          "id": "ia_1",
+          "question": "Como funciona a análise de imagens com IA?",
+          "answer": "A IA analisa fotos de imóveis em 9 dimensões:\n\n1. Ao adicionar imóvel, faça upload de fotos\n2. Clique em 'Analisar com IA'\n3. A IA avalia:\n   - Qualidade visual (0-10)\n   - Iluminação\n   - Organização\n   - Acabamentos\n   - Potencial de venda\n\n4. Receba:\n   - Score visual\n   - Segmentação de público\n   - Ângulo de marketing\n   - Recomendações\n   - Texto comercial gerado\n\n5. Use o texto nas suas descrições!\n\nDisponível em planos Infinity e acima."
+        },
+        {
+          "id": "ia_2",
+          "question": "Como funciona o scoring preditivo de leads?",
+          "answer": "O sistema de scoring prediz seu potencial:\n\n1. Clique em um cliente\n2. A IA calcula automaticamente:\n   - Contato: +25 (respondeu?)\n   - Recência: -40 a +25 (quando falamos?)\n   - Preferências: +20 (completou perfil?)\n   - Status: +50 (avançou na pipeline?)\n   - Completude: +10 (dados completos?)\n\n3. Resultado: Score 0-100\n4. Segmentação:\n   - Hot (75+): Compre logo!\n   - Warm (50-74): Acompanhe\n   - Cold (25-49): Nurture\n   - Dormant (<25): Reativação\n\n5. Recomendações personalizadas"
+        },
+        {
+          "id": "ia_3",
+          "question": "Como acesso a IA de suporte?",
+          "answer": "Para acessar o suporte com IA:\n\n1. Clique no ícone de chat/suporte (💬 ou 🤖) em qualquer página\n2. Ou vá para Menu → Suporte IA\n3. Faça sua pergunta\n4. A IA responderá com base em:\n   - Base de conhecimento\n   - Contexto do app\n   - Seu plano\n\n5. Histórico de perguntas é salvo\n6. Perguntas frequentes\n7. Contato com humano se necessário\n\nDisponível 24/7 para planos Infinity+"
+        }
+      ]
+    },
+    "errors": {
+      "name": "Erros Comuns",
+      "icon": "⚠️",
+      "questions": [
+        {
+          "id": "err_1",
+          "question": "Erro: 'Falha ao carregar dados'",
+          "answer": "Solução para 'Falha ao carregar dados':\n\n1. Verifique sua conexão internet\n2. Tente recarregar a página (F5)\n3. Limpe o cache:\n   - Chrome: Ctrl+Shift+Del\n   - Firefox: Ctrl+Shift+Del\n   - Safari: Cmd+Shift+Del\n4. Tente em outro navegador\n5. Faça logout e login novamente\n6. Se persistir:\n   - Clique em 'Contate suporte'\n   - Mencione o erro\n   - Incluia print da tela\n\nNota: Você pode usar o app offline!"
+        },
+        {
+          "id": "err_2",
+          "question": "Erro: 'Email já registrado'",
+          "answer": "Solução para 'Email já registrado':\n\n1. Se é você:\n   - Clique em 'Esqueci a senha'\n   - Redefina sua senha\n   - Faça login normalmente\n\n2. Se alguém registrou seu email:\n   - Clique em 'Contate suporte'\n   - Apresente comprovante de identidade\n   - Equipe ajudará a recuperar conta\n\n3. Dica: Use email profissional para evitar conflitos\n\nNunca compartilhe sua senha!"
+        },
+        {
+          "id": "err_3",
+          "question": "Erro: 'Limite de usuários atingido'",
+          "answer": "Solução para 'Limite de usuários atingido':\n\nIsso significa você atingiu o máximo de corretores:\n\n1. Verifique seu plano:\n   - Básico: 1 corretor\n   - Infinity: 1 corretor\n   - Equipe: até 20 corretores\n   - Construtora: até 15\n   - Enterprise: ilimitado\n\n2. Para adicionar mais:\n   - Remova membros inativos, OU\n   - Faça upgrade de plano\n\n3. Para remover membro:\n   - Minha Equipe → Selecione → Remover\n   - Ele perderá acesso em 24h\n\n4. Para upgrade:\n   - Planos → Escolha novo plano"
+        },
+        {
+          "id": "err_4",
+          "question": "Meu aplicativo está lento - o que fazer?",
+          "answer": "Solução para app lento:\n\n1. Verificações rápidas:\n   - Limpe cache (Configurações → Sistema)\n   - Feche abas não usadas\n   - Restart navegador\n\n2. Verificações de dispositivo:\n   - RAM disponível (verificar gerenciador)\n   - Espaço em disco livre (mínimo 500MB)\n   - Desative extensões do navegador\n\n3. Verificações de conexão:\n   - Teste velocidade em speedtest.net\n   - Reinicie seu WiFi/4G\n   - Tente conexão com fio\n\n4. Se ainda lento:\n   - Ative Modo Compacto em Configurações\n   - Use em navegador mais leve (Edge, Opera)\n   - Fale com suporte"
+        },
+        {
+          "id": "err_5",
+          "question": "Perdi meus dados - como recupero?",
+          "answer": "Solução para recuperação de dados:\n\nNota: TODOS os seus dados são salvos na nuvem!\n\n1. Seus dados é SEGURO:\n   - Backup automático 24/7\n   - Criptografia em trânsito e repouso\n   - Replicação geográfica\n   - Recuperação em < 1 hora\n\n2. Se não vê seus dados:\n   - Faça logout completo\n   - Limpe cookies (Configurações → Avançado)\n   - Faça login novamente\n   - Recarregue página\n\n3. Se ainda não vê:\n   - Clique em 'Contate suporte'\n   - Mencione último acesso\n   - Equipe restaurará versão anterior\n\nNunca deletamos dados permanentemente!"
+        },
+        {
+          "id": "err_6",
+          "question": "Como saio ou mudo de conta?",
+          "answer": "Para fazer logout:\n\n1. Clique em seu avatar/nome (canto superior direito)\n2. Clique em 'Sair/Logout'\n3. Você será desconectado\n\nPara trocar de conta:\n\n1. Faça logout como acima\n2. Na tela de login, clique 'Outra conta?'\n3. Digite novo email/senha\n4. Faça login\n\nPara trocar de tipo (Corretor↔Construtor):\n\n1. Faça logout\n2. Login novamente\n3. Clique 'Trocar Tipo' na seleção de perfil\n\nSeus dados permanecem seguros!"
+        }
+      ]
+    },
+    "subscription": {
+      "name": "Planos & Assinatura",
+      "icon": "💳",
+      "questions": [
+        {
+          "id": "sub_1",
+          "question": "Como cancelo minha assinatura?",
+          "answer": "Para cancelar sua assinatura:\n\n1. Clique em 'Planos' (💳) no menu\n2. Clique em 'Gerenciar Assinatura'\n3. Clique em 'Cancelar Assinatura'\n4. Escolha motivo (opcional)\n5. Confirme cancelamento\n\nO que acontece:\n- Acesso imediato ao plano anterior\n- Reembolso proporcional (se aplicável)\n- Seus dados não são deletados\n- Pode reativar a qualquer momento\n\nDica: Fale conosco antes de cancelar - podemos oferecer desconto!"
+        },
+        {
+          "id": "sub_2",
+          "question": "Qual é a política de reembolso?",
+          "answer": "Nossa política de reembolso:\n\n✅ Você tem 7 dias para reembolso completo\n   - Sem perguntas\n   - Sem taxas\n   - Automático\n\n✅ Após 7 dias:\n   - Reembolso proporcional ao período restante\n   - Calculado automaticamente\n   - Processado em 5-10 dias úteis\n\n❌ Não reembolsável:\n   - Plano Básico (grátis)\n   - Após 90 dias\n   - Abuso de termos\n\nExemplo:\n- Pagou R$ 100 em 30/01\n- Cancelou em 10/02 (10 dias depois)\n- Reembolso: 7 dias grátis + proporcional (8 dias) = R$ 95+"
+        },
+        {
+          "id": "sub_3",
+          "question": "Como faço upgrade/downgrade?",
+          "answer": "Para fazer upgrade ou downgrade:\n\n1. Clique em 'Planos' (💳)\n2. Clique em novo plano desejado\n3. Clique 'Mudar para este plano'\n4. Confirme mudança\n\nUpgrade:\n- Cobrado diferença proporcional\n- Ativado imediatamente\n- Novo período começa hoje\n\nDowngrade:\n- Reembolsado proporcional\n- Ativado no fim do período atual\n- OU imediatamente (seu escolha)\n\nExemplo Upgrade:\n- Paga R$ 99 em Infinity\n- Upgrade para Equipe (R$ 249)\n- Cobrado apenas R$ 150 pela diferença"
+        }
+      ]
+    },
+    "tips_tricks": {
+      "name": "Dicas & Truques",
+      "icon": "💡",
+      "questions": [
+        {
+          "id": "tip_1",
+          "question": "Qual é a melhor forma de usar o aplicativo?",
+          "answer": "Dicas para melhor uso:\n\n1. Mantenha dados atualizados:\n   - Atualize clientes regularmente\n   - Adicione fotos de qualidade\n   - Complete perfil do cliente\n\n2. Use automações:\n   - Tarefas recorrentes\n   - Lembretes automáticos\n   - Templates de propostas\n\n3. Monitore métricas:\n   - Revise Analytics semanalmente\n   - Compare com semana anterior\n   - Ajuste estratégia\n\n4. Organize bem:\n   - Use status corretos no Pipeline\n   - Categorize clientes\n   - Tag para buscar fácil\n\n5. Compartilhe com equipe:\n   - Crie metas claras\n   - Celebre conquistas\n   - Use gamificação\n\nResultado: +35% produtividade!"
+        },
+        {
+          "id": "tip_2",
+          "question": "Como aumento minhas vendas com o app?",
+          "answer": "Estratégias para aumentar vendas:\n\n1. Pipeline Visual:\n   - Qualifique melhor seus leads\n   - Identifique gargalos (onde leads travam?)\n   - Acompanhe leads regularmente\n\n2. Propostas Automáticas:\n   - Envie mais propostas\n   - Padronize apresentação\n   - Rastreie visualizações\n\n3. Análise de IA:\n   - Use recomendações da IA\n   - Siga scoring de leads\n   - Foque em HOT leads (75+)\n\n4. Simulador:\n   - Mostre opções de financiamento\n   - Educue cliente sobre valores\n   - Aumente taxa de conversão\n\n5. Analytics:\n   - Acompanhe taxa de conversão\n   - Identifique melhor período\n   - Replique sucesso\n\nResultado esperado: +50% em conversão com IA!"
+        },
+        {
+          "id": "tip_3",
+          "question": "Como personalizo minhas propostas?",
+          "answer": "Para propostas personalizadas:\n\n1. Template padrão:\n   - Edite cores\n   - Adicione seu logo\n   - Mude fontes\n\n2. Conteúdo:\n   - Customize mensagem inicial\n   - Adicione sua assinatura\n   - Inclua garantias personalizadas\n\n3. Campos:\n   - Adicione termos próprios\n   - Customize condições\n   - Adicione cláusulas\n\n4. IA Assist:\n   - Deixe IA gerar primeira versão\n   - Edite conforme necessário\n   - Reutilize para próximas\n\n5. Teste:\n   - Envie para si mesmo\n   - Verifique em diferentes dispositivos\n   - Solicite feedback de cliente\n\nDica: Propostas personalizadas têm 60% mais conversão!"
+        }
+      ]
+    },
+    "privacy_security": {
+      "name": "Privacidade & Segurança",
+      "icon": "🔒",
+      "questions": [
+        {
+          "id": "ps_1",
+          "question": "Como meus dados são protegidos?",
+          "answer": "Proteção de dados no CorretorPRO:\n\n🔐 Criptografia:\n- SSL/TLS em trânsito\n- AES-256 em repouso\n- Chaves rotacionadas regularmente\n\n🛡️ Infraestrutura:\n- Servidores AWS/Azure certificados\n- Firewall enterprise\n- DDoS protection\n- Monitoramento 24/7\n\n✅ Compliance:\n- LGPD (Lei Geral de Proteção de Dados)\n- GDPR (Europa)\n- ISO 27001\n- SOC 2 Type II\n\n🔍 Auditoria:\n- Logs de acesso completos\n- Backup automático\n- Testes de segurança mensais\n- Penetration testing anual\n\nSua privacidade é nossa prioridade!"
+        },
+        {
+          "id": "ps_2",
+          "question": "Como mudo minha senha?",
+          "answer": "Para mudar sua senha:\n\n1. Clique em 'Configurações' (⚙️)\n2. Clique em 'Segurança'\n3. Clique em 'Mudar Senha'\n4. Digite:\n   - Senha atual\n   - Nova senha (mín 8 caracteres)\n   - Confirme nova senha\n5. Clique 'Atualizar Senha'\n\nDica de Senha Forte:\n- Mínimo 12 caracteres\n- Maiúsculas + minúsculas\n- Números + símbolos\n- Não use datas pessoais\n- Não reutilize senhas\n\nExemplo: Cr0ret0r$2024!@#\n\nNunca compartilhe sua senha!"
+        },
+        {
+          "id": "ps_3",
+          "question": "Ativo autenticação de dois fatores (2FA)?",
+          "answer": "Para ativar 2FA:\n\n1. Clique em 'Configurações' (⚙️)\n2. Clique em 'Segurança'\n3. Clique em 'Ativar 2FA'\n4. Escolha método:\n   - Autenticador (Google Authenticator, Authy)\n   - SMS (código por mensagem)\n   - Email\n5. Confirme método escolhido\n6. Adicione códigos de recuperação em local seguro\n\nDaí em diante:\n- Ao fazer login, após senha\n- Digite código do método escolhido\n- Se perder acesso: use código de recuperação\n\nBenefício: Proteção adicional contra hackers\n\nRecomendamos 2FA para todos os usuários!"
+        }
+      ]
+    }
+  },
+  "common_questions": [
+    "Como faço para começar?",
+    "Qual é a diferença entre os planos?",
+    "Como adiciono um cliente?",
+    "Como adiciono uma propriedade?",
+    "Como uso o Pipeline visual?",
+    "Como gero propostas automáticas?",
+    "Como mudo o tema?",
+    "Qual é a política de reembolso?",
+    "Como faço upgrade de plano?",
+    "Como cancelo minha assinatura?"
+  ]
+}

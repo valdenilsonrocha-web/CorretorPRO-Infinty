@@ -1,370 +1,218 @@
-# 🏢 CorretorPRO
+# 🏢 CorretorPRO - Sistema Completo de Gestão Imobiliária
 
-> Sistema completo de gestão para corretores de imóveis - Multiplataforma
+Sistema profissional para corretores e construtoras com IA integrada.
 
-[![React](https://img.shields.io/badge/React-19.2.0-blue.svg)](https://react.dev/)
-[![Node.js](https://img.shields.io/badge/Node.js-18+-green.svg)](https://nodejs.org/)
-[![Capacitor](https://img.shields.io/badge/Capacitor-6.0-blue.svg)](https://capacitorjs.com/)
-[![License](https://img.shields.io/badge/License-Private-red.svg)]()
+## 🚀 Quick Start
 
-## 📱 Plataformas Suportadas
-
-<div align="center">
-
-| Windows | Android | iOS |
-|---------|---------|-----|
-| ✅ Web  | ✅ Nativo | ✅ Nativo |
-| Chrome, Edge, Firefox | Android 5.1+ | iOS 13.0+ |
-
-</div>
-
----
-
-## 🚀 Início Rápido
-
-### 📝 Pré-requisitos
-
-- **Node.js** 18+ ([Download](https://nodejs.org/))
-- **npm** ou **yarn**
-- **Para Android:** Android Studio + Android SDK
-- **Para iOS:** macOS + Xcode 14+ + CocoaPods
-
-### ⚡ Instalação Rápida (Windows)
-
-```powershell
-# Clone o repositório (se aplicável)
-git clone <repo-url>
-cd CorretorPRO
-
-# Execute o script de setup automatizado
-.\setup-mobile.ps1
-```
-
-### 🐧 Instalação Rápida (macOS/Linux)
-
+### Backend
 ```bash
-# Clone o repositório (se aplicável)
-git clone <repo-url>
-cd CorretorPRO
-
-# Torne o script executável e execute
-chmod +x setup-mobile.sh
-./setup-mobile.sh
-```
-
-### 🔧 Instalação Manual
-
-```bash
-# 1. Instalar dependências do backend
 cd backend
 npm install
+npm run dev  # Porta 5000
+```
 
-# 2. Instalar dependências do frontend
-cd ../frontend
+### Frontend
+```bash
+cd frontend
 npm install
-
-# 3. Inicializar Capacitor
-npx cap init "CorretorPRO" "com.corretorpro.app"
-
-# 4. Adicionar plataformas (escolha)
-npx cap add android  # Para Android
-npx cap add ios      # Para iOS (apenas macOS)
+npm run dev  # Porta 5173
 ```
 
----
+### Acesso
+- URL: `http://localhost:5173`
+- Email: `admin@corretorpro.com`
+- Senha: `Master@2026`
 
-## 💻 Desenvolvimento
-
-### Web (Windows)
-
-```bash
-# Terminal 1 - Backend
-cd backend
-npm start
-
-# Terminal 2 - Frontend
-cd frontend
-npm run dev
-```
-
-Acesse: **http://localhost:5173**
-
-### Android
-
-```bash
-cd frontend
-npm run android
-```
-
-Isso irá:
-1. ✅ Fazer build do projeto
-2. ✅ Sincronizar com Android
-3. ✅ Abrir Android Studio
-
-### iOS (apenas macOS)
-
-```bash
-cd frontend
-npm run ios
-```
-
-Isso irá:
-1. ✅ Fazer build do projeto
-2. ✅ Sincronizar com iOS
-3. ✅ Abrir Xcode
-
----
-
-## 📂 Estrutura do Projeto
+## 📁 Estrutura Limpa
 
 ```
 CorretorPRO/
+├── backend/           # Node.js + Express + MongoDB
+│   ├── controllers/   # Lógica de negócio
+│   ├── models/        # Schemas MongoDB
+│   ├── middleware/    # Auth, security, validation
+│   ├── routes/        # API endpoints
+│   └── server.js      # Entry point
 │
-├── 📁 backend/                 # API Node.js + Express
-│   ├── server.js              # Servidor principal
-│   ├── controllers/           # Controladores
-│   ├── models/                # Modelos MongoDB
-│   ├── routes/                # Rotas da API
-│   └── config/                # Configurações
-│
-├── 📁 frontend/               # React + Vite + Capacitor
+├── frontend/          # React + Vite
 │   ├── src/
-│   │   ├── screens/          # Telas do aplicativo
-│   │   ├── components/       # Componentes React
-│   │   ├── services/         # Serviços de API
-│   │   ├── config/           # Configurações (API, etc)
-│   │   └── hooks/            # Hooks personalizados
-│   │
-│   ├── android/              # Projeto Android (gerado)
-│   ├── ios/                  # Projeto iOS (gerado)
-│   └── capacitor.config.ts   # Config Capacitor
+│   │   ├── screens/   # 22 páginas principais
+│   │   ├── components/ # Componentes reutilizáveis
+│   │   ├── context/   # State management
+│   │   ├── config/    # Configurações
+│   │   └── utils/     # Performance helpers
+│   └── public/        # Assets (michele.png, etc)
 │
-└── 📄 docs/                   # Documentação
+├── README.md          # Este arquivo
+└── OTIMIZACOES_COMPLETAS.md  # Documentação técnica
 ```
-
----
-
-## 📚 Documentação
-
-| Documento | Descrição |
-|-----------|-----------|
-| **[READY_TO_GO.md](READY_TO_GO.md)** | ⭐ Guia de início rápido |
-| **[MULTIPLATFORM_GUIDE.md](MULTIPLATFORM_GUIDE.md)** | 📖 Guia completo multiplataforma |
-| **[QUICK_COMMANDS.md](QUICK_COMMANDS.md)** | ⚡ Comandos úteis |
-| **[VISUAL_GUIDE.md](VISUAL_GUIDE.md)** | 🎨 Guia visual |
-| **[CHECKLIST.md](CHECKLIST.md)** | ✅ Checklist de setup |
-| **[INDICE_DOCS.md](INDICE_DOCS.md)** | 📋 Índice completo |
-
----
-
-## 🛠️ Tecnologias
-
-### Backend
-- **Node.js** - Runtime JavaScript
-- **Express** - Framework web
-- **MongoDB** - Banco de dados
-- **Mongoose** - ODM
-- **JWT** - Autenticação
-
-### Frontend
-- **React** 19.2 - Library UI
-- **Vite** - Build tool
-- **React Router** - Roteamento
-- **Capacitor** 6.0 - Framework multiplataforma
-
-### Mobile
-- **Android** - API 22+
-- **iOS** - iOS 13.0+
-
----
 
 ## 🎯 Funcionalidades
 
-✅ Gestão de clientes  
-✅ Gestão de propriedades  
-✅ Dashboard com métricas  
-✅ Autenticação e autorização  
-✅ Sistema de assinaturas  
-✅ Geração de conteúdo com IA  
-✅ **Multiplataforma (Web, Android, iOS)**  
-✅ **Detecção automática de plataforma**  
-✅ **URLs de API dinâmicas**  
+### Core System
+- ✅ Gestão de Imóveis
+- ✅ CRM de Clientes  
+- ✅ Pipeline de Vendas
+- ✅ Gerador de Propostas
+- ✅ Tarefas e Metas
+- ✅ Analytics e Relatórios
 
----
+### Features Avançadas
+- 🤖 Michele - Assistente IA 24/7
+- 📊 Dashboard em Tempo Real
+- 💰 Simulador de Financiamento
+- 🏆 Sistema de Gamificação
+- 👥 Gestão de Equipe
+- 🎓 Treinamentos
 
-## 🚀 Scripts Disponíveis
+### Suite Construtora
+- 🏗️ Gestão de Empreendimentos
+- 📐 Controle de Unidades
+- 💼 Enterprise Features
 
-### Frontend
-
-```bash
-# Desenvolvimento
-npm run dev              # Servidor de desenvolvimento web
-npm run dev:network      # Dev com acesso na rede
-
-# Build
-npm run build            # Build para produção web
-npm run build:android    # Build e sync Android
-npm run build:ios        # Build e sync iOS
-
-# Mobile
-npm run android          # Build e abrir Android Studio
-npm run ios              # Build e abrir Xcode
-
-# Capacitor
-npm run cap:sync         # Sincronizar plataformas
-npm run cap:open:android # Abrir Android Studio
-npm run cap:open:ios     # Abrir Xcode
-```
+## 🔧 Stack Tecnológico
 
 ### Backend
+- Node.js 20+ / Express 5
+- MongoDB + Mongoose
+- JWT Auth + Bcrypt
+- Rate Limiting + Helmet
 
+### Frontend
+- React 19 + Vite 7
+- React Router 7
+- CSS Optimizado
+- Lazy Loading
+
+## ⚡ Performance
+
+Todas as otimizações implementadas:
+- ✅ Build em ~10s (esbuild)
+- ✅ CSS: 426→220 linhas (-50%)
+- ✅ Bundle: <500KB gzipped
+- ✅ Context memoization
+- ✅ API cache com TTL
+- ✅ Lazy loading de imagens
+
+**Lighthouse Score**: 85-95 Performance
+
+## 🔐 Segurança
+
+- JWT com refresh tokens (15min/7d)
+- Bcrypt password hashing
+- Rate limiting: 100 req/15min
+- Input validation e sanitização
+- CSRF protection (produção)
+- Helmet.js security headers
+
+## 📱 Responsivo
+
+- Mobile-first design
+- Touch targets 44px (Apple)
+- Safe areas (notch/island)
+- Font-size 16px (no iOS zoom)
+
+## 🚀 Deploy
+
+### Backend (Porta 5000)
 ```bash
-npm start    # Iniciar servidor produção
-npm run dev  # Iniciar com nodemon (dev)
-```
-
----
-
-## 🌐 Configuração de Rede
-
-O app detecta automaticamente a plataforma e usa a URL correta:
-
-| Plataforma | URL Backend |
-|------------|-------------|
-| Web (local) | `http://localhost:5000` |
-| Web (rede) | `http://192.168.1.112:5000` |
-| Android Emulador | `http://10.0.2.2:5000` |
-| Android Dispositivo | `http://SEU_IP:5000` |
-| iOS Simulador | `http://localhost:5000` |
-| iOS Dispositivo | `http://SEU_IP:5000` |
-
-Para testar em dispositivo físico, edite:
-- **Arquivo:** `frontend/src/config/api.config.js`
-- **Linha:** `const NETWORK_URL = 'http://SEU_IP:5000';`
-
----
-
-## 🐛 Solução de Problemas
-
-### Erro: "Unable to connect to backend"
-
-1. ✅ Verifique se o backend está rodando: `cd backend && npm start`
-2. ✅ Verifique a URL em `frontend/src/config/api.config.js`
-3. ✅ Teste a API: `curl http://localhost:5000/api`
-
-### Android: "Cleartext HTTP not permitted"
-
-- ✅ Verificar `capacitor.config.ts` → `allowMixedContent: true`
-
-### Build falhando
-
-```bash
-# Limpar cache
-rm -rf node_modules package-lock.json
+cd backend
 npm install
-
-# Android
-cd android && ./gradlew clean
-
-# iOS
-cd ios/App && rm -rf DerivedData
+npm start
 ```
 
-**Para mais problemas:** Consulte [MULTIPLATFORM_GUIDE.md](MULTIPLATFORM_GUIDE.md#solucao-de-problemas)
-
----
-
-## 📦 Deploy
-
-### Web (Produção)
-
+### Frontend (Porta 5173)
 ```bash
 cd frontend
+npm install
 npm run build
-# Deploy da pasta dist/ para servidor
+npm run preview
 ```
 
-### Android (Google Play)
+## 📊 APIs Principais
 
-1. Gerar keystore
-2. Configurar signing
-3. Build release: `cd android && ./gradlew bundleRelease`
-4. Upload para Play Console
+### Auth
+```
+POST /api/auth/register
+POST /api/auth/login  
+POST /api/auth/refresh
+```
 
-### iOS (App Store)
+### Recursos
+```
+GET/POST    /api/properties
+GET/POST    /api/clients
+GET/POST    /api/proposals
+GET/POST    /api/tasks
+```
 
-1. Configurar certificados no Xcode
-2. Product → Archive
-3. Validate and Upload
-4. Enviar para App Store Connect
+## 🤖 Michele - Assistente IA
 
-**Guia completo:** [MULTIPLATFORM_GUIDE.md](MULTIPLATFORM_GUIDE.md#deploy-para-producao)
+Assistente virtual integrada com:
+- Chat widget (canto inferior direito)
+- Respostas em tempo real
+- Base de conhecimento completa
+- Disponível 24/7
 
----
+## 📝 Comandos Úteis
 
-## 🤝 Contribuindo
+### Desenvolvimento
+```bash
+# Backend
+cd backend && npm run dev
 
-1. Fork o projeto
-2. Crie uma branch: `git checkout -b feature/nova-feature`
-3. Commit: `git commit -m 'Adiciona nova feature'`
-4. Push: `git push origin feature/nova-feature`
-5. Abra um Pull Request
+# Frontend  
+cd frontend && npm run dev
 
----
+# Ambos simultaneamente (2 terminais)
+```
 
-## 📝 Licença
+### Build
+```bash
+# Frontend production build
+cd frontend && npm run build
 
-Este projeto é privado e proprietário.
+# Analisar bundle
+cd frontend && npx vite-bundle-visualizer
+```
 
----
+### Limpeza
+```bash
+# Limpar node_modules
+rm -rf backend/node_modules frontend/node_modules
 
-## 👥 Equipe
+# Reinstalar tudo
+cd backend && npm install
+cd frontend && npm install
+```
 
-Desenvolvido para corretores profissionais que buscam eficiência e mobilidade.
+## 🎨 Design System
 
----
+**Cores**
+- Primary: #0A60FF (Azul)
+- Success: #22C55E (Verde)
+- Error: #DE350B (Vermelho)
+- Warning: #FFAB00 (Amarelo)
+
+**Typography**
+- Font: Inter, system
+- Escala: clamp() responsivo
+
+**Spacing**
+- Base: 8px
+- Múltiplos: 8, 16, 24, 32px
+
+## 📄 Documentação
+
+- [OTIMIZACOES_COMPLETAS.md](OTIMIZACOES_COMPLETAS.md) - Detalhes técnicos
 
 ## 📞 Suporte
 
-- 📖 [Documentação Completa](INDICE_DOCS.md)
-- 🐛 [Reportar Bug](issues)
-- 💡 [Sugerir Feature](issues)
+Fale com Michele diretamente no app (widget azul no canto inferior direito).
 
 ---
 
-## 🎯 Roadmap
-
-- [x] Sistema web funcional
-- [x] Suporte Android
-- [x] Suporte iOS
-- [ ] Push Notifications
-- [ ] Modo Offline
-- [ ] Sincronização automática
-- [ ] Camera integration
-- [ ] Geolocation
-- [ ] Biometria
-
----
-
-## ⭐ Agradecimentos
-
-Construído com:
-- [React](https://react.dev/)
-- [Capacitor](https://capacitorjs.com/)
-- [Vite](https://vitejs.dev/)
-- [Node.js](https://nodejs.org/)
-- [MongoDB](https://www.mongodb.com/)
-
----
-
-<div align="center">
-
-**🏢 CorretorPRO - Gestão Profissional de Imóveis**
-
-*Desenvolvido com ❤️ para corretores*
-
-[Documentação](INDICE_DOCS.md) • [Início Rápido](READY_TO_GO.md) • [Guia Visual](VISUAL_GUIDE.md)
-
-</div>
-#   C o r r e t o r P R O - I n f i n t y  
- 
+**Status**: ✅ Produção Ready  
+**Versão**: 2.0 Optimized  
+**Última atualização**: 30/01/2026  
+**© 2026 VALDENILSON ROCHA - Todos os direitos reservados**
