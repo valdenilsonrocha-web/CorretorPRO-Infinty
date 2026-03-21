@@ -1,0 +1,36 @@
+{
+  "name": "corretorpro",
+  "private": true,
+  "scripts": {
+    "start": "npm run start:backend",
+    "start:backend": "npm run start --prefix backend",
+    "start:frontend": "npm run dev --prefix frontend",
+    "start:all": "node scripts/start-all.js",
+    "start:all:bootstrap": "set START_ALL_EXIT_WHEN_READY=true&& node scripts/start-all.js",
+    "start:all:bootstrap:clean": "set START_ALL_EXIT_WHEN_READY=true&& set START_ALL_KILL_OCCUPIER=true&& node scripts/start-all.js",
+    "start:all:clean": "node scripts/start-all-clean.js",
+    "audit:imports:casing": "node scripts/audit-import-casing.js",
+    "audit:validation:coverage": "npm run audit:validation:coverage --prefix backend",
+    "build:frontend": "npm run build --prefix frontend",
+    "test:campaigns:e2e": "npm run test:campaigns:e2e --prefix backend",
+    "test:campaigns:ui:e2e": "node scripts/test-campaigns-ui-e2e.mjs",
+    "test:frontend:protected:e2e": "node scripts/test-frontend-protected-routes-e2e.mjs",
+    "test:main:navigation:e2e": "node scripts/test-main-navigation-e2e.mjs",
+    "test:login:flows:e2e": "node scripts/test-login-flows-e2e.mjs",
+    "test:routes:load:e2e": "node scripts/test-routes-load-e2e.mjs",
+    "test:campaigns:smoke": "node scripts/test-campaigns-smoke.js",
+    "test:auth:protected": "node scripts/test-auth-protected-smoke.js",
+    "test:properties:matches:smoke": "node scripts/test-properties-matches-smoke.js",
+    "test:smoke:api": "npm run test:campaigns:smoke && npm run test:properties:matches:smoke",
+    "test:smoke:all": "node scripts/run-smoke-all.js",
+    "test:analytics": "node scripts/test-analytics-endpoint.js",
+    "test:integrations:csv": "npm run test:integrations:universal:csv --prefix backend",
+    "health:check": "node scripts/health-check.js"
+  },
+  "dependencies": {
+    "mongodb": "^7.1.0"
+  },
+  "devDependencies": {
+    "playwright": "^1.58.2"
+  }
+}
