@@ -1,12 +1,40 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { colors, spacing, typography, shadows, borderRadius, transitions } from '../config/designSystem';
-import MonoIcon from '../components/MonoIcon';
+import { TrendingUp, BarChart2, Target, CreditCard, MapPin, Trophy, Info, DollarSign } from 'lucide-react';
+import { useI18n } from '../context/I18nContext';
 
 const AnalyticsDashboardScreen = () => {
   const navigate = useNavigate();
+  const { formatCurrency } = useI18n();
   const [period, setPeriod] = useState('month'); // week, month, quarter, year
   const [data, setData] = useState(null);
+
+  const headerBackButtonStyle = {
+    background: 'rgba(255, 255, 255, 0.18)',
+    border: '1px solid rgba(255, 255, 255, 0.35)',
+    borderRadius,
+    padding: '10px 14px',
+    minHeight: '42px',
+    cursor: 'pointer',
+    color: colors.surface,
+    fontSize: '14px',
+    fontWeight: '700',
+    transition: 'all 0.2s ease'
+  };
+
+  const periodToggleButtonStyle = (isActive) => ({
+    padding: '10px 18px',
+    border: '1px solid transparent',
+    borderRadius,
+    cursor: 'pointer',
+    background: isActive ? colors.surface : 'transparent',
+    color: isActive ? colors.primary : colors.surface,
+    fontSize: '14px',
+    fontWeight: '700',
+    minHeight: '40px',
+    transition: 'all 0.2s ease'
+  });
 
   useEffect(() => {
     loadAnalytics();
@@ -62,15 +90,6 @@ const AnalyticsDashboardScreen = () => {
       }
     };
     setData(mockData);
-  };
-
-  const formatCurrency = (value) => {
-    return new Intl.NumberFormat('pt-BR', {
-      style: 'currency',
-      currency: 'BRL',
-      minimumFractionDigits: 0,
-      maximumFractionDigits: 0
-    }).format(value);
   };
 
   const BarChart = ({ data, maxValue }) => {
@@ -163,7 +182,7 @@ const AnalyticsDashboardScreen = () => {
               <div style={{
                 width: '16px',
                 height: '16px',
-                borderRadius: '4px',
+                borderRadius,
                 background: colors[idx]
               }} />
               <div style={{ flex: 1 }}>
@@ -233,57 +252,36 @@ const AnalyticsDashboardScreen = () => {
       {/* Header */}
       <div style={{
         background: `linear-gradient(135deg, ${colors.primary} 0%, ${colors.primary} 100%)`,
-        padding: '32px 24px',
+        padding: '24px 16px',
         boxShadow: '0 4px 20px rgba(0,0,0,0.2)',
         marginBottom: '32px'
       }}>
-        <div style={{ maxWidth: '1400px', margin: '0 auto' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px', flexWrap: 'wrap', gap: '16px' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-              <button
-                onClick={() => navigate('/dashboard')}
-                style={{
-                  background: 'rgba(255, 255, 255, 0.2)',
-                  border: 'none',
-                  borderRadius,
-                  padding: '12px 16px',
-                  cursor: 'pointer',
-                  color: colors.surface,
-                  fontSize: '24px',
-                  transition: 'all 0.3s ease'
-                }}
-              >
-                ←
-              </button>
-              <div>
-                <h1 style={{ margin: 0, color: colors.surface, fontSize: '32px', fontWeight: '800' }}>
-                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
-                    <MonoIcon name="chart" size={22} />
-                    Analytics & Insights
-                  </span>
-                </h1>
-                <p style={{ margin: '8px 0 0 0', color: 'rgba(255,255,255,0.8)', fontSize: '16px' }}>
-                  Análise completa de performance e tendências
-                </p>
-              </div>
+        <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'auto 1fr auto', alignItems: 'center', marginBottom: '24px', gap: '16px' }}>
+            <button
+              onClick={() => navigate('/dashboard')}
+              style={headerBackButtonStyle}
+            >
+              ← Voltar
+            </button>
+
+            <div style={{ textAlign: 'center' }}>
+              <h1 style={{ margin: 0, color: colors.surface, fontSize: '32px', fontWeight: '800', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '16px' }}>
+                <img src="/logo.png" alt="Logomarca CorretorPRO" style={{ width: '96px', height: '96px', objectFit: 'contain' }} />
+                Analytics & Insights
+                <span style={{ width: '96px', height: '96px', flexShrink: 0 }} />
+              </h1>
+              <p style={{ margin: '0px 0 0 0', color: 'rgba(255,255,255,0.8)', fontSize: '16px', textAlign: 'center' }}>
+                Análise completa de performance e tendências
+              </p>
             </div>
 
-            <div style={{ display: 'flex', gap: '8px', background: 'rgba(255, 255, 255, 0.15)', borderRadius, padding: '4px' }}>
+            <div style={{ display: 'flex', gap: '8px', background: 'rgba(255, 255, 255, 0.15)', borderRadius, padding: '4px', justifySelf: 'end' }}>
               {['week', 'month', 'quarter', 'year'].map(p => (
                 <button
                   key={p}
                   onClick={() => setPeriod(p)}
-                  style={{
-                    padding: '10px 20px',
-                    border: 'none',
-                    borderRadius,
-                    cursor: 'pointer',
-                    background: period === p ? colors.surface : 'transparent',
-                    color: period === p ? colors.primary : colors.surface,
-                    fontSize: '14px',
-                    fontWeight: '700',
-                    transition: 'all 0.3s ease'
-                  }}
+                  style={periodToggleButtonStyle(period === p)}
                 >
                   {p === 'week' ? 'Semana' : p === 'month' ? 'Mês' : p === 'quarter' ? 'Trimestre' : 'Ano'}
                 </button>
@@ -299,7 +297,7 @@ const AnalyticsDashboardScreen = () => {
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '20px', marginBottom: '32px' }}>
           <div style={{
             background: colors.surface,
-            borderRadius: '20px',
+            borderRadius,
             padding: spacing.md,
             boxShadow: '0 8px 32px rgba(0,0,0,0.15)'
           }}>
@@ -314,7 +312,7 @@ const AnalyticsDashboardScreen = () => {
                 justifyContent: 'center',
                 fontSize: '24px'
               }}>
-                <MonoIcon name="money" size={20} />
+                <DollarSign size={20} />
               </div>
               <div style={{ flex: 1 }}>
                 <div style={{ color: '#7f8c8d', fontSize: '12px', fontWeight: '600', textTransform: 'uppercase' }}>
@@ -339,7 +337,7 @@ const AnalyticsDashboardScreen = () => {
 
           <div style={{
             background: colors.surface,
-            borderRadius: '20px',
+            borderRadius,
             padding: spacing.md,
             boxShadow: '0 8px 32px rgba(0,0,0,0.15)'
           }}>
@@ -354,7 +352,7 @@ const AnalyticsDashboardScreen = () => {
                 justifyContent: 'center',
                 fontSize: '24px'
               }}>
-                <MonoIcon name="analytics" size={20} />
+                <TrendingUp size={20} />
               </div>
               <div style={{ flex: 1 }}>
                 <div style={{ color: '#7f8c8d', fontSize: '12px', fontWeight: '600', textTransform: 'uppercase' }}>
@@ -379,7 +377,7 @@ const AnalyticsDashboardScreen = () => {
 
           <div style={{
             background: colors.surface,
-            borderRadius: '20px',
+            borderRadius,
             padding: spacing.md,
             boxShadow: '0 8px 32px rgba(0,0,0,0.15)'
           }}>
@@ -394,7 +392,7 @@ const AnalyticsDashboardScreen = () => {
                 justifyContent: 'center',
                 fontSize: '24px'
               }}>
-                <MonoIcon name="target" size={20} />
+                <Target size={20} />
               </div>
               <div style={{ flex: 1 }}>
                 <div style={{ color: '#7f8c8d', fontSize: '12px', fontWeight: '600', textTransform: 'uppercase' }}>
@@ -419,7 +417,7 @@ const AnalyticsDashboardScreen = () => {
 
           <div style={{
             background: colors.surface,
-            borderRadius: '20px',
+            borderRadius,
             padding: spacing.md,
             boxShadow: '0 8px 32px rgba(0,0,0,0.15)'
           }}>
@@ -434,7 +432,7 @@ const AnalyticsDashboardScreen = () => {
                 justifyContent: 'center',
                 fontSize: '24px'
               }}>
-                <MonoIcon name="card" size={20} />
+                <CreditCard size={20} />
               </div>
               <div style={{ flex: 1 }}>
                 <div style={{ color: '#7f8c8d', fontSize: '12px', fontWeight: '600', textTransform: 'uppercase' }}>
@@ -462,12 +460,12 @@ const AnalyticsDashboardScreen = () => {
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(500px, 1fr))', gap: '24px', marginBottom: '24px' }}>
           <div style={{
             background: colors.surface,
-            borderRadius: '20px',
+            borderRadius,
             padding: '32px',
             boxShadow: '0 8px 32px rgba(0,0,0,0.15)'
           }}>
             <h3 style={{ marginTop: 0, marginBottom: '24px', color: '#2c3e50', fontSize: '20px', fontWeight: '800', display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <MonoIcon name="chart" size={18} />
+              <BarChart2 size={18} />
               Vendas por Mês
             </h3>
             <BarChart data={data.salesByMonth} maxValue={5} />
@@ -475,12 +473,12 @@ const AnalyticsDashboardScreen = () => {
 
           <div style={{
             background: colors.surface,
-            borderRadius: '20px',
+            borderRadius,
             padding: '32px',
             boxShadow: '0 8px 32px rgba(0,0,0,0.15)'
           }}>
             <h3 style={{ marginTop: 0, marginBottom: '24px', color: '#2c3e50', fontSize: '20px', fontWeight: '800', display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <MonoIcon name="location" size={18} />
+              <MapPin size={18} />
               Origem dos Leads
             </h3>
             <DonutChart data={data.leadSource} />
@@ -490,13 +488,13 @@ const AnalyticsDashboardScreen = () => {
         {/* Funnel */}
         <div style={{
           background: colors.surface,
-          borderRadius: '20px',
+          borderRadius,
           padding: '32px',
           boxShadow: '0 8px 32px rgba(0,0,0,0.15)',
           marginBottom: '24px'
         }}>
           <h3 style={{ marginTop: 0, marginBottom: '24px', color: '#2c3e50', fontSize: '20px', fontWeight: '800', display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <MonoIcon name="target" size={18} />
+            <Target size={18} />
             Funil de Conversão
           </h3>
           <FunnelChart data={data.conversionFunnel} />
@@ -506,12 +504,12 @@ const AnalyticsDashboardScreen = () => {
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(500px, 1fr))', gap: '24px' }}>
           <div style={{
             background: colors.surface,
-            borderRadius: '20px',
+            borderRadius,
             padding: '32px',
             boxShadow: '0 8px 32px rgba(0,0,0,0.15)'
           }}>
             <h3 style={{ marginTop: 0, marginBottom: '24px', color: '#2c3e50', fontSize: '20px', fontWeight: '800', display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <MonoIcon name="trophy" size={18} />
+              <Trophy size={18} />
               Top 5 Imóveis
             </h3>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
@@ -553,19 +551,19 @@ const AnalyticsDashboardScreen = () => {
 
           <div style={{
             background: colors.surface,
-            borderRadius: '20px',
+            borderRadius,
             padding: '32px',
             boxShadow: '0 8px 32px rgba(0,0,0,0.15)'
           }}>
             <h3 style={{ marginTop: 0, marginBottom: '24px', color: '#2c3e50', fontSize: '20px', fontWeight: '800', display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <MonoIcon name="analytics" size={18} />
+              <TrendingUp size={18} />
               Previsões IA
             </h3>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
               <div style={{
                 padding: spacing.md,
                 background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
-                borderRadius: '16px',
+                borderRadius,
                 color: colors.surface,
               }}>
                 <div style={{ fontSize: '14px', opacity: 0.9, marginBottom: '8px' }}>
@@ -582,7 +580,7 @@ const AnalyticsDashboardScreen = () => {
               <div style={{
                 padding: spacing.md,
                 background: 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)',
-                borderRadius: '16px',
+                borderRadius,
                 color: colors.surface,
               }}>
                 <div style={{ fontSize: '14px', opacity: 0.9, marginBottom: '8px' }}>
@@ -619,7 +617,7 @@ const AnalyticsDashboardScreen = () => {
                 color: '#2c3e50'
               }}>
                 <div style={{ fontSize: '14px', fontWeight: '700', marginBottom: '12px', color: '#7f8c8d', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <MonoIcon name="info" size={16} />
+                  <Info size={16} />
                   Insight da IA
                 </div>
                 <p style={{ margin: 0, fontSize: '14px', lineHeight: '1.6' }}>
