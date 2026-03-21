@@ -966,3 +966,4 @@ const GoalsScreen = () => {
 };
 
 export default GoalsScreen;
+

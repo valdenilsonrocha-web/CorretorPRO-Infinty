@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useSettings } from '../context/SettingsContext';
 import { colors, spacing, borderRadius } from '../config/designSystem';
+import MonoIcon from '../components/MonoIcon';
 
 const SettingsScreen = () => {
   const navigate = useNavigate();
@@ -9,7 +10,7 @@ const SettingsScreen = () => {
   const [savedMessage, setSavedMessage] = useState('');
 
   const showSaved = () => {
-    setSavedMessage('✅ Configurações salvas com sucesso!');
+    setSavedMessage('Configurações salvas com sucesso!');
     setTimeout(() => setSavedMessage(''), 3000);
   };
 
@@ -213,14 +214,20 @@ const SettingsScreen = () => {
         <button style={backButtonStyle} onClick={() => navigate('/dashboard')}>
           ← Voltar
         </button>
-        <h1 style={titleStyle}>⚙️ Configurações</h1>
+        <h1 style={{ ...titleStyle, display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <MonoIcon name="settings" size={18} />
+          Configurações
+        </h1>
       </div>
 
       {savedMessage && <div style={messageStyle}>{savedMessage}</div>}
 
       {/* APARÊNCIA */}
       <div style={sectionStyle}>
-        <h2 style={sectionTitleStyle}>🎨 Aparência</h2>
+        <h2 style={{ ...sectionTitleStyle, display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <MonoIcon name="palette" size={16} />
+          Aparência
+        </h2>
 
         <div style={settingGroupStyle}>
           <label style={labelStyle}>Tema</label>
@@ -232,8 +239,8 @@ const SettingsScreen = () => {
               showSaved();
             }}
           >
-            <option value="light">☀️ Claro</option>
-            <option value="dark">🌙 Escuro</option>
+            <option value="light">Claro</option>
+            <option value="dark">Escuro</option>
           </select>
           <p style={descriptionStyle}>
             Escolha o modo de exibição que mais se adequa ao seu ambiente
@@ -303,7 +310,10 @@ const SettingsScreen = () => {
 
       {/* NOTIFICAÇÕES */}
       <div style={sectionStyle}>
-        <h2 style={sectionTitleStyle}>🔔 Notificações</h2>
+        <h2 style={{ ...sectionTitleStyle, display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <MonoIcon name="info" size={16} />
+          Notificações
+        </h2>
 
         <div style={toggleContainerStyle}>
           <div>
@@ -350,7 +360,10 @@ const SettingsScreen = () => {
 
       {/* FUNCIONALIDADES */}
       <div style={sectionStyle}>
-        <h2 style={sectionTitleStyle}>⚡ Funcionalidades</h2>
+        <h2 style={{ ...sectionTitleStyle, display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <MonoIcon name="analytics" size={16} />
+          Funcionalidades
+        </h2>
 
         <div style={toggleContainerStyle}>
           <div>
@@ -439,7 +452,10 @@ const SettingsScreen = () => {
 
       {/* INFORMAÇÕES DO SISTEMA */}
       <div style={sectionStyle}>
-        <h2 style={sectionTitleStyle}>ℹ️ Sistema</h2>
+        <h2 style={{ ...sectionTitleStyle, display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <MonoIcon name="info" size={16} />
+          Sistema
+        </h2>
 
         <div style={settingGroupStyle}>
           <label style={labelStyle}>Versão</label>
@@ -472,7 +488,10 @@ const SettingsScreen = () => {
 
       {/* AÇÕES */}
       <div style={sectionStyle}>
-        <h2 style={sectionTitleStyle}>🎬 Ações</h2>
+        <h2 style={{ ...sectionTitleStyle, display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <MonoIcon name="check" size={16} />
+          Ações
+        </h2>
 
         <div style={buttonGroupStyle}>
           <button
@@ -481,7 +500,10 @@ const SettingsScreen = () => {
               showSaved();
             }}
           >
-            ✓ Salvar Todas as Configurações
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+              <MonoIcon name="check" size={14} />
+              Salvar Todas as Configurações
+            </span>
           </button>
 
           <button
@@ -499,8 +521,9 @@ const SettingsScreen = () => {
           </button>
         </div>
 
-        <p style={{ ...descriptionStyle, marginTop: '15px' }}>
-          💡 Dica: Suas configurações são salvas automaticamente no seu dispositivo
+        <p style={{ ...descriptionStyle, marginTop: '15px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <MonoIcon name="info" size={14} />
+          Dica: Suas configurações são salvas automaticamente no seu dispositivo
         </p>
       </div>
     </div>
@@ -508,3 +531,4 @@ const SettingsScreen = () => {
 };
 
 export default SettingsScreen;
+

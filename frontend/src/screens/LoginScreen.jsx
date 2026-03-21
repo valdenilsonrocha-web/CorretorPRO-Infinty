@@ -2,8 +2,10 @@ import React, { useState, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { colors, spacing, typography, shadows, borderRadius, transitions } from '../config/designSystem';
 import { getApiBaseUrl } from '../config/api.config';
+import { useAuth } from '../context/AuthContext.jsx';
 
-const LoginScreen = ({ setIsAuthenticated }) => {
+const LoginScreen = () => {
+  const { login } = useAuth();
   const [mode, setMode] = useState('login'); // 'login' ou 'signup'
   const [selectedUserType, setSelectedUserType] = useState('corretor'); // 'corretor' ou 'construtor'
   const [loading, setLoading] = useState(false);
@@ -173,7 +175,7 @@ const LoginScreen = ({ setIsAuthenticated }) => {
       localStorage.setItem('role', data.user.role || 'corretor');
       localStorage.setItem('userType', selectedUserType);
 
-      setIsAuthenticated(true);
+      login(data.user, data.accessToken);
       clearTimeout(timeout);
       
       // Redirecionar conforme tipo escolhido
@@ -262,7 +264,7 @@ const LoginScreen = ({ setIsAuthenticated }) => {
       localStorage.setItem('userType', selectedUserType);
       clearTimeout(timeout);
       
-      setIsAuthenticated(true);
+      login(data.user, data.accessToken);
       navigate('/dashboard');
     } catch (error) {
       if (error.name !== 'AbortError') {
@@ -337,7 +339,7 @@ const LoginScreen = ({ setIsAuthenticated }) => {
 
   const buttonStyle = {
     padding: '12px',
-    background: `linear-gradient(135deg, #1a4d8f 0%, ${colors.primary} 100%)`,
+    background: 'linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%)',
     color: colors.surface,
     border: 'none',
     cursor: 'pointer',
@@ -346,7 +348,7 @@ const LoginScreen = ({ setIsAuthenticated }) => {
     fontWeight: '700',
     width: '100%',
     marginTop: '8px',
-    boxShadow: '0 4px 12px rgba(26, 77, 143, 0.2)',
+    boxShadow: '0 8px 20px rgba(37, 99, 235, 0.2)',
     transition: 'none',
     textTransform: 'uppercase',
     letterSpacing: '0.3px',
@@ -357,7 +359,7 @@ const LoginScreen = ({ setIsAuthenticated }) => {
     justifyContent: 'center',
     alignItems: 'center',
     minHeight: '100vh',
-    background: `linear-gradient(135deg, ${colors.primary} 0%, #1a4d8f 50%, ${colors.primary} 100%)`,
+    background: '#F3F4F6',
     padding: spacing.sm,
     position: 'relative',
     overflow: 'hidden',
@@ -366,9 +368,9 @@ const LoginScreen = ({ setIsAuthenticated }) => {
   const decorativeCircle = {
     position: 'absolute',
     borderRadius: '50%',
-    opacity: 0.15,
+    opacity: 0.12,
     pointerEvents: 'none',
-    filter: 'blur(60px)',
+    filter: 'blur(80px)',
     animation: 'float 8s ease-in-out infinite',
   };
 
@@ -446,17 +448,15 @@ const LoginScreen = ({ setIsAuthenticated }) => {
         <div style={{ ...decorativeCircle, width: '300px', height: '300px', bottom: '-50px', right: '-50px', background: colors.success }}></div>
         
         <div style={{
-          background: 'rgba(255, 255, 255, 0.95)',
-          backdropFilter: 'blur(30px) saturate(180%)',
-          WebkitBackdropFilter: 'blur(30px) saturate(180%)',
-          padding: '30px 40px',
-          borderRadius: '28px',
-          boxShadow: '0 20px 80px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.2)',
+          background: '#FFFFFF',
+          padding: '32px 36px',
+          borderRadius: '20px',
+          boxShadow: '0 14px 40px rgba(15, 23, 42, 0.12)',
           width: '100%',
           maxWidth: '440px',
           position: 'relative',
           zIndex: 10,
-          border: '1px solid rgba(255, 255, 255, 0.3)',
+          border: '1px solid #E2E8F0',
         }}>
           {/* Logo/Banner - otimizado */}
           <div style={{
@@ -482,7 +482,7 @@ const LoginScreen = ({ setIsAuthenticated }) => {
               margin: '0 0 6px 0', 
               fontSize: '28px', 
               fontWeight: 'bold', 
-              background: 'linear-gradient(135deg, #0A60FF 0%, #0850D6 100%)',
+              background: 'linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%)',
               WebkitBackgroundClip: 'text',
               WebkitTextFillColor: 'transparent',
               backgroundClip: 'text',
@@ -514,10 +514,10 @@ const LoginScreen = ({ setIsAuthenticated }) => {
               style={{
                 padding: '10px 12px',
                 background: selectedUserType === 'corretor' 
-                  ? 'linear-gradient(135deg, #0f2744 0%, #1a4d8f 100%)'
-                  : 'rgba(255, 255, 255, 0.8)',
-                color: selectedUserType === 'corretor' ? colors.surface : '#0f2744',
-                border: selectedUserType === 'corretor' ? 'none' : `2px solid ${colors.border}`,
+                  ? 'linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%)'
+                  : '#FFFFFF',
+                color: selectedUserType === 'corretor' ? colors.surface : '#1E293B',
+                border: selectedUserType === 'corretor' ? 'none' : '2px solid #E2E8F0',
                 cursor: 'pointer',
                 borderRadius,
                 fontSize: '14px',
@@ -529,20 +529,10 @@ const LoginScreen = ({ setIsAuthenticated }) => {
                 justifyContent: 'center',
                 gap: '8px',
                 boxShadow: selectedUserType === 'corretor' 
-                  ? '0 6px 16px rgba(15, 39, 68, 0.25)' 
-                  : '0 2px 6px rgba(0, 0, 0, 0.08)',
+                  ? '0 8px 18px rgba(37, 99, 235, 0.25)' 
+                  : '0 2px 6px rgba(15, 23, 42, 0.08)',
               }}
             >
-              <img 
-                src="/Corretor.png" 
-                alt="Corretor" 
-                style={{ 
-                  width: '22px', 
-                  height: '22px',
-                  objectFit: 'contain',
-                  filter: selectedUserType === 'corretor' ? 'brightness(0) invert(1)' : 'none'
-                }}
-              />
               <span>Corretor</span>
             </button>
 
@@ -553,10 +543,10 @@ const LoginScreen = ({ setIsAuthenticated }) => {
               style={{
                 padding: '10px 12px',
                 background: selectedUserType === 'construtor'
-                  ? `linear-gradient(135deg, ${colors.warning} 0%, ${colors.warning} 100%)`
-                  : 'rgba(255, 255, 255, 0.8)',
-                color: selectedUserType === 'construtor' ? colors.surface : colors.warning,
-                border: selectedUserType === 'construtor' ? 'none' : `2px solid ${colors.border}`,
+                  ? 'linear-gradient(135deg, #10B981 0%, #059669 100%)'
+                  : '#FFFFFF',
+                color: selectedUserType === 'construtor' ? colors.surface : '#065F46',
+                border: selectedUserType === 'construtor' ? 'none' : '2px solid #E2E8F0',
                 cursor: 'pointer',
                 borderRadius,
                 fontSize: '14px',
@@ -568,20 +558,10 @@ const LoginScreen = ({ setIsAuthenticated }) => {
                 justifyContent: 'center',
                 gap: '8px',
                 boxShadow: selectedUserType === 'construtor' 
-                  ? '0 6px 16px rgba(243, 156, 18, 0.25)' 
-                  : '0 2px 6px rgba(0, 0, 0, 0.08)',
+                  ? '0 8px 18px rgba(16, 185, 129, 0.25)' 
+                  : '0 2px 6px rgba(15, 23, 42, 0.08)',
               }}
             >
-              <img 
-                src="/Construtor.png" 
-                alt="Construtor" 
-                style={{ 
-                  width: '22px', 
-                  height: '22px',
-                  objectFit: 'contain',
-                  filter: selectedUserType === 'construtor' ? 'brightness(0) invert(1)' : 'none'
-                }}
-              />
               <span>Construtor</span>
             </button>
           </div>
@@ -602,8 +582,8 @@ const LoginScreen = ({ setIsAuthenticated }) => {
               }
               .login-input:focus {
                 outline: none;
-                border-color: #0A60FF;
-                box-shadow: 0 0 0 3px rgba(10, 96, 255, 0.1);
+                border-color: #2563EB;
+                box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
               }
             `}</style>
             <div style={{ marginBottom: '12px' }}>
@@ -680,7 +660,12 @@ const LoginScreen = ({ setIsAuthenticated }) => {
             <button
               type="button"
               onClick={() => {
-                setIsAuthenticated(true);
+                // Simular login do Google
+                const mockUser = { id: '123', name: 'Google User', email: 'user@google.com' };
+                const mockToken = 'google_token_' + Date.now();
+                localStorage.setItem('token', mockToken);
+                localStorage.setItem('userId', mockUser.id);
+                login(mockUser, mockToken);
                 navigate('/dashboard');
               }}
               style={{

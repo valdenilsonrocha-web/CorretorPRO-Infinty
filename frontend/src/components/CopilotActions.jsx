@@ -1,11 +1,12 @@
 import React, { useState } from 'react';
+import MonoIcon from './MonoIcon';
 
 const CopilotActions = ({ clientId }) => {
   const [actions] = useState([
-    { icon: '💬', label: 'Gerar Email', description: 'Gerar email personalizado' },
-    { icon: '📞', label: 'Script de Chamada', description: 'Script otimizado para ligação' },
-    { icon: '📊', label: 'Análise de Dados', description: 'Análise comportamental do cliente' },
-    { icon: '🎯', label: 'Estratégia Next', description: 'Próximo passo recomendado' },
+    { icon: 'info', label: 'Gerar Email', description: 'Gerar email personalizado' },
+    { icon: 'info', label: 'Script de Chamada', description: 'Script otimizado para ligação' },
+    { icon: 'chart', label: 'Análise de Dados', description: 'Análise comportamental do cliente' },
+    { icon: 'target', label: 'Estratégia Next', description: 'Próximo passo recomendado' },
   ]);
 
   return (
@@ -31,7 +32,9 @@ const CopilotActions = ({ clientId }) => {
             e.currentTarget.style.color = '#333';
           }}
         >
-          <div style={{ fontSize: '20px', marginBottom: '5px' }}>{action.icon}</div>
+          <div style={{ fontSize: '20px', marginBottom: '5px', display: 'flex', justifyContent: 'center' }}>
+            <MonoIcon name={action.icon} size={16} />
+          </div>
           <div style={{ fontSize: '12px', fontWeight: 'bold' }}>{action.label}</div>
           <div style={{ fontSize: '10px', opacity: 0.7 }}>{action.description}</div>
         </button>
@@ -41,3 +44,4 @@ const CopilotActions = ({ clientId }) => {
 };
 
 export default CopilotActions;
+

@@ -1,6 +1,34 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import MarketAnalysisReport from '../components/MarketAnalysisReport';
+import MonoIcon from '../components/MonoIcon';
+
+// Design system colors
+const colors = {
+  primary: '#003D82',
+  secondary: '#1563BA',
+  tertiary: '#2D7FD1',
+  surface: '#FFFFFF',
+  background: '#F5F5F5',
+  textMain: '#1F2937',
+  textSecondary: '#6B7280',
+  textTertiary: '#9CA3AF',
+  success: '#22C55E',
+  warning: '#F59E0B',
+  error: '#EF4444',
+  border: '#E5E7EB'
+};
+
+// Spacing
+const spacing = {
+  xs: '4px',
+  sm: '8px',
+  md: '16px',
+  lg: '24px',
+  xl: '32px'
+};
+
+// Border radius
+const borderRadius = '8px';
 
 const MOCK_PROPERTIES = [
   {
@@ -125,6 +153,15 @@ const PropertyListScreen = () => {
   const [loadingCep, setLoadingCep] = useState(false);
   const navigate = useNavigate();
 
+  // Inicializar localStorage com MOCK_PROPERTIES se estiver vazio
+  React.useEffect(() => {
+    const stored = localStorage.getItem('properties');
+    if (!stored || JSON.parse(stored).length === 0) {
+      localStorage.setItem('properties', JSON.stringify(MOCK_PROPERTIES));
+      setProperties(MOCK_PROPERTIES);
+    }
+  }, []);
+
   const getStatusColor = (status) => {
     switch(status) {
       case 'Disponível': return '#06B6D4';
@@ -161,11 +198,11 @@ const PropertyListScreen = () => {
             city: data.localidade || prev.city
           }));
         } else {
-          alert('⚠️ CEP não encontrado!');
+          alert('CEP não encontrado!');
         }
       } catch (error) {
         console.error('Erro ao buscar CEP:', error);
-        alert('❌ Erro ao buscar CEP. Verifique sua conexão.');
+        alert('Erro ao buscar CEP. Verifique sua conexão.');
       } finally {
         setLoadingCep(false);
       }
@@ -325,7 +362,7 @@ const PropertyListScreen = () => {
 
   const analyzePhotosWithAI = async () => {
     if (formData.photos.length === 0) {
-      alert('⚠️ Adicione pelo menos uma foto antes de analisar!');
+      alert('Adicione pelo menos uma foto antes de analisar!');
       return;
     }
 
@@ -353,10 +390,10 @@ const PropertyListScreen = () => {
         ...analiseIA
       }));
 
-      alert('✅ Análise concluída! As informações foram preenchidas automaticamente.');
+      alert('Análise concluída! As informações foram preenchidas automaticamente.');
     } catch (error) {
       console.error('Erro ao analisar fotos:', error);
-      alert('❌ Erro ao analisar fotos. Tente novamente.');
+      alert('Erro ao analisar fotos. Tente novamente.');
     } finally {
       setAnalyzingPhotos(false);
     }
@@ -388,7 +425,7 @@ const PropertyListScreen = () => {
       );
       setProperties(updatedProperties);
       
-      alert(`✅ Imóvel "${updatedProperty.title}" atualizado com sucesso!`);
+      alert(`Imóvel "${updatedProperty.title}" atualizado com sucesso!`);
       setEditingProperty(null);
     } else {
       // Modo de criação - adicionar novo imóvel
@@ -408,7 +445,7 @@ const PropertyListScreen = () => {
       const updatedProperties = [...properties, newProperty];
       setProperties(updatedProperties);
       
-      alert(`✅ Imóvel "${newProperty.title}" cadastrado com sucesso!`);
+      alert(`Imóvel "${newProperty.title}" cadastrado com sucesso!`);
     }
     setFormData({
       title: '',
@@ -485,7 +522,10 @@ const PropertyListScreen = () => {
       <header style={{ background: colors.primary, color: colors.surface, padding: spacing.md, boxShadow: '0 2px 8px rgba(0,0,0,0.1)' }}>
         <div style={{ maxWidth: '1200px', margin: '0 auto', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <button onClick={() => navigate('/dashboard')} style={{ background: 'none', border: 'none', color: colors.surface, fontSize: '18px', cursor: 'pointer' }}>← Voltar</button>
-          <h1 style={{ margin: 0, flex: 1, textAlign: 'center' }}>🏢 Meus Imóveis</h1>
+          <h1 style={{ margin: 0, flex: 1, textAlign: 'center', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
+            <MonoIcon name="building" size={18} />
+            Meus Imóveis
+          </h1>
           <button onClick={() => window.location.href = '/login'} style={{ padding: '8px 16px', background: 'rgba(255,255,255,0.2)', color: colors.surface, border: `1px solid ${colors.surface}`, borderRadius, cursor: 'pointer' }}>Sair</button>
         </div>
       </header>
@@ -516,7 +556,10 @@ const PropertyListScreen = () => {
               marginRight: '10px'
             }}
           >
-            🐛 Debug
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+              <MonoIcon name="info" size={14} />
+              Debug
+            </span>
           </button>
           <button
             onClick={() => {
@@ -562,21 +605,25 @@ const PropertyListScreen = () => {
               fontSize: '14px'
             }}
           >
-            {showForm ? '❌ Cancelar' : '➕ Novo Imóvel'}
+            {showForm ? 'Cancelar' : 'Novo Imóvel'}
           </button>
         </div>
 
         {/* Formulário de Novo Imóvel */}
         {showForm && (
           <div style={{ background: colors.surface, padding: spacing.lg, borderRadius, marginBottom: '30px', boxShadow: '0 2px 8px rgba(0,0,0,0.05)' }}>
-            <h3 style={{ margin: '0 0 20px 0', color: colors.primary }}>
-              {editingProperty ? '✏️ Editar Imóvel' : '📝 Cadastrar Novo Imóvel'}
+            <h3 style={{ margin: '0 0 20px 0', color: colors.primary, display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <MonoIcon name={editingProperty ? 'info' : 'clipboard'} size={16} />
+              {editingProperty ? 'Editar Imóvel' : 'Cadastrar Novo Imóvel'}
             </h3>
             <form onSubmit={handleAddProperty}>
               
               {/* PRIMEIRO CAMPO: Tipo de Imóvel */}
               <div style={{ marginBottom: spacing.md, padding: '15px', background: 'linear-gradient(135deg, #f0f5ff 0%, #e8eef3 100%)', borderRadius, border: '2px solid #1a4d8f' }}>
-                <label style={{ display: 'block', marginBottom: '8px', fontWeight: 'bold', color: '#1a4d8f', fontSize: '16px' }}>🏢 Tipo de Imóvel</label>
+                <label style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px', fontWeight: 'bold', color: '#1a4d8f', fontSize: '16px' }}>
+                  <MonoIcon name="building" size={14} />
+                  Tipo de Imóvel
+                </label>
                 <select
                   name="propertyType"
                   value={formData.propertyType}
@@ -606,12 +653,16 @@ const PropertyListScreen = () => {
                   border: '2px solid #90caf9'
                 }}>
                   <h3 style={{ margin: '0 0 15px 0', color: '#1976d2', fontSize: '16px', fontWeight: '700', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                    🏢 Informações do Condomínio
+                    <MonoIcon name="building" size={14} />
+                    Informações do Condomínio
                   </h3>
                   
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '15px', marginBottom: '15px' }}>
                     <div>
-                      <label style={{ display: 'block', marginBottom: '5px', fontWeight: 'bold', color: colors.textMain }}>💰 Valor do Condomínio (R$)</label>
+                      <label style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '5px', fontWeight: 'bold', color: colors.textMain }}>
+                        <MonoIcon name="money" size={12} />
+                        Valor do Condomínio (R$)
+                      </label>
                       <input
                         type="number"
                         name="condominioValor"
@@ -631,34 +682,51 @@ const PropertyListScreen = () => {
                         style={{ width: '20px', height: '20px', cursor: 'pointer' }}
                       />
                       <label style={{ fontWeight: 'bold', color: colors.textMain, cursor: 'pointer' }} onClick={() => setFormData(prev => ({ ...prev, portaria24h: !prev.portaria24h }))}>
-                        🛡️ Portaria 24h
+                        Portaria 24h
                       </label>
                     </div>
                   </div>
 
-                  <h4 style={{ margin: '15px 0 10px 0', color: '#1976d2', fontSize: '14px', fontWeight: '700' }}>
-                    🎯 Áreas de Lazer
+                  <h4 style={{ margin: '15px 0 10px 0', color: '#1976d2', fontSize: '14px', fontWeight: '700', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                    <MonoIcon name="target" size={12} />
+                    Áreas de Lazer
                   </h4>
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '10px' }}>
-                    {[
-                      { name: 'piscina', label: '🏊 Piscina' },
-                      { name: 'academia', label: '💪 Academia' },
-                      { name: 'sauna', label: '🧖 Sauna' },
-                      { name: 'playground', label: '🎠 Playground' },
-                      { name: 'salaoFestas', label: '🎉 Salão de Festas' },
-                      { name: 'espacoPet', label: '🐕 Espaço Pet' },
-                      { name: 'pistaCorreida', label: '🏃 Pista de Corrida' },
-                      { name: 'quadraPoliesportiva', label: '⚽ Quadra Poliesportiva' },
-                      { name: 'quadraTenis', label: '🎾 Quadra de Tênis' },
-                      { name: 'churrasqueira', label: '🔥 Churrasqueira' },
-                      { name: 'jardim', label: '🌳 Jardim' },
-                      { name: 'brinquedoteca', label: '🧸 Brinquedoteca' },
-                      { name: 'espacoGourmet', label: '🍽️ Espaço Gourmet' },
-                      { name: 'cinema', label: '🎬 Cinema' },
-                      { name: 'coworking', label: '💼 Coworking' },
-                      { name: 'bicicletario', label: '🚲 Bicicletário' },
-                      { name: 'lavanderia', label: '🧺 Lavanderia' }
-                    ].map(item => (
+                    {[{
+                      name: 'piscina', label: 'Piscina'
+                    }, {
+                      name: 'academia', label: 'Academia'
+                    }, {
+                      name: 'sauna', label: 'Sauna'
+                    }, {
+                      name: 'playground', label: 'Playground'
+                    }, {
+                      name: 'salaoFestas', label: 'Salão de Festas'
+                    }, {
+                      name: 'espacoPet', label: 'Espaço Pet'
+                    }, {
+                      name: 'pistaCorreida', label: 'Pista de Corrida'
+                    }, {
+                      name: 'quadraPoliesportiva', label: 'Quadra Poliesportiva'
+                    }, {
+                      name: 'quadraTenis', label: 'Quadra de Tênis'
+                    }, {
+                      name: 'churrasqueira', label: 'Churrasqueira'
+                    }, {
+                      name: 'jardim', label: 'Jardim'
+                    }, {
+                      name: 'brinquedoteca', label: 'Brinquedoteca'
+                    }, {
+                      name: 'espacoGourmet', label: 'Espaço Gourmet'
+                    }, {
+                      name: 'cinema', label: 'Cinema'
+                    }, {
+                      name: 'coworking', label: 'Coworking'
+                    }, {
+                      name: 'bicicletario', label: 'Bicicletário'
+                    }, {
+                      name: 'lavanderia', label: 'Lavanderia'
+                    }].map(item => (
                       <div key={item.name} style={{ 
                         display: 'flex', 
                         alignItems: 'center', 
@@ -806,8 +874,9 @@ const PropertyListScreen = () => {
                     background: loadingCep ? '#fff5e6' : colors.surface
                   }}
                 />
-                <p style={{ fontSize: '11px', color: colors.textSecondary, margin: '4px 0 0 0' }}>
-                  ℹ️ Digite o CEP para preencher automaticamente endereço, bairro e cidade
+                <p style={{ fontSize: '11px', color: colors.textSecondary, margin: '4px 0 0 0', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                  <MonoIcon name="info" size={12} />
+                  Digite o CEP para preencher automaticamente endereço, bairro e cidade
                 </p>
               </div>
               
@@ -1082,7 +1151,10 @@ const PropertyListScreen = () => {
                               fontWeight: 'bold',
                               boxShadow: '0 2px 4px rgba(0,0,0,0.2)'
                             }}>
-                              ⭐ CAPA
+                              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                                <MonoIcon name="star" size={10} />
+                                CAPA
+                              </span>
                             </div>
                           )}
                           
@@ -1109,7 +1181,7 @@ const PropertyListScreen = () => {
                               boxShadow: '0 2px 4px rgba(0,0,0,0.2)'
                             }}
                           >
-                            ⭐
+                            <MonoIcon name="star" size={12} />
                           </button>
                           
                           {/* Botão Remover */}
@@ -1168,7 +1240,9 @@ const PropertyListScreen = () => {
                   >
                     {analyzingPhotos ? (
                       <>
-                        <span style={{ animation: 'spin 1s linear infinite', display: 'inline-block' }}>⚙️</span>
+                        <span style={{ animation: 'spin 1s linear infinite', display: 'inline-flex' }}>
+                          <MonoIcon name="settings" size={14} />
+                        </span>
                         Analisando fotos...
                       </>
                     ) : (
@@ -1186,7 +1260,10 @@ const PropertyListScreen = () => {
                 type="submit"
                 style={{ gridColumn: 'span 2', padding: '12px 20px', background: editingProperty ? colors.success : '#1a4d8f', color: colors.surface, border: 'none', borderRadius, cursor: 'pointer', fontWeight: 'bold', fontSize: '16px' }}
               >
-                {editingProperty ? '✅ Atualizar Imóvel' : '💾 Salvar Imóvel'}
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+                  <MonoIcon name={editingProperty ? 'check' : 'file'} size={14} />
+                  {editingProperty ? 'Atualizar Imóvel' : 'Salvar Imóvel'}
+                </span>
               </button>
               </div>
             </form>
@@ -1262,8 +1339,8 @@ const PropertyListScreen = () => {
                     R$ {property.price.toLocaleString('pt-BR')}
                   </div>
                   <div style={{ display: 'flex', gap: '15px', fontSize: '14px', color: colors.textSecondary }}>
-                    <span>🛏️ {property.bedrooms} Quartos</span>
-                    <span>🚿 {property.bathrooms} Banheiros</span>
+                    <span>{property.bedrooms} Quartos</span>
+                    <span>{property.bathrooms} Banheiros</span>
                   </div>
                 </div>
 
@@ -1311,11 +1388,14 @@ const PropertyListScreen = () => {
                       marginBottom: '12px'
                     }}
                   >
-                    📑 Simular financiamento para este imóvel
+                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+                      <MonoIcon name="file" size={14} />
+                      Simular financiamento para este imóvel
+                    </span>
                   </button>
                 )}
 
-                <div style={{ display: 'flex', gap: '8px' }}>
+                <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
                   <button
                     onClick={(e) => {
                       e.stopPropagation();
@@ -1323,7 +1403,10 @@ const PropertyListScreen = () => {
                     }}
                     style={{ flex: 1, padding: '8px 12px', background: '#e3f2fd', border: `1px solid ${colors.primary}`, color: colors.primary, borderRadius, cursor: 'pointer', fontWeight: 'bold', fontSize: '12px' }}
                   >
-                    ✏️ Editar
+                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                      <MonoIcon name="info" size={12} />
+                      Editar
+                    </span>
                   </button>
                   <button
                     onClick={(e) => {
@@ -1332,7 +1415,10 @@ const PropertyListScreen = () => {
                     }}
                     style={{ flex: 1, padding: '8px 12px', background: '#fee2e2', border: '1px solid #ef4444', color: '#ef4444', borderRadius, cursor: 'pointer', fontWeight: 'bold', fontSize: '12px' }}
                   >
-                    🗑️ Deletar
+                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                      <MonoIcon name="error" size={12} />
+                      Deletar
+                    </span>
                   </button>
                 </div>
               </div>
@@ -1353,3 +1439,4 @@ const PropertyListScreen = () => {
 };
 
 export default PropertyListScreen;
+

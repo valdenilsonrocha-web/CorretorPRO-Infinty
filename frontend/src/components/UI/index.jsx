@@ -280,3 +280,4 @@ export const BottomNavigation = ({ items, activeIndex, onItemClick }) => {
     </nav>
   );
 };
+

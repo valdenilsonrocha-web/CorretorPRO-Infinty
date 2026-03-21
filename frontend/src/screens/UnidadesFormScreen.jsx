@@ -3,6 +3,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { getApiBaseUrl } from '../config/api.config';
 import { translateError } from '../utils/errorTranslator';
 import { colors, spacing, borderRadius } from '../config/designSystem';
+import MonoIcon from '../components/MonoIcon';
 
 const UnidadesFormScreen = () => {
   const navigate = useNavigate();
@@ -62,7 +63,7 @@ const UnidadesFormScreen = () => {
         throw new Error(data.error || 'Erro ao criar unidade');
       }
 
-      setSuccess('✓ Unidade cadastrada com sucesso!');
+      setSuccess('Unidade cadastrada com sucesso!');
       setUnidade({
         unitNumber: '',
         tipologia: '',
@@ -135,7 +136,7 @@ const UnidadesFormScreen = () => {
         throw new Error(data.error || 'Erro ao importar unidades');
       }
 
-      setSuccess(`✓ ${data.created} unidade(s) cadastrada(s) com sucesso!`);
+      setSuccess(`${data.created} unidade(s) cadastrada(s) com sucesso!`);
       setLoteData('');
       
       setTimeout(() => navigate('/empreendimento/estoque'), 1500);
@@ -202,7 +203,10 @@ const UnidadesFormScreen = () => {
               cursor: 'pointer'
             }}
           >
-            📝 Unidade por Unidade
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+              <MonoIcon name="clipboard" size={16} />
+              Unidade por Unidade
+            </span>
           </button>
           <button 
             onClick={() => setActiveTab('lote')}
@@ -216,7 +220,10 @@ const UnidadesFormScreen = () => {
               cursor: 'pointer'
             }}
           >
-            📊 Importar Lote
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+              <MonoIcon name="chart" size={16} />
+              Importar Lote
+            </span>
           </button>
         </div>
 
@@ -236,7 +243,10 @@ const UnidadesFormScreen = () => {
               marginBottom: spacing.md,
               border: '1px solid #ff9999'
             }}>
-              ⚠️ {error}
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+                <MonoIcon name="warning" size={14} />
+                {error}
+              </span>
             </div>
           )}
           {success && (
@@ -572,3 +582,4 @@ const UnidadesFormScreen = () => {
 };
 
 export default UnidadesFormScreen;
+

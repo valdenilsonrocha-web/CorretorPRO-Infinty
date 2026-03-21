@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import api from '../config/api.config';
 import { colors, spacing, typography, shadows, borderRadius, transitions } from '../config/designSystem';
+import MonoIcon from '../components/MonoIcon';
 
 const PipelineScreen = () => {
   const navigate = useNavigate();
@@ -12,13 +13,13 @@ const PipelineScreen = () => {
   const [searchTerm, setSearchTerm] = useState('');
 
   const stages = [
-    { id: 'Novo', name: 'Novos Leads', color: '#3b82f6', icon: '🆕' },
-    { id: 'Qualificação', name: 'Qualificação', color: '#8b5cf6', icon: '🔍' },
-    { id: 'Visita', name: 'Visitas', color: '#f59e0b', icon: '🏠' },
-    { id: 'Proposta', name: 'Propostas', color: '#10b981', icon: '📄' },
-    { id: 'Negociação', name: 'Negociação', color: '#ef4444', icon: '💬' },
-    { id: 'Ganho', name: 'Ganhos', color: '#22c55e', icon: '✅' },
-    { id: 'Perdido', name: 'Perdidos', color: '#64748b', icon: '❌' }
+    { id: 'Novo', name: 'Novos Leads', color: '#3b82f6', icon: 'star' },
+    { id: 'Qualificação', name: 'Qualificação', color: '#8b5cf6', icon: 'search' },
+    { id: 'Visita', name: 'Visitas', color: '#f59e0b', icon: 'home' },
+    { id: 'Proposta', name: 'Propostas', color: '#10b981', icon: 'file' },
+    { id: 'Negociação', name: 'Negociação', color: '#ef4444', icon: 'handshake' },
+    { id: 'Ganho', name: 'Ganhos', color: '#22c55e', icon: 'check' },
+    { id: 'Perdido', name: 'Perdidos', color: '#64748b', icon: 'error' }
   ];
 
   useEffect(() => {
@@ -126,8 +127,9 @@ const PipelineScreen = () => {
             >
               ← Voltar
             </button>
-            <h1 style={{ margin: 0, fontSize: '24px', fontWeight: '700' }}>
-              📊 Pipeline de Vendas
+            <h1 style={{ margin: 0, fontSize: '24px', fontWeight: '700', display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <MonoIcon name="chart" size={18} />
+              Pipeline de Vendas
             </h1>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '20px' }}>
@@ -153,7 +155,7 @@ const PipelineScreen = () => {
         }}>
           <input
             type="text"
-            placeholder="🔍 Buscar cliente..."
+            placeholder="Buscar cliente..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             style={{
@@ -177,9 +179,9 @@ const PipelineScreen = () => {
             }}
           >
             <option value="all">Todas as prioridades</option>
-            <option value="high">🔴 Alta</option>
-            <option value="medium">🟡 Média</option>
-            <option value="low">🟢 Baixa</option>
+            <option value="high">Alta</option>
+            <option value="medium">Média</option>
+            <option value="low">Baixa</option>
           </select>
         </div>
 
@@ -218,8 +220,9 @@ const PipelineScreen = () => {
                   fontWeight: '700'
                 }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                    <span style={{ fontSize: '16px' }}>
-                      {stage.icon} {stage.name}
+                    <span style={{ fontSize: '16px', display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+                      <MonoIcon name={stage.icon} size={14} />
+                      {stage.name}
                     </span>
                     <span style={{
                       background: 'rgba(255,255,255,0.3)',
@@ -306,7 +309,7 @@ const PipelineScreen = () => {
                             fontSize: '12px',
                             color: colors.textSecondary
                           }}>
-                            📧 {client.email}
+                            Email: {client.email}
                           </p>
                         )}
 
@@ -316,7 +319,7 @@ const PipelineScreen = () => {
                             fontSize: '12px',
                             color: colors.textSecondary
                           }}>
-                            📱 {client.phone}
+                            Telefone: {client.phone}
                           </p>
                         )}
 
@@ -365,3 +368,4 @@ const PipelineScreen = () => {
 };
 
 export default PipelineScreen;
+

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useSupportAI } from '../context/SupportAIContext';
+import MonoIcon from '../components/MonoIcon';
 
 const SupportScreen = () => {
   const navigate = useNavigate();
@@ -26,7 +27,7 @@ const SupportScreen = () => {
     return (
       <div style={styles.noAccessContainer}>
         <div style={styles.noAccessCard}>
-          <h2>🔒 Suporte IA Exclusivo</h2>
+          <h2>Suporte IA Exclusivo</h2>
           <p>Este recurso está disponível apenas para planos Infinity e superiores.</p>
           <button
             onClick={() => navigate('/dashboard')}
@@ -72,7 +73,10 @@ const SupportScreen = () => {
         >
           ← Voltar
         </button>
-        <h1 style={styles.title}>🤖 Suporte com IA</h1>
+        <h1 style={{ ...styles.title, display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <MonoIcon name="bot" size={18} />
+          Suporte com IA
+        </h1>
         <div style={{ width: '40px' }} />
       </div>
 
@@ -85,7 +89,10 @@ const SupportScreen = () => {
               onClick={newConversation}
               style={styles.newChatButton}
             >
-              ➕ Nova Conversa
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+                <MonoIcon name="star" size={14} />
+                Nova Conversa
+              </span>
             </button>
           </div>
 
@@ -114,7 +121,7 @@ const SupportScreen = () => {
                     onClick={() => deleteConversation(conv.id)}
                     style={styles.deleteButton}
                   >
-                    🗑️
+                    <MonoIcon name="error" size={14} />
                   </button>
                 </div>
               ))
@@ -130,7 +137,10 @@ const SupportScreen = () => {
               onClick={() => setShowCategories(!showCategories)}
               style={styles.categoryToggle}
             >
-              📚 Categorias {showCategories ? '▼' : '▶'}
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+                <MonoIcon name="cap" size={14} />
+                Categorias {showCategories ? '▼' : '▶'}
+              </span>
             </button>
 
             {showCategories && (
@@ -168,7 +178,10 @@ const SupportScreen = () => {
             <div style={styles.messagesContainer}>
               {!currentConversation || currentConversation.messages.length === 0 ? (
                 <div style={styles.welcomeContainer}>
-                  <h2 style={styles.welcomeTitle}>Bem-vindo ao Suporte com IA 🤖</h2>
+                  <h2 style={{ ...styles.welcomeTitle, display: 'flex', alignItems: 'center', gap: '8px' }}>
+                    <MonoIcon name="bot" size={18} />
+                    Bem-vindo ao Suporte com IA
+                  </h2>
                   <p style={styles.welcomeText}>
                     Faça qualquer pergunta sobre como usar o CorretorPRO. Estou aqui para ajudar 24/7!
                   </p>
@@ -615,3 +628,4 @@ const styles = {
 };
 
 export default SupportScreen;
+

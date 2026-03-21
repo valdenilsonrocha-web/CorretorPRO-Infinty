@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { getApiBaseUrl } from '../config/api.config';
 import { translateError } from '../utils/errorTranslator';
 import { colors, spacing, typography, shadows, borderRadius, transitions } from '../config/designSystem';
+import MonoIcon from '../components/MonoIcon';
 
 const EmpreendimentoFormScreen = () => {
   const navigate = useNavigate();
@@ -46,12 +47,12 @@ const EmpreendimentoFormScreen = () => {
           setSuccess('✓ Endereço preenchido automaticamente!');
           setTimeout(() => setSuccess(''), 3000);
         } else {
-          setError('⚠️ CEP não encontrado!');
+          setError('CEP não encontrado!');
           setTimeout(() => setError(''), 3000);
         }
       } catch (error) {
         console.error('Erro ao buscar CEP:', error);
-        setError('❌ Erro ao buscar CEP. Verifique sua conexão.');
+        setError('Erro ao buscar CEP. Verifique sua conexão.');
         setTimeout(() => setError(''), 3000);
       } finally {
         setLoadingCep(false);
@@ -161,7 +162,7 @@ const EmpreendimentoFormScreen = () => {
   return (
     <div style={{ 
       minHeight: '100vh', 
-      background: `linear-gradient(135deg, #0f2744 0%, ${colors.primary 100%)}`,
+      background: `linear-gradient(135deg, #0f2744 0%, ${colors.primary} 100%)`,
       padding: '40px 20px'
     }}>
       <div style={{ maxWidth: '900px', margin: '0 auto' }}>
@@ -171,7 +172,7 @@ const EmpreendimentoFormScreen = () => {
           alignItems: 'center', 
           gap: '16px', 
           marginBottom: '32px',
-          color: colors.surface'
+          color: colors.surface,
         }}>
           <button 
             onClick={() => navigate('/construtora')}
@@ -180,7 +181,7 @@ const EmpreendimentoFormScreen = () => {
               border: 'none',
               borderRadius,
               padding: '10px 14px',
-              color: colors.surface',
+              color: colors.surface,
               cursor: 'pointer',
               fontSize: '18px',
               transition: 'all 0.3s ease'
@@ -190,7 +191,10 @@ const EmpreendimentoFormScreen = () => {
           </button>
           <div>
             <h1 style={{ margin: 0, fontSize: '32px', fontWeight: '800' }}>
-              🏗️ Novo Empreendimento
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+                <MonoIcon name="construction" size={22} />
+                Novo Empreendimento
+              </span>
             </h1>
             <p style={{ margin: '6px 0 0 0', opacity: 0.9, fontSize: '14px' }}>
               Cadastre um novo empreendimento na plataforma
@@ -202,7 +206,7 @@ const EmpreendimentoFormScreen = () => {
         {error && (
           <div style={{
             background: '#fee',
-            color: colors.error',
+            color: colors.error,
             padding: spacing.sm,
             borderRadius,
             marginBottom: spacing.md,
@@ -227,7 +231,7 @@ const EmpreendimentoFormScreen = () => {
         {/* Form */}
         <form onSubmit={handleSubmit}>
           <div style={{
-            background: colors.surface',
+            background: colors.surface,
             borderRadius: '18px',
             padding: '32px',
             boxShadow: '0 8px 32px rgba(0, 0, 0, 0.3)'
@@ -330,7 +334,7 @@ const EmpreendimentoFormScreen = () => {
                     📮 CEP <span style={{ color: '#d32f2f' }}>*</span>
                     {loadingCep && (
                       <span style={{ 
-                        color: colors.warning', 
+                        color: colors.warning, 
                         fontSize: '12px', 
                         marginLeft: '8px',
                         fontWeight: '400'
@@ -467,8 +471,8 @@ const EmpreendimentoFormScreen = () => {
                   padding: spacing.sm,
                   borderRadius,
                   border: 'none',
-                  background: `linear-gradient(135deg, #2ecc71 0%, ${colors.success 100%)}`,
-                  color: colors.surface',
+                  background: `linear-gradient(135deg, #2ecc71 0%, ${colors.success} 100%)`,
+                  color: colors.surface,
                   fontSize: '16px',
                   fontWeight: '800',
                   cursor: 'pointer',
@@ -491,10 +495,10 @@ const EmpreendimentoFormScreen = () => {
                 type="button"
                 onClick={() => navigate('/construtora')}
                 style={{
-                  padding: spacing.sm 32px',
+                  padding: `${spacing.sm} 32px`,
                   borderRadius,
                   border: '2px solid #dfe6e9',
-                  background: colors.surface',
+                  background: colors.surface,
                   color: '#2c3e50',
                   fontSize: '16px',
                   fontWeight: '700',
@@ -505,7 +509,7 @@ const EmpreendimentoFormScreen = () => {
                   e.target.style.background = '#f8f9fa';
                 }}
                 onMouseLeave={(e) => {
-                  e.target.style.background = colors.surface';
+                  e.target.style.background = colors.surface;
                 }}
               >
                 Cancelar
@@ -519,3 +523,4 @@ const EmpreendimentoFormScreen = () => {
 };
 
 export default EmpreendimentoFormScreen;
+

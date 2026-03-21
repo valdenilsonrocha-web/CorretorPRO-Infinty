@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import api from '../config/api.config';
 import { colors, spacing, typography, shadows, borderRadius, transitions } from '../config/designSystem';
+import MonoIcon from '../components/MonoIcon';
 
 const GamificationScreen = () => {
   const navigate = useNavigate();
@@ -11,14 +12,14 @@ const GamificationScreen = () => {
   const [loading, setLoading] = useState(true);
 
   const badges = [
-    { id: 'first_sale', name: 'Primeira Venda', icon: '🏆', color: '#FFD700', requirement: 'Realizar primeira venda' },
-    { id: 'speed_demon', name: 'Velocidade', icon: '⚡', color: '#3b82f6', requirement: 'Fechar venda em menos de 7 dias' },
-    { id: 'closer', name: 'Fechador', icon: '🎯', color: '#ef4444', requirement: '10 vendas no mês' },
-    { id: 'top_performer', name: 'Top Performer', icon: '👑', color: '#8b5cf6', requirement: 'Líder do ranking mensal' },
-    { id: 'marathon', name: 'Maratonista', icon: '🏃', color: '#10b981', requirement: '50+ leads contatados no mês' },
-    { id: 'conversion_king', name: 'Rei da Conversão', icon: '💎', color: '#f59e0b', requirement: 'Taxa de conversão acima de 40%' },
-    { id: 'team_player', name: 'Jogador de Equipe', icon: '🤝', color: '#06b6d4', requirement: 'Ajudar 5+ colegas' },
-    { id: 'millionaire', name: 'Milionário', icon: '💰', color: '#22c55e', requirement: 'R$ 1M+ em vendas' }
+    { id: 'first_sale', name: 'Primeira Venda', icon: 'trophy', color: '#FFD700', requirement: 'Realizar primeira venda' },
+    { id: 'speed_demon', name: 'Velocidade', icon: 'clock', color: '#3b82f6', requirement: 'Fechar venda em menos de 7 dias' },
+    { id: 'closer', name: 'Fechador', icon: 'target', color: '#ef4444', requirement: '10 vendas no mês' },
+    { id: 'top_performer', name: 'Top Performer', icon: 'star', color: '#8b5cf6', requirement: 'Líder do ranking mensal' },
+    { id: 'marathon', name: 'Maratonista', icon: 'analytics', color: '#10b981', requirement: '50+ leads contatados no mês' },
+    { id: 'conversion_king', name: 'Rei da Conversão', icon: 'chart', color: '#f59e0b', requirement: 'Taxa de conversão acima de 40%' },
+    { id: 'team_player', name: 'Jogador de Equipe', icon: 'handshake', color: '#06b6d4', requirement: 'Ajudar 5+ colegas' },
+    { id: 'millionaire', name: 'Milionário', icon: 'money', color: '#22c55e', requirement: 'R$ 1M+ em vendas' }
   ];
 
   useEffect(() => {
@@ -33,7 +34,7 @@ const GamificationScreen = () => {
         {
           id: 1,
           name: 'Maria Santos',
-          avatar: '👩',
+          avatar: 'user',
           sales: 18,
           revenue: 2800000,
           leads: 65,
@@ -45,7 +46,7 @@ const GamificationScreen = () => {
         {
           id: 2,
           name: 'Pedro Costa',
-          avatar: '👨',
+          avatar: 'user',
           sales: 15,
           revenue: 2200000,
           leads: 58,
@@ -57,7 +58,7 @@ const GamificationScreen = () => {
         {
           id: 3,
           name: 'Ana Paula',
-          avatar: '👩',
+          avatar: 'user',
           sales: 12,
           revenue: 1900000,
           leads: 52,
@@ -69,7 +70,7 @@ const GamificationScreen = () => {
         {
           id: 4,
           name: 'Carlos Lima',
-          avatar: '👨',
+          avatar: 'user',
           sales: 10,
           revenue: 1500000,
           leads: 48,
@@ -81,7 +82,7 @@ const GamificationScreen = () => {
         {
           id: 5,
           name: 'Você',
-          avatar: '🙋',
+          avatar: 'user',
           sales: 8,
           revenue: 1200000,
           leads: 42,
@@ -122,8 +123,7 @@ const GamificationScreen = () => {
   };
 
   const getRankMedal = (position) => {
-    const medals = ['🥇', '🥈', '🥉'];
-    return medals[position - 1] || `${position}º`;
+    return `${position}º`;
   };
 
   return (
@@ -151,8 +151,9 @@ const GamificationScreen = () => {
             >
               ← Voltar
             </button>
-            <h1 style={{ margin: 0, fontSize: '24px', fontWeight: '700' }}>
-              🏆 Ranking & Conquistas
+            <h1 style={{ margin: 0, fontSize: '24px', fontWeight: '700', display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <MonoIcon name="trophy" size={18} />
+              Ranking & Conquistas
             </h1>
           </div>
           <select
@@ -183,8 +184,9 @@ const GamificationScreen = () => {
             padding: spacing.md,
             boxShadow: '0 4px 12px rgba(0,0,0,0.05)'
           }}>
-            <h2 style={{ margin: '0 0 20px 0', color: colors.textMain, fontSize: '20px', fontWeight: '700' }}>
-              🏅 Ranking de Desempenho
+            <h2 style={{ margin: '0 0 20px 0', color: colors.textMain, fontSize: '20px', fontWeight: '700', display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <MonoIcon name="trophy" size={16} />
+              Ranking de Desempenho
             </h2>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
@@ -216,7 +218,7 @@ const GamificationScreen = () => {
                   {/* Posição e Avatar */}
                   <div style={{ textAlign: 'center' }}>
                     <div style={{ fontSize: '32px', marginBottom: '4px' }}>
-                      {user.avatar}
+                      <MonoIcon name={user.avatar} size={24} />
                     </div>
                     <div style={{ fontSize: '20px', fontWeight: '700' }}>
                       {getRankMedal(index + 1)}
@@ -275,7 +277,7 @@ const GamificationScreen = () => {
                               borderRadius
                             }}
                           >
-                            {badge.icon}
+                            <MonoIcon name={badge.icon} size={14} />
                           </span>
                         ) : null;
                       })}
@@ -309,7 +311,7 @@ const GamificationScreen = () => {
                   Seu Progresso
                 </h3>
                 <div style={{ fontSize: '48px', textAlign: 'center', margin: '10px 0' }}>
-                  {currentUser.avatar}
+                  <MonoIcon name={currentUser.avatar} size={36} />
                 </div>
                 <div style={{ textAlign: 'center', marginBottom: '16px' }}>
                   <div style={{ fontSize: '20px', fontWeight: '700' }}>{currentUser.name}</div>
@@ -351,8 +353,9 @@ const GamificationScreen = () => {
               padding: spacing.md,
               boxShadow: '0 4px 12px rgba(0,0,0,0.05)'
             }}>
-              <h3 style={{ margin: '0 0 16px 0', color: colors.textMain, fontSize: '18px', fontWeight: '700' }}>
-                🎖️ Conquistas Disponíveis
+              <h3 style={{ margin: '0 0 16px 0', color: colors.textMain, fontSize: '18px', fontWeight: '700', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <MonoIcon name="star" size={16} />
+                Conquistas Disponíveis
               </h3>
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
@@ -372,7 +375,9 @@ const GamificationScreen = () => {
                         gap: '12px'
                       }}
                     >
-                      <div style={{ fontSize: '32px' }}>{badge.icon}</div>
+                      <div style={{ fontSize: '32px' }}>
+                        <MonoIcon name={badge.icon} size={22} />
+                      </div>
                       <div style={{ flex: 1 }}>
                         <div style={{ fontWeight: '700', color: colors.textMain, fontSize: '14px' }}>
                           {badge.name}
@@ -382,7 +387,9 @@ const GamificationScreen = () => {
                         </div>
                       </div>
                       {unlocked && (
-                        <div style={{ fontSize: '20px' }}>✅</div>
+                        <div style={{ fontSize: '20px' }}>
+                          <MonoIcon name="check" size={16} />
+                        </div>
                       )}
                     </div>
                   );
@@ -397,3 +404,4 @@ const GamificationScreen = () => {
 };
 
 export default GamificationScreen;
+

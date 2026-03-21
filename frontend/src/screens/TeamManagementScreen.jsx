@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import api from '../config/api.config';
 import { colors, spacing, typography, shadows, borderRadius, transitions } from '../config/designSystem';
+import MonoIcon from '../components/MonoIcon';
 
 const TeamManagementScreen = () => {
   const navigate = useNavigate();
@@ -39,11 +40,11 @@ const TeamManagementScreen = () => {
 
   const getEventTypeIcon = (type) => {
     const icons = {
-      meeting: '👥',
-      visit: '🏢',
-      training: '📚',
-      deadline: '⏰',
-      other: '📌'
+      meeting: 'team',
+      visit: 'building',
+      training: 'cap',
+      deadline: 'clock',
+      other: 'pin'
     };
     return icons[type] || icons.other;
   };
@@ -73,10 +74,10 @@ const TeamManagementScreen = () => {
       description: 'Equipe especializada em vendas de imóveis',
       leader: 'João Silva',
       members: [
-        { id: 1, name: 'Maria Santos', role: 'member', avatar: '👩', sales: 15, leads: 42, conversionRate: 35.7 },
-        { id: 2, name: 'Pedro Costa', role: 'member', avatar: '👨', sales: 12, leads: 38, conversionRate: 31.6 },
-        { id: 3, name: 'Ana Paula', role: 'co-leader', avatar: '👩', sales: 18, leads: 45, conversionRate: 40.0 },
-        { id: 4, name: 'Carlos Lima', role: 'member', avatar: '👨', sales: 10, leads: 35, conversionRate: 28.6 },
+        { id: 1, name: 'Maria Santos', role: 'member', avatar: 'user', sales: 15, leads: 42, conversionRate: 35.7 },
+        { id: 2, name: 'Pedro Costa', role: 'member', avatar: 'user', sales: 12, leads: 38, conversionRate: 31.6 },
+        { id: 3, name: 'Ana Paula', role: 'co-leader', avatar: 'user', sales: 18, leads: 45, conversionRate: 40.0 },
+        { id: 4, name: 'Carlos Lima', role: 'member', avatar: 'user', sales: 10, leads: 35, conversionRate: 28.6 },
       ]
     };
 
@@ -146,7 +147,7 @@ const TeamManagementScreen = () => {
       type: 'meeting',
       location: ''
     });
-    alert('✅ Evento criado com sucesso!');
+    alert('Evento criado com sucesso!');
   };
 
   const handleToggleMember = (memberId) => {
@@ -176,7 +177,7 @@ const TeamManagementScreen = () => {
             id: member._id,
             name: member.name,
             role: 'member',
-            avatar: ['👩', '👨'][Math.floor(Math.random() * 2)],
+            avatar: 'user',
             sales: 0,
             leads: 0,
             conversionRate: 0
@@ -187,7 +188,7 @@ const TeamManagementScreen = () => {
       setSelectedMembersToAdd([]);
       setShowAddMemberModal(false);
       setSearchTerm('');
-      alert(`✅ ${newMembers.length} membro(s) adicionado(s) com sucesso!`);
+      alert(`${newMembers.length} membro(s) adicionado(s) com sucesso!`);
     } catch (error) {
       console.error('Erro ao adicionar membros:', error);
       setError('Erro ao adicionar membros');
@@ -202,7 +203,7 @@ const TeamManagementScreen = () => {
         ...prev,
         members: prev.members.filter(m => m.id !== memberId)
       }));
-      alert('✅ Membro removido com sucesso!');
+      alert('Membro removido com sucesso!');
     }
   };
 
@@ -210,7 +211,9 @@ const TeamManagementScreen = () => {
     return (
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '100vh' }}>
         <div style={{ textAlign: 'center' }}>
-          <div style={{ fontSize: '48px', marginBottom: spacing.md }}>⏳</div>
+          <div style={{ fontSize: '48px', marginBottom: spacing.md }}>
+            <MonoIcon name="clock" size={32} />
+          </div>
           <p>Carregando dados da equipe...</p>
         </div>
       </div>
@@ -223,7 +226,10 @@ const TeamManagementScreen = () => {
     return (
       <div style={{ minHeight: '100vh', background: `linear-gradient(135deg, #0f2744 0%, ${colors.primary} 100%)`, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: spacing.md }}>
         <div style={{ background: colors.surface, padding: '32px', borderRadius: '16px', maxWidth: '520px', width: '100%', boxShadow: '0 12px 30px rgba(0,0,0,0.15)', textAlign: 'center' }}>
-          <h2 style={{ margin: 0, marginBottom: '12px', color: colors.primary, fontSize: '20px' }}>👤 Plano Individual</h2>
+          <h2 style={{ margin: 0, marginBottom: '12px', color: colors.primary, fontSize: '20px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
+            <MonoIcon name="user" size={16} />
+            Plano Individual
+          </h2>
           <p style={{ margin: 0, marginBottom: spacing.md, color: colors.textSecondary, fontSize: '14px' }}>O plano Infinity é apenas para você. Gerenciamento de equipe não está disponível.</p>
           <p style={{ margin: 0, marginBottom: '24px', color: colors.textTertiary, fontSize: '13px' }}>Para gerenciar uma equipe, faça upgrade para o plano Equipe (até 20 corretores) ou Construtora (até 15).</p>
           <div style={{ display: 'flex', gap: '10px' }}>
@@ -266,7 +272,10 @@ const TeamManagementScreen = () => {
             ← Voltar
           </button>
           <div style={{ textAlign: 'center', flex: 1 }}>
-            <h1 style={{ margin: 0, fontSize: '28px', fontWeight: '700' }}>👥 {teamData.name}</h1>
+            <h1 style={{ margin: 0, fontSize: '28px', fontWeight: '700', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
+              <MonoIcon name="team" size={18} />
+              {teamData.name}
+            </h1>
             <p style={{ margin: '5px 0 0 0', opacity: 0.9 }}>Gestão de Equipe - Líder: {teamData.leader}</p>
           </div>
           <button 
@@ -300,7 +309,9 @@ const TeamManagementScreen = () => {
             color: colors.surface,
             boxShadow: '0 4px 12px rgba(0,153,255,0.3)'
           }}>
-            <div style={{ fontSize: '36px', marginBottom: '10px' }}>📊</div>
+            <div style={{ fontSize: '36px', marginBottom: '10px' }}>
+              <MonoIcon name="chart" size={26} />
+            </div>
             <div style={{ fontSize: '32px', fontWeight: 'bold', marginBottom: '5px' }}>{teamMetrics.totalSales}</div>
             <div style={{ opacity: 0.9 }}>Vendas Totais do Mês</div>
           </div>
@@ -312,7 +323,9 @@ const TeamManagementScreen = () => {
             color: colors.surface,
             boxShadow: '0 4px 12px rgba(39,174,96,0.3)'
           }}>
-            <div style={{ fontSize: '36px', marginBottom: '10px' }}>🎯</div>
+            <div style={{ fontSize: '36px', marginBottom: '10px' }}>
+              <MonoIcon name="target" size={26} />
+            </div>
             <div style={{ fontSize: '32px', fontWeight: 'bold', marginBottom: '5px' }}>{teamMetrics.totalLeads}</div>
             <div style={{ opacity: 0.9 }}>Leads em Atendimento</div>
           </div>
@@ -324,7 +337,9 @@ const TeamManagementScreen = () => {
             color: colors.surface,
             boxShadow: '0 4px 12px rgba(243,156,18,0.3)'
           }}>
-            <div style={{ fontSize: '36px', marginBottom: '10px' }}>📈</div>
+            <div style={{ fontSize: '36px', marginBottom: '10px' }}>
+              <MonoIcon name="analytics" size={26} />
+            </div>
             <div style={{ fontSize: '32px', fontWeight: 'bold', marginBottom: '5px' }}>{teamMetrics.avgConversion}%</div>
             <div style={{ opacity: 0.9 }}>Taxa de Conversão Média</div>
           </div>
@@ -336,7 +351,9 @@ const TeamManagementScreen = () => {
             color: colors.surface,
             boxShadow: '0 4px 12px rgba(231,76,60,0.3)'
           }}>
-            <div style={{ fontSize: '36px', marginBottom: '10px' }}>🏆</div>
+            <div style={{ fontSize: '36px', marginBottom: '10px' }}>
+              <MonoIcon name="trophy" size={26} />
+            </div>
             <div style={{ fontSize: '20px', fontWeight: 'bold', marginBottom: '5px' }}>{teamMetrics.topPerformer.name}</div>
             <div style={{ opacity: 0.9 }}>Melhor Performer ({teamMetrics.topPerformer.sales} vendas)</div>
           </div>
@@ -367,9 +384,24 @@ const TeamManagementScreen = () => {
                 textTransform: 'capitalize'
               }}
             >
-              {tab === 'agenda' && '📅 Agenda da Equipe'}
-              {tab === 'membros' && '👥 Membros'}
-              {tab === 'resultados' && '📊 Resultados'}
+              {tab === 'agenda' && (
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+                  <MonoIcon name="calendar" size={14} />
+                  Agenda da Equipe
+                </span>
+              )}
+              {tab === 'membros' && (
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+                  <MonoIcon name="team" size={14} />
+                  Membros
+                </span>
+              )}
+              {tab === 'resultados' && (
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+                  <MonoIcon name="chart" size={14} />
+                  Resultados
+                </span>
+              )}
             </button>
           ))}
         </div>
@@ -393,7 +425,7 @@ const TeamManagementScreen = () => {
                 >
                   <option value="all">Toda a Equipe</option>
                   {teamData.members.map(member => (
-                    <option key={member.id} value={member.id}>{member.avatar} {member.name}</option>
+                    <option key={member.id} value={member.id}>{member.name}</option>
                   ))}
                 </select>
               </div>
@@ -415,7 +447,7 @@ const TeamManagementScreen = () => {
                   gap: '8px'
                 }}
               >
-                <span style={{ fontSize: '20px' }}>➕</span>
+                <MonoIcon name="star" size={14} />
                 Criar Evento
               </button>
             </div>
@@ -430,7 +462,9 @@ const TeamManagementScreen = () => {
                   borderRadius,
                   color: colors.textTertiary
                 }}>
-                  <div style={{ fontSize: '64px', marginBottom: spacing.md }}>📅</div>
+                  <div style={{ fontSize: '64px', marginBottom: spacing.md }}>
+                    <MonoIcon name="calendar" size={36} />
+                  </div>
                   <p style={{ fontSize: '18px' }}>Nenhum evento encontrado</p>
                 </div>
               ) : (
@@ -450,13 +484,24 @@ const TeamManagementScreen = () => {
                   >
                     <div style={{ flex: 1 }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '8px' }}>
-                        <span style={{ fontSize: '28px' }}>{getEventTypeIcon(event.type)}</span>
+                        <span style={{ fontSize: '28px' }}>
+                          <MonoIcon name={getEventTypeIcon(event.type)} size={18} />
+                        </span>
                         <h3 style={{ margin: 0, fontSize: '18px', color: colors.textMain }}>{event.title}</h3>
                       </div>
                       <div style={{ display: 'flex', gap: '20px', color: colors.textSecondary, fontSize: '14px' }}>
-                        <span>📅 {new Date(event.date).toLocaleDateString('pt-BR')}</span>
-                        <span>🕐 {event.time}</span>
-                        <span>👥 {event.assignedTo.length} membro(s)</span>
+                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                          <MonoIcon name="calendar" size={12} />
+                          {new Date(event.date).toLocaleDateString('pt-BR')}
+                        </span>
+                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                          <MonoIcon name="clock" size={12} />
+                          {event.time}
+                        </span>
+                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                          <MonoIcon name="team" size={12} />
+                          {event.assignedTo.length} membro(s)
+                        </span>
                       </div>
                     </div>
                     <div style={{ display: 'flex', gap: '10px' }}>
@@ -514,12 +559,22 @@ const TeamManagementScreen = () => {
                     alignItems: 'center',
                     justifyContent: 'center'
                   }}>
-                    {member.avatar}
+                    <MonoIcon name={member.avatar} size={28} />
                   </div>
                   <div>
                     <h3 style={{ margin: 0, fontSize: '20px', color: colors.textMain }}>{member.name}</h3>
                     <p style={{ margin: '5px 0 0 0', color: colors.textSecondary }}>
-                      {member.role === 'co-leader' ? '👑 Co-Líder' : '👤 Membro'}
+                      {member.role === 'co-leader' ? (
+                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                          <MonoIcon name="star" size={12} />
+                          Co-Líder
+                        </span>
+                      ) : (
+                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                          <MonoIcon name="user" size={12} />
+                          Membro
+                        </span>
+                      )}
                     </p>
                   </div>
                 </div>
@@ -589,7 +644,7 @@ const TeamManagementScreen = () => {
                 boxShadow: '0 4px 12px rgba(39,174,96,0.3)'
               }}
             >
-              <span style={{ fontSize: '24px' }}>➕</span>
+              <MonoIcon name="star" size={14} />
               Adicionar Novo Membro
             </button>
           </div>
@@ -604,7 +659,10 @@ const TeamManagementScreen = () => {
               boxShadow: '0 4px 12px rgba(0,0,0,0.05)',
               marginBottom: spacing.md
             }}>
-              <h2 style={{ margin: '0 0 20px 0', color: colors.textMain }}>📊 Ranking de Performance</h2>
+              <h2 style={{ margin: '0 0 20px 0', color: colors.textMain, display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <MonoIcon name="chart" size={16} />
+                Ranking de Performance
+              </h2>
               {teamData.members
                 .sort((a, b) => b.sales - a.sales)
                 .map((member, index) => (
@@ -629,9 +687,11 @@ const TeamManagementScreen = () => {
                         minWidth: '40px',
                         textAlign: 'center'
                       }}>
-                        {index === 0 ? '🥇' : index === 1 ? '🥈' : index === 2 ? '🥉' : `${index + 1}º`}
+                        {`${index + 1}º`}
                       </div>
-                      <div style={{ fontSize: '32px' }}>{member.avatar}</div>
+                      <div style={{ fontSize: '32px' }}>
+                        <MonoIcon name={member.avatar} size={20} />
+                      </div>
                       <div>
                         <div style={{ fontSize: '18px', fontWeight: '600', color: colors.textMain }}>{member.name}</div>
                         <div style={{ fontSize: '14px', color: colors.textSecondary }}>
@@ -662,7 +722,9 @@ const TeamManagementScreen = () => {
               textAlign: 'center',
               boxShadow: '0 4px 12px rgba(0,153,255,0.3)'
             }}>
-              <div style={{ fontSize: '48px', marginBottom: '15px' }}>🎉</div>
+              <div style={{ fontSize: '48px', marginBottom: '15px' }}>
+                <MonoIcon name="star" size={28} />
+              </div>
               <h3 style={{ margin: '0 0 10px 0', fontSize: '24px' }}>Parabéns, {teamMetrics.topPerformer.name}!</h3>
               <p style={{ margin: 0, opacity: 0.9 }}>
                 Você é o destaque do mês com {teamMetrics.topPerformer.sales} vendas realizadas!
@@ -679,7 +741,10 @@ const TeamManagementScreen = () => {
               borderRadius: '16px',
               boxShadow: '0 4px 12px rgba(0,0,0,0.05)'
             }}>
-              <h2 style={{ margin: '0 0 16px 0', color: colors.textMain }}>🤖 Treinamento Assistido por IA</h2>
+              <h2 style={{ margin: '0 0 16px 0', color: colors.textMain, display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <MonoIcon name="bot" size={16} />
+                Treinamento Assistido por IA
+              </h2>
               <p style={{ margin: '0 0 20px 0', color: '#555' }}>Geramos roteiro consultivo, respostas a objeções e próxima ação. Nada de dados sensíveis: use cenários fictícios.</p>
 
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '12px', marginBottom: '16px' }}>
@@ -735,7 +800,7 @@ const TeamManagementScreen = () => {
 
               {coachError && (
                 <div style={{ background: '#fee', color: colors.error, padding: '12px 14px', borderRadius, marginBottom: '12px' }}>
-                  ❌ {coachError}
+                  {coachError}
                 </div>
               )}
 
@@ -822,7 +887,10 @@ const TeamManagementScreen = () => {
             maxHeight: '90vh',
             overflowY: 'auto'
           }}>
-            <h2 style={{ margin: '0 0 25px 0', color: colors.textMain }}>📅 Criar Novo Evento</h2>
+            <h2 style={{ margin: '0 0 25px 0', color: colors.textMain, display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <MonoIcon name="calendar" size={16} />
+              Criar Novo Evento
+            </h2>
             
             <form onSubmit={handleCreateEvent}>
               <input
@@ -882,11 +950,11 @@ const TeamManagementScreen = () => {
                   boxSizing: 'border-box'
                 }}
               >
-                <option value="meeting">👥 Reunião</option>
-                <option value="visit">🏢 Visita</option>
-                <option value="training">📚 Treinamento</option>
-                <option value="deadline">⏰ Prazo</option>
-                <option value="other">📌 Outro</option>
+                <option value="meeting">Reunião</option>
+                <option value="visit">Visita</option>
+                <option value="training">Treinamento</option>
+                <option value="deadline">Prazo</option>
+                <option value="other">Outro</option>
               </select>
 
               <input
@@ -1018,7 +1086,10 @@ const TeamManagementScreen = () => {
             maxHeight: '90vh',
             overflowY: 'auto'
           }}>
-            <h2 style={{ margin: '0 0 25px 0', color: colors.textMain }}>➕ Adicionar Novo Membro</h2>
+            <h2 style={{ margin: '0 0 25px 0', color: colors.textMain, display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <MonoIcon name="team" size={16} />
+              Adicionar Novo Membro
+            </h2>
 
             {error && (
               <div style={{
@@ -1029,13 +1100,13 @@ const TeamManagementScreen = () => {
                 marginBottom: '15px',
                 fontSize: '14px'
               }}>
-                ❌ {error}
+                {error}
               </div>
             )}
 
             <input
               type="text"
-              placeholder="🔍 Buscar por nome ou email..."
+              placeholder="Buscar por nome ou email..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               style={{
@@ -1059,7 +1130,7 @@ const TeamManagementScreen = () => {
                 color: '#0099FF',
                 marginBottom: '15px'
               }}>
-                ✓ {selectedMembersToAdd.length} membro(s) selecionado(s)
+                {selectedMembersToAdd.length} membro(s) selecionado(s)
               </div>
             )}
 
@@ -1100,7 +1171,7 @@ const TeamManagementScreen = () => {
                       <div style={{ fontSize: '14px', fontWeight: '600', color: colors.textMain }}>{user.name}</div>
                       <div style={{ fontSize: '12px', color: colors.textSecondary }}>{user.email}</div>
                       <div style={{ fontSize: '11px', color: colors.textTertiary }}>
-                        {user.role === 'corretor' ? '🏠 Corretor' : '👔 Gerente'}
+                        {user.role === 'corretor' ? 'Corretor' : 'Gerente'}
                         {user.cpf && ` • ${user.cpf}`}
                       </div>
                     </div>
@@ -1166,3 +1237,4 @@ const TeamManagementScreen = () => {
 };
 
 export default TeamManagementScreen;
+

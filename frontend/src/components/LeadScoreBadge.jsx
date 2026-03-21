@@ -28,3 +28,4 @@ const LeadScoreBadge = ({ score }) => {
 };
 
 export default LeadScoreBadge;
+

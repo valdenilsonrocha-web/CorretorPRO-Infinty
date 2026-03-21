@@ -1,6 +1,7 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { colors, spacing, typography, shadows, borderRadius, transitions } from '../config/designSystem';
+import MonoIcon from '../components/MonoIcon';
 
 const PlanCard = ({ title, price, features, recommended }) => (
   <div style={{ 
@@ -27,16 +28,24 @@ const PlanCard = ({ title, price, features, recommended }) => (
         left: '50%',
         transform: 'translateX(-50%)'
       }}>
-        ⭐ MAIS POPULAR
+        <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+          <MonoIcon name="star" size={12} />
+          MAIS POPULAR
+        </span>
       </div>
     )}
     <h3 style={{ margin: `${spacing.md} 0 10px 0`, fontSize: '20px', color: colors.textMain }}>{title}</h3>
     <div style={{ fontSize: '32px', fontWeight: 'bold', marginBottom: '5px', color: colors.primary }}>
       R$ {price}
     </div>
-    <div style={{ fontSize: '14px', color: colors.textTertiary, marginBottom: spacing.md }}>{price === '0,00' ? '🎁 GRATUITO' : '/mês'}</div>
+    <div style={{ fontSize: '14px', color: colors.textTertiary, marginBottom: spacing.md }}>{price === '0,00' ? 'GRATUITO' : '/mês'}</div>
     <ul style={{ listStyle: 'none', padding: 0, marginBottom: spacing.md, textAlign: 'left', color: colors.textSecondary }}>
-      {features.map((f, i) => <li key={i} style={{ padding: '10px 0', borderBottom: '1px solid #f0f0f0' }}>✅ {f}</li>)}
+      {features.map((f, i) => (
+        <li key={i} style={{ padding: '10px 0', borderBottom: '1px solid #f0f0f0', display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <MonoIcon name="check" size={12} />
+          {f}
+        </li>
+      ))}
     </ul>
     <button style={{ 
       width: '100%', 
@@ -82,7 +91,7 @@ const SubscriptionScreen = () => {
               fontSize: '18px',
               boxShadow: '0 4px 12px rgba(0,0,0,0.2)'
             }}>
-              💳
+              <MonoIcon name="card" size={16} />
             </span>
             <h1 style={{ margin: 0 }}>Planos</h1>
           </div>
@@ -100,13 +109,13 @@ const SubscriptionScreen = () => {
           <PlanCard 
             title="Básico" 
             price={proPrice} 
-            features={['Gestão de Clientes', 'CRM Completo', 'IA Preditiva Básica', '50 Imóveis', '🎁 GRATUITO']} 
+            features={['Gestão de Clientes', 'CRM Completo', 'IA Preditiva Básica', '50 Imóveis', 'GRATUITO']} 
           />
           <PlanCard 
             title="Infinity" 
             price={infinityPrice} 
             recommended={true}
-            features={['Tudo do Básico', 'IA Generativa (Copiloto)', 'Lição do Dia', 'Imóveis Ilimitados', 'Lead Scoring Avançado', '👤 Apenas você']} 
+            features={['Tudo do Básico', 'IA Generativa (Copiloto)', 'Lição do Dia', 'Imóveis Ilimitados', 'Lead Scoring Avançado', 'Apenas você']} 
           />
           <PlanCard 
             title="Equipe" 

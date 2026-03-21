@@ -89,39 +89,27 @@ html, body {
 
 body {
   min-width: 320px;
-  background: var(--gradient-primary);
-  color: var(--text-white);
+  background-color: #0b1220;
+  background-size: cover;
+  background-position: center top;
+  background-attachment: fixed;
+  color: #eef2f7;
   overflow-x: hidden;
 }
 
-/* Ambient effects - Otimizado com will-change */
-body::before,
-body::after {
+/* Overlay para legibilidade sobre a imagem */
+body::before {
   content: '';
   position: fixed;
-  border-radius: 50%;
-  filter: blur(80px);
+  inset: 0;
+  background: rgba(7, 11, 20, 0.55);
   z-index: -1;
   pointer-events: none;
-  will-change: transform;
-}
-
-body::before {
-  top: -50%;
-  right: -20%;
-  width: 800px;
-  height: 800px;
-  background: radial-gradient(circle, rgba(243, 156, 18, 0.15) 0%, transparent 70%);
-  animation: float 8s ease-in-out infinite;
 }
 
 body::after {
-  bottom: -50%;
-  left: -20%;
-  width: 900px;
-  height: 900px;
-  background: radial-gradient(circle, rgba(38, 101, 184, 0.2) 0%, transparent 70%);
-  animation: float 10s ease-in-out infinite reverse;
+  content: '';
+  display: none;
 }
 
 /* Typography - Responsivo com clamp */
@@ -190,6 +178,19 @@ button:disabled {
   opacity: 0.5;
   cursor: not-allowed;
   transform: none;
+}
+
+/* Ícones monocromáticos (sprite) */
+.mono-icon {
+  display: inline-block;
+  width: var(--icon-size, 18px);
+  height: var(--icon-size, 18px);
+  background-image: url('./assets/icones.png');
+  background-repeat: no-repeat;
+  background-size: 1024px 1024px;
+  background-position: calc(-1 * var(--icon-x, 0px)) calc(-1 * var(--icon-y, 0px));
+  filter: grayscale(1) brightness(1.2);
+  vertical-align: -2px;
 }
 
 /* Scrollbar */

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { colors, spacing, typography, shadows, borderRadius, transitions } from '../config/designSystem';
+import MonoIcon from '../components/MonoIcon';
 
 const LessonScreen = () => {
   const [answer, setAnswer] = useState('');
@@ -79,7 +80,10 @@ const LessonScreen = () => {
             </div>
           ) : (
             <div style={{ background: '#e3fcef', border: '2px solid #006644', padding: spacing.md, borderRadius }}>
-              <h3 style={{ color: '#006644', marginTop: 0 }}>⭐ Nota: {feedback.score}/100</h3>
+              <h3 style={{ color: '#006644', marginTop: 0, display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <MonoIcon name="star" size={16} />
+                Nota: {feedback.score}/100
+              </h3>
               <p style={{ color: colors.textMain, lineHeight: '1.6' }}>{feedback.text}</p>
               <button 
                 onClick={() => { setFeedback(null); setAnswer(''); }}

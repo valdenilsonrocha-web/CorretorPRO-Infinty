@@ -155,3 +155,4 @@ const styles = {
 };
 
 export default ConsentBanner;
+

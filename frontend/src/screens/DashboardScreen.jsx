@@ -1,6 +1,7 @@
 import React, { useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { colors, spacing, typography, shadows, borderRadius, transitions } from '../config/designSystem';
+import MonoIcon from '../components/MonoIcon';
 
 const DashboardScreen = () => {
   const navigate = useNavigate();
@@ -15,20 +16,20 @@ const DashboardScreen = () => {
   };
 
   const menuItems = [
-    { label: 'Imóveis', path: '/properties', icon: '🏠', gradient: brandGradients.primary },
-    { label: 'Clientes', path: '/clients', icon: '🤝', gradient: brandGradients.accent },
-    { label: 'Pipeline', path: '/pipeline', icon: '📊', gradient: brandGradients.secondary, isNew: true },
-    { label: 'Propostas', path: '/proposals', icon: '📄', gradient: brandGradients.primary, isNew: true },
-    { label: 'Tarefas', path: '/tasks', icon: '✅', gradient: brandGradients.error, isNew: true },
-    { label: 'Analytics', path: '/analytics', icon: '📈', gradient: brandGradients.secondary, isNew: true },
-    { label: 'Metas', path: '/goals', icon: '🎯', gradient: brandGradients.accent, isNew: true },
-    { label: 'Gamificação', path: '/gamification', icon: '🏆', gradient: brandGradients.purple, isNew: true },
-    { label: 'Simulador', path: '/financing', icon: '💰', gradient: brandGradients.secondary },
-    { label: 'Minha Equipe', path: '/team', icon: '👥', gradient: brandGradients.purple, isTeamFeature: true },
-    { label: 'Planos', path: '/subscription', icon: '💳', gradient: brandGradients.slate },
-    { label: 'Treinamento', path: '/lessons', icon: '🎓', gradient: brandGradients.error },
-    { label: 'Suporte IA', path: '/support', icon: '🤖', gradient: brandGradients.purple },
-    { label: 'Configurações', path: '/settings', icon: '⚙️', gradient: brandGradients.slate },
+    { label: 'Imóveis', path: '/properties', icon: 'home', gradient: brandGradients.primary },
+    { label: 'Clientes', path: '/clients', icon: 'handshake', gradient: brandGradients.accent },
+    { label: 'Pipeline', path: '/pipeline', icon: 'chart', gradient: brandGradients.secondary, isNew: true },
+    { label: 'Propostas', path: '/proposals', icon: 'file', gradient: brandGradients.primary, isNew: true },
+    { label: 'Tarefas', path: '/tasks', icon: 'check', gradient: brandGradients.error, isNew: true },
+    { label: 'Analytics', path: '/analytics', icon: 'analytics', gradient: brandGradients.secondary, isNew: true },
+    { label: 'Metas', path: '/goals', icon: 'target', gradient: brandGradients.accent, isNew: true },
+    { label: 'Gamificação', path: '/gamification', icon: 'trophy', gradient: brandGradients.purple, isNew: true },
+    { label: 'Simulador', path: '/financing', icon: 'money', gradient: brandGradients.secondary },
+    { label: 'Minha Equipe', path: '/team', icon: 'team', gradient: brandGradients.purple, isTeamFeature: true },
+    { label: 'Planos', path: '/subscription', icon: 'card', gradient: brandGradients.slate },
+    { label: 'Treinamento', path: '/lessons', icon: 'cap', gradient: brandGradients.error },
+    { label: 'Suporte IA', path: '/support', icon: 'bot', gradient: brandGradients.purple },
+    { label: 'Configurações', path: '/settings', icon: 'settings', gradient: brandGradients.slate },
   ];
 
   return (
@@ -55,8 +56,9 @@ const DashboardScreen = () => {
         flexShrink: 0,
       }}>
         <div style={{ maxWidth: '1400px', margin: '0 auto', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: spacing.md }}>
-          <h1 style={{ margin: 0, fontSize: '20px', fontWeight: '700' }}>
-            📊 CorretorPRO
+          <h1 style={{ margin: 0, fontSize: '20px', fontWeight: '700', display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <MonoIcon name="chart" size={18} />
+            CorretorPRO
           </h1>
           <button
             onClick={() => window.location.href = '/login'}
@@ -73,7 +75,10 @@ const DashboardScreen = () => {
               transition: transitions.base,
             }}
           >
-            🚪 Sair
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+              <MonoIcon name="logout" size={14} />
+              Sair
+            </span>
           </button>
         </div>
       </header>
@@ -87,7 +92,10 @@ const DashboardScreen = () => {
           fontSize: '24px',
           fontWeight: '800',
         }}>
-          Bem-vindo! 👋
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+            Bem-vindo!
+            <MonoIcon name="wave" size={18} />
+          </span>
         </h2>
 
         {/* Menu Grid */}
@@ -119,8 +127,8 @@ const DashboardScreen = () => {
                 e.currentTarget.style.boxShadow = shadows.card;
               }}
             >
-              <div style={{ fontSize: '32px', marginBottom: '8px' }}>
-                {item.icon}
+              <div style={{ marginBottom: '8px' }}>
+                <MonoIcon name={item.icon} size={28} />
               </div>
               <h3 style={{ margin: '0 0 4px 0', fontSize: '14px', fontWeight: '600' }}>
                 {item.label}
@@ -160,3 +168,4 @@ const DashboardScreen = () => {
 };
 
 export default DashboardScreen;
+

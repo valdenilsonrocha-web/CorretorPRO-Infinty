@@ -1431,3 +1431,4 @@ const FinancingSimulatorScreen = () => {
 };
 
 export default FinancingSimulatorScreen;
+

@@ -909,3 +909,4 @@ const styles = {
 };
 
 export default MarketAnalysisReport;
+

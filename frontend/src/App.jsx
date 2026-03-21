@@ -1,128 +1,138 @@
-import React, { useState, lazy, Suspense, useEffect } from 'react';
+import ProfileScreen from './screens/ProfileScreen.jsx';
+import React from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import './App.css';
-import ConsentBanner from './components/ConsentBanner.jsx';
-import { SettingsProvider } from './context/SettingsContext.jsx';
+import { initPush } from './services/pushNotifications';
+import { AuthProvider } from './context/AuthContext.jsx';
 import { SupportAIProvider } from './context/SupportAIContext.jsx';
-import SupportAIChatWidget from './components/SupportAIChatWidget.jsx';
+import { SettingsProvider } from './context/SettingsContext.jsx';
+import { I18nProvider } from './context/I18nContext.jsx';
 import ProtectedRoute from './components/ProtectedRoute.jsx';
+import SupportAIChatWidget from './components/SupportAIChatWidget.jsx';
+import ErrorBoundary from './components/ErrorBoundary.jsx';
 
-// Lazy loading de componentes para melhor performance
-const LoginScreen = lazy(() => import('./screens/LoginScreen.jsx'));
-const DashboardScreen = lazy(() => import('./screens/DashboardScreen.jsx'));
-const ClientListScreen = lazy(() => import('./screens/ClientListScreen.jsx'));
-const ClientDetailScreen = lazy(() => import('./screens/ClientDetailScreen.jsx'));
-const PropertyListScreen = lazy(() => import('./screens/PropertyListScreen.jsx'));
-const PropertyDetailScreen = lazy(() => import('./screens/PropertyDetailScreen.jsx'));
-const SubscriptionScreen = lazy(() => import('./screens/SubscriptionScreen.jsx'));
-const LessonScreen = lazy(() => import('./screens/LessonScreen.jsx'));
-const FinancingSimulatorScreen = lazy(() => import('./screens/FinancingSimulatorScreen.jsx'));
-const TeamManagementScreen = lazy(() => import('./screens/TeamManagementScreen.jsx'));
-const PrivacyCenterScreen = lazy(() => import('./screens/PrivacyCenterScreen.jsx'));
-const AddClientScreen = lazy(() => import('./screens/AddClientScreen.jsx'));
-const PipelineScreen = lazy(() => import('./screens/PipelineScreen.jsx'));
-const GamificationScreen = lazy(() => import('./screens/GamificationScreen.jsx'));
-const ProposalGeneratorScreen = lazy(() => import('./screens/ProposalGeneratorScreen.jsx'));
-const TaskManagerScreen = lazy(() => import('./screens/TaskManagerScreen.jsx'));
-const AnalyticsDashboardScreen = lazy(() => import('./screens/AnalyticsDashboardScreen.jsx'));
-const GoalsScreen = lazy(() => import('./screens/GoalsScreen.jsx'));
-const EmpreendimentoFormScreen = lazy(() => import('./screens/EmpreendimentoFormScreen.jsx'));
-const UnidadesFormScreen = lazy(() => import('./screens/UnidadesFormScreen.jsx'));
-const EnterpriseSuiteScreen = lazy(() => import('./screens/EnterpriseSuiteScreen.jsx'));
-const SettingsScreen = lazy(() => import('./screens/SettingsScreen.jsx'));
-const UserTypeSelectionScreen = lazy(() => import('./screens/UserTypeSelectionScreen.jsx'));
-const SupportScreen = lazy(() => import('./pages/SupportScreen.jsx'));
-
-// Lazy loading for watermark images
-const WatermarkContent = () => {
-  const [loaded, setLoaded] = React.useState(false);
-  return (
-    <div className="watermark-container" style={{ opacity: loaded ? 1 : 0, transition: 'opacity 0.3s' }}>
-      <div className="watermark watermark-1">
-        <img src="/infinito.svg" alt="" loading="lazy" onLoad={() => setLoaded(true)} style={{ width: '100%', height: '100%' }} />
-      </div>
-      <div className="watermark watermark-2">
-        <img src="/infinito.svg" alt="" loading="lazy" style={{ width: '100%', height: '100%' }} />
-      </div>
-      <div className="watermark watermark-3">
-        <img src="/infinito.svg" alt="" loading="lazy" style={{ width: '100%', height: '100%' }} />
-      </div>
-    </div>
-  );
-};
-
-// Loading component otimizado
-const LoadingFallback = () => (
-  <div style={{ 
-    minHeight: '100vh', 
-    display: 'flex', 
-    alignItems: 'center', 
-    justifyContent: 'center',
-    background: 'linear-gradient(135deg, #003d82 0%, #1563ba 50%, #2d7fd1 100%)'
-  }}>
-    <div style={{ textAlign: 'center', color: 'white' }}>
-      <div style={{ 
-        fontSize: '48px', 
-        marginBottom: '20px', 
-        animation: 'spin 1s linear infinite',
-        willChange: 'transform'
-      }}>⏳</div>
-      <p style={{ fontSize: '18px' }}>Carregando...</p>
-    </div>
-  </div>
-);
+// Direct imports - sem lazy loading
+import LoginScreen from './screens/LoginScreen.jsx';
+import ResetPasswordScreen from './screens/ResetPasswordScreen.jsx';
+import ForgotPasswordScreen from './screens/ForgotPasswordScreen.jsx';
+import DashboardScreen from './screens/DashboardScreen.jsx';
+import ClientListScreen from './screens/ClientListScreen.jsx';
+import ClientDetailScreen from './screens/ClientDetailScreen.jsx';
+import AddClientScreen from './screens/AddClientScreen.jsx';
+import PropertyListScreen from './screens/PropertyListScreen.jsx';
+import PropertyDetailScreen from './screens/PropertyDetailScreen.jsx';
+import PipelineScreen from './screens/PipelineScreen.jsx';
+import ProposalGeneratorScreen from './screens/ProposalGeneratorScreen.jsx';
+import TaskManagerScreen from './screens/TaskManagerScreen.jsx';
+import AnalyticsDashboardScreen from './screens/AnalyticsDashboardScreen.jsx';
+import GoalsScreen from './screens/GoalsScreen.jsx';
+import GamificationScreen from './screens/GamificationScreen.jsx';
+import FinancingSimulatorScreen from './screens/FinancingSimulatorScreen.jsx';
+import TeamManagementScreen from './screens/TeamManagementScreen.jsx';
+import SubscriptionScreen from './screens/SubscriptionScreen.jsx';
+import SettingsScreen from './screens/SettingsScreen.jsx';
+import LessonScreen from './screens/LessonScreen.jsx';
+import CoachIAScreen from './screens/CoachIAScreen.jsx';
+import MeuDiaScreen from './screens/MeuDiaScreen.jsx';
+import EnterpriseSuiteScreen from './screens/EnterpriseSuiteScreen.jsx';
+import EmpreendimentoFormScreen from './screens/EmpreendimentoFormScreen.jsx';
+import UnidadesFormScreen from './screens/UnidadesFormScreen.jsx';
+import EspelhoVendasScreen from './screens/EspelhoVendasScreen.jsx';
+import PrivacyCenterScreen from './screens/PrivacyCenterScreen.jsx';
+import UserTypeSelectionScreen from './screens/UserTypeSelectionScreen.jsx';
+import MoreScreen from './screens/MoreScreen.jsx';
+import ListingsScreen from './screens/ListingsScreen.jsx';
+import ListingDetailScreen from './screens/ListingDetailScreen.jsx';
+import AdvertiserListScreen from './screens/AdvertiserListScreen.jsx';
+import CampaignCreateScreen from './screens/CampaignCreateScreen.jsx';
+import CampaignAnalyticsDashboard from './screens/CampaignAnalyticsDashboard.jsx';
+import BrokerRegistrationScreen from './screens/BrokerRegistrationScreen.jsx';
+import AnuncianteTipoScreen from './screens/AnuncianteTipoScreen.jsx';
+import ProprietarioScreen from './screens/ProprietarioScreen.jsx';
+import ImobiliariaScreen from './screens/ImobiliariaScreen.jsx';
+import DocumentListScreen from './screens/DocumentListScreen.jsx';
+import DocumentGeneratorScreen from './screens/DocumentGeneratorScreen.jsx';
+import DocumentDetailScreen from './screens/DocumentDetailScreen.jsx';
+import DocumentSignScreen from './screens/DocumentSignScreen.jsx';
 
 function App() {
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  console.log('App component rendering...');
 
-  // Check if user is already authenticated on mount
-  useEffect(() => {
-    const token = localStorage.getItem('token');
-    if (token) {
-      setIsAuthenticated(true);
-    }
+  React.useEffect(() => {
+    initPush().catch((error) => {
+      console.warn('Falha ao inicializar push:', error?.message || error);
+    });
   }, []);
-
+  
   return (
-    <SettingsProvider>
+    <AuthProvider>
       <SupportAIProvider>
-        <Router>
-          <WatermarkContent />
-          <ConsentBanner />
-          <SupportAIChatWidget />
-          <Suspense fallback={<LoadingFallback />}>
-            <Routes>
-              <Route path="/" element={isAuthenticated ? <Navigate to="/dashboard" /> : <Navigate to="/login" />} />
-              <Route path="/login" element={<LoginScreen setIsAuthenticated={setIsAuthenticated} />} />
+        <SettingsProvider>
+          <I18nProvider>
+            <Router>
+              <Routes>
+              <Route path="/" element={<Navigate to="/login" replace />} />
+              <Route path="/login" element={<LoginScreen />} />
+              <Route path="/forgot-password" element={<ForgotPasswordScreen />} />
+              <Route path="/reset-password" element={<ResetPasswordScreen />} />
+              <Route path="/dashboard" element={<ProtectedRoute element={<DashboardScreen />} />} />
+              <Route path="/clients" element={<ProtectedRoute element={<ClientListScreen />} />} />
+              <Route path="/clients/new" element={<ProtectedRoute element={<AddClientScreen />} />} />
+              <Route path="/clients/:id" element={<ProtectedRoute element={<ClientDetailScreen />} />} />
+              <Route path="/client/:id" element={<ProtectedRoute element={<ClientDetailScreen />} />} />
+              <Route path="/clients/:id/edit" element={<ProtectedRoute element={<AddClientScreen />} />} />
+              <Route path="/properties" element={<ProtectedRoute element={<PropertyListScreen />} />} />
+              <Route path="/property/:id" element={<ProtectedRoute element={<PropertyDetailScreen />} />} />
+              <Route path="/anuncios" element={<ProtectedRoute element={<ListingsScreen />} />} />
+              <Route path="/anuncios/:id" element={<ProtectedRoute element={<ListingDetailScreen />} />} />
+              <Route path="/pipeline" element={<ProtectedRoute element={<PipelineScreen />} />} />
+              <Route path="/proposals" element={<ProtectedRoute element={<ProposalGeneratorScreen />} requiredPlans={["infinity", "team", "construtora", "enterprise"]} requiredUserTypes={["broker", "builder", "buyer", "advertiser_individual"]} />} />
+              <Route path="/tasks" element={<ProtectedRoute element={<ErrorBoundary><TaskManagerScreen /></ErrorBoundary>} />} />
+              <Route path="/analytics" element={<ProtectedRoute element={<AnalyticsDashboardScreen />} requiredPlans={["infinity", "team", "construtora", "enterprise"]} requiredUserTypes={["broker", "builder", "advertiser_individual"]} />} />
+              <Route path="/goals" element={<ProtectedRoute element={<GoalsScreen />} requiredPlans={["infinity", "team", "construtora", "enterprise"]} requiredUserTypes={["broker", "builder", "advertiser_individual"]} />} />
+              <Route path="/gamification" element={<ProtectedRoute element={<GamificationScreen />} requiredPlans={["infinity", "team", "construtora", "enterprise"]} requiredUserTypes={["broker", "builder", "advertiser_individual"]} />} />
+              <Route path="/financing" element={<ProtectedRoute element={<FinancingSimulatorScreen />} />} />
+              <Route path="/team" element={<ProtectedRoute element={<TeamManagementScreen />} requiredPlans={["team", "construtora", "enterprise"]} requiredUserTypes={["broker", "builder"]} />} />
+              <Route path="/lessons" element={<ProtectedRoute element={<LessonScreen />} requiredPlans={["infinity", "team", "construtora", "enterprise"]} requiredUserTypes={["broker", "builder", "advertiser_individual"]} />} />
+              <Route path="/coach-ia" element={<ProtectedRoute element={<CoachIAScreen />} />} />
+              <Route path="/meu-dia" element={<ProtectedRoute element={<MeuDiaScreen />} />} />
+              <Route path="/mais" element={<ProtectedRoute element={<MoreScreen />} />} />
+              <Route path="/enterprise" element={<ProtectedRoute element={<EnterpriseSuiteScreen />} requiredPlans={["infinity", "team", "construtora", "enterprise"]} requiredUserTypes={["builder"]} />} />
+              <Route path="/construtora" element={<ProtectedRoute element={<EnterpriseSuiteScreen />} requiredPlans={["infinity", "team", "construtora", "enterprise"]} requiredUserTypes={["builder"]} />} />
+              <Route path="/anunciante" element={<ProtectedRoute element={<EnterpriseSuiteScreen />} requiredPlans={["infinity", "team", "construtora", "enterprise"]} requiredUserTypes={["builder", "advertiser_individual"]} />} />
+              <Route path="/anunciantes" element={<ProtectedRoute element={<AdvertiserListScreen />} requiredPlans={["infinity", "team", "construtora", "enterprise"]} requiredUserTypes={["builder"]} />} />
+              <Route path="/anunciante/tipo" element={<ProtectedRoute element={<AnuncianteTipoScreen />} requiredPlans={["infinity", "team", "construtora", "enterprise"]} requiredUserTypes={["builder", "advertiser_individual"]} />} />
+              <Route path="/proprietario" element={<ProtectedRoute element={<ProprietarioScreen />} requiredUserTypes={["advertiser_individual"]} />} />
+              <Route path="/imobiliaria" element={<ProtectedRoute element={<ImobiliariaScreen />} requiredPlans={["infinity", "team", "construtora", "enterprise"]} requiredUserTypes={["builder"]} />} />
+              <Route path="/empreendimentos/novo" element={<ProtectedRoute element={<EmpreendimentoFormScreen />} requiredPlans={["infinity", "team", "construtora", "enterprise"]} requiredUserTypes={["builder"]} />} />
+              <Route path="/empreendimento/novo" element={<ProtectedRoute element={<EmpreendimentoFormScreen />} requiredPlans={["infinity", "team", "construtora", "enterprise"]} requiredUserTypes={["builder"]} />} />
+              <Route path="/empreendimento/:empreendimentoId/unidades" element={<ProtectedRoute element={<UnidadesFormScreen />} requiredPlans={["infinity", "team", "construtora", "enterprise"]} requiredUserTypes={["builder"]} />} />
+              <Route path="/unidades/novo" element={<ProtectedRoute element={<UnidadesFormScreen />} requiredPlans={["infinity", "team", "construtora", "enterprise"]} requiredUserTypes={["builder"]} />} />
+              <Route path="/campanhas/novo" element={<ProtectedRoute element={<CampaignCreateScreen />} requiredPlans={["infinity", "team", "construtora", "enterprise"]} requiredUserTypes={["builder", "advertiser_individual"]} />} />
+              <Route path="/campanhas/analytics" element={<ProtectedRoute element={<CampaignAnalyticsDashboard />} requiredPlans={["infinity", "team", "construtora", "enterprise"]} requiredUserTypes={["builder", "advertiser_individual"]} />} />
+              <Route path="/espelho-vendas" element={<ProtectedRoute element={<EspelhoVendasScreen />} requiredPlans={["infinity", "team", "construtora", "enterprise"]} requiredUserTypes={["builder"]} />} />
+              <Route path="/privacy" element={<ProtectedRoute element={<PrivacyCenterScreen />} />} />
+              <Route path="/user-type" element={<UserTypeSelectionScreen />} />
               <Route path="/select-user-type" element={<UserTypeSelectionScreen />} />
-              <Route path="/dashboard" element={<ProtectedRoute element={<DashboardScreen />} isAuthenticated={isAuthenticated} />} />
-              <Route path="/clients" element={<ProtectedRoute element={<ClientListScreen />} isAuthenticated={isAuthenticated} />} />
-              <Route path="/clients/new" element={<ProtectedRoute element={<AddClientScreen />} isAuthenticated={isAuthenticated} />} />
-              <Route path="/client/:id" element={<ProtectedRoute element={<ClientDetailScreen />} isAuthenticated={isAuthenticated} />} />
-              <Route path="/properties" element={<ProtectedRoute element={<PropertyListScreen />} isAuthenticated={isAuthenticated} />} />
-              <Route path="/property/:id" element={<ProtectedRoute element={<PropertyDetailScreen />} isAuthenticated={isAuthenticated} />} />
-              <Route path="/subscription" element={<ProtectedRoute element={<SubscriptionScreen />} isAuthenticated={isAuthenticated} />} />
-              <Route path="/lessons" element={<ProtectedRoute element={<LessonScreen />} isAuthenticated={isAuthenticated} />} />
-              <Route path="/financing" element={<ProtectedRoute element={<FinancingSimulatorScreen />} isAuthenticated={isAuthenticated} />} />
-              <Route path="/team" element={<ProtectedRoute element={<TeamManagementScreen />} isAuthenticated={isAuthenticated} />} />
-              <Route path="/privacidade" element={<ProtectedRoute element={<PrivacyCenterScreen />} isAuthenticated={isAuthenticated} />} />
-              <Route path="/pipeline" element={<ProtectedRoute element={<PipelineScreen />} isAuthenticated={isAuthenticated} />} />
-              <Route path="/gamification" element={<ProtectedRoute element={<GamificationScreen />} isAuthenticated={isAuthenticated} />} />
-              <Route path="/proposals" element={<ProtectedRoute element={<ProposalGeneratorScreen />} isAuthenticated={isAuthenticated} />} />
-              <Route path="/tasks" element={<ProtectedRoute element={<TaskManagerScreen />} isAuthenticated={isAuthenticated} />} />
-              <Route path="/analytics" element={<ProtectedRoute element={<AnalyticsDashboardScreen />} isAuthenticated={isAuthenticated} />} />
-              <Route path="/goals" element={<ProtectedRoute element={<GoalsScreen />} isAuthenticated={isAuthenticated} />} />
-              <Route path="/construtora" element={<ProtectedRoute element={<EnterpriseSuiteScreen />} isAuthenticated={isAuthenticated} />} />
-              <Route path="/empreendimento/novo" element={<ProtectedRoute element={<EmpreendimentoFormScreen />} isAuthenticated={isAuthenticated} />} />
-              <Route path="/empreendimento/:empreendimentoId/unidades" element={<ProtectedRoute element={<UnidadesFormScreen />} isAuthenticated={isAuthenticated} />} />
-              <Route path="/settings" element={<ProtectedRoute element={<SettingsScreen />} isAuthenticated={isAuthenticated} />} />
-              <Route path="/support" element={<ProtectedRoute element={<SupportScreen />} isAuthenticated={isAuthenticated} />} />
-            </Routes>
-          </Suspense>
-        </Router>
+              <Route path="/profile" element={<ProtectedRoute element={<ProfileScreen />} />} />
+              <Route path="/plans" element={<ProtectedRoute element={<SubscriptionScreen />} />} />
+              <Route path="/subscription" element={<ProtectedRoute element={<SubscriptionScreen />} />} />
+              <Route path="/settings" element={<ProtectedRoute element={<SettingsScreen />} />} />
+              <Route path="/corretores/novo" element={<ProtectedRoute element={<BrokerRegistrationScreen />} />} />
+              <Route path="/documents" element={<ProtectedRoute element={<DocumentListScreen />} />} />
+              <Route path="/documents/new" element={<ProtectedRoute element={<DocumentGeneratorScreen />} />} />
+              <Route path="/documents/:id/edit" element={<ProtectedRoute element={<DocumentGeneratorScreen />} />} />
+              <Route path="/documents/:id" element={<ProtectedRoute element={<DocumentDetailScreen />} />} />
+              <Route path="/sign/:id" element={<DocumentSignScreen />} />
+              </Routes>
+              <SupportAIChatWidget />
+            </Router>
+          </I18nProvider>
+        </SettingsProvider>
       </SupportAIProvider>
-    </SettingsProvider>
+    </AuthProvider>
   );
 }
 
 export default App;
+

@@ -1,21 +1,92 @@
-import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import React, { useState, useEffect } from 'react';
+import { useNavigate, useLocation } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext.jsx';
 import { colors, spacing, typography, shadows, borderRadius, transitions } from '../config/designSystem';
+import MonoIcon from '../components/MonoIcon';
+
+const isBrokerAdvertiserProfile = (tipoAnunciante) => String(tipoAnunciante || '').trim().toLowerCase() === 'corretor_autonomo';
+
+const isBuilderAdvertiserProfile = (tipoAnunciante) => {
+  const normalizedTipo = String(tipoAnunciante || '').trim().toLowerCase();
+  return normalizedTipo === 'construtora_incorporadora' || normalizedTipo === 'imobiliaria';
+};
+
+const toNormalizedUserType = (value) => {
+  const normalized = String(value || '').trim().toLowerCase();
+  if (normalized === 'builder' || normalized === 'construtor' || normalized === 'construtora') return 'builder';
+  if (normalized === 'advertiser_individual' || normalized === 'proprietario') return 'advertiser_individual';
+  return 'broker';
+};
 
 const UserTypeSelectionScreen = () => {
   const navigate = useNavigate();
+  const location = useLocation();
+  const { user } = useAuth();
   const [loading, setLoading] = useState(false);
+
+  // Se o usuário já tem um tipo definido, redirecionar automaticamente
+  useEffect(() => {
+    const forceSelection = new URLSearchParams(location.search).get('force') === '1';
+    if (forceSelection) return;
+
+    const storedType = user?.userType || localStorage.getItem('userType');
+    const tipoAnunciante = user?.tipoAnunciante || localStorage.getItem('tipoAnunciante');
+    if (!storedType) return;
+
+    if (isBrokerAdvertiserProfile(tipoAnunciante)) {
+      localStorage.setItem('userType', 'broker');
+      navigate('/dashboard', { replace: true });
+      return;
+    }
+
+    const normalizedType = toNormalizedUserType(storedType);
+    if (normalizedType === 'builder') {
+      const tipo = String(tipoAnunciante || '').trim().toLowerCase();
+      if (tipo === 'imobiliaria') {
+        navigate('/imobiliaria', { replace: true });
+      } else if (tipo === 'construtora_incorporadora') {
+        navigate('/anunciante', { replace: true });
+      } else {
+        navigate('/anunciante/tipo', { replace: true });
+      }
+    } else if (normalizedType === 'advertiser_individual') {
+      navigate('/proprietario', { replace: true });
+    } else {
+      navigate('/dashboard', { replace: true });
+    }
+  }, [user, navigate, location.search]);
 
   const handleSelectType = (type) => {
     setLoading(true);
+    let normalizedType = 'broker';
+    if (type === 'construtor' || type === 'construtora' || type === 'builder') {
+      normalizedType = 'builder';
+    }
+    if (type === 'anunciante' || type === 'advertiser') {
+      normalizedType = 'advertiser_individual';
+    }
+
     // Salvar tipo de usuário em localStorage
-    localStorage.setItem('userType', type);
+    localStorage.setItem('userType', normalizedType);
     localStorage.setItem('isAuthenticated', 'true');
     
     // Navegar para o dashboard apropriado
-    if (type === 'construtor') {
-      navigate('/construtora');
+    if (normalizedType === 'builder') {
+      const tipoAnunciante = user?.tipoAnunciante || localStorage.getItem('tipoAnunciante');
+      const tipo = String(tipoAnunciante || '').trim().toLowerCase();
+      if (tipo === 'imobiliaria') {
+        navigate('/imobiliaria');
+      } else if (tipo === 'construtora_incorporadora') {
+        navigate('/anunciante');
+      } else {
+        localStorage.removeItem('tipoAnunciante');
+        navigate('/anunciante/tipo');
+      }
+    } else if (normalizedType === 'advertiser_individual') {
+      localStorage.removeItem('tipoAnunciante');
+      navigate('/anunciante/tipo');
     } else {
+      localStorage.removeItem('tipoAnunciante');
       navigate('/dashboard');
     }
   };
@@ -59,7 +130,7 @@ const UserTypeSelectionScreen = () => {
 
   const cardStyle = (isActive) => ({
     background: 'rgba(255,255,255,0.95)',
-    borderRadius: '16px',
+    borderRadius,
     padding: '40px 30px',
     cursor: 'pointer',
     transition: 'all 0.3s ease',
@@ -162,7 +233,10 @@ const UserTypeSelectionScreen = () => {
         zIndex: 10,
       }}>
         <div style={contentStyle}>
-          <h1 style={titleStyle}>🎯 Bem-vindo ao CorretorPRO!</h1>
+          <h1 style={{ ...titleStyle, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '12px' }}>
+            <MonoIcon name="target" size={26} />
+            Bem-vindo ao CorretorPRO!
+          </h1>
           <p style={subtitleStyle}>Escolha seu tipo de perfil para começar</p>
 
           <div style={cardsContainerStyle}>
@@ -172,7 +246,9 @@ const UserTypeSelectionScreen = () => {
               onMouseEnter={(e) => e.currentTarget.style.transform = 'scale(1.05)'}
               onMouseLeave={(e) => e.currentTarget.style.transform = 'scale(1)'}
             >
-              <span style={iconStyle}>👤</span>
+              <span style={iconStyle}>
+                <MonoIcon name="user" size={28} />
+              </span>
               <h2 style={cardTitleStyle}>Corretor</h2>
               <p style={cardDescriptionStyle}>
                 Gerencie seus clientes, imóveis e vendas com nossa plataforma intuitiva
@@ -203,7 +279,9 @@ const UserTypeSelectionScreen = () => {
               onMouseEnter={(e) => e.currentTarget.style.transform = 'scale(1.05)'}
               onMouseLeave={(e) => e.currentTarget.style.transform = 'scale(1)'}
             >
-              <span style={iconStyle}>🏗️</span>
+              <span style={iconStyle}>
+                <MonoIcon name="construction" size={28} />
+              </span>
               <h2 style={cardTitleStyle}>Construtor/Imobiliária</h2>
               <p style={cardDescriptionStyle}>
                 Suite Enterprise para gerenciar empreendimentos e múltiplas filiais
@@ -222,6 +300,36 @@ const UserTypeSelectionScreen = () => {
                 disabled={loading}
               >
                 {loading ? 'Carregando...' : 'Acessar Suite Enterprise'}
+              </button>
+            </div>
+
+            {/* Anunciante Card */}
+            <div
+              style={cardStyle(false)}
+              onMouseEnter={(e) => e.currentTarget.style.transform = 'scale(1.05)'}
+              onMouseLeave={(e) => e.currentTarget.style.transform = 'scale(1)'}
+            >
+              <span style={iconStyle}>
+                <MonoIcon name="megaphone" size={28} />
+              </span>
+              <h2 style={cardTitleStyle}>Anunciante</h2>
+              <p style={cardDescriptionStyle}>
+                Ideal para proprietários e anunciantes que querem publicar, captar leads e acompanhar resultados.
+              </p>
+              <div style={featureListStyle}>
+                <div style={featureItemStyle}>✓ Gestão de Anúncios</div>
+                <div style={featureItemStyle}>✓ Leads e Atendimento</div>
+                <div style={featureItemStyle}>✓ Materiais de Divulgação</div>
+                <div style={featureItemStyle}>✓ Simulador Comercial</div>
+                <div style={featureItemStyle}>✓ BI de Campanhas</div>
+                <div style={featureItemLastStyle}>✓ Fluxo Simplificado</div>
+              </div>
+              <button
+                style={buttonStyle(false)}
+                onClick={() => handleSelectType('anunciante')}
+                disabled={loading}
+              >
+                {loading ? 'Carregando...' : 'Entrar como Anunciante'}
               </button>
             </div>
           </div>
@@ -248,3 +356,4 @@ const UserTypeSelectionScreen = () => {
 };
 
 export default UserTypeSelectionScreen;
+

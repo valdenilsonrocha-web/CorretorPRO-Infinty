@@ -216,3 +216,4 @@ const styles = {
 };
 
 export default PrivacyCenterScreen;
+

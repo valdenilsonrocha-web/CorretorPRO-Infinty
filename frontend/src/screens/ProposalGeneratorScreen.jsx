@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { colors, spacing, typography, shadows, borderRadius, transitions } from '../config/designSystem';
+import MonoIcon from '../components/MonoIcon';
 
 const ProposalGeneratorScreen = () => {
   const navigate = useNavigate();
@@ -49,28 +50,28 @@ const ProposalGeneratorScreen = () => {
     {
       id: 'professional',
       name: 'Profissional',
-      icon: '💼',
+      icon: 'handshake',
       description: 'Visual clean e corporativo',
       color: '#1a4d8f'
     },
     {
       id: 'luxury',
       name: 'Luxo',
-      icon: '👑',
+      icon: 'trophy',
       description: 'Elegante e sofisticado',
       color: '#8b5cf6'
     },
     {
       id: 'modern',
       name: 'Moderno',
-      icon: '🎨',
+      icon: 'palette',
       description: 'Design contemporâneo',
       color: '#10b981'
     },
     {
       id: 'simple',
       name: 'Simples',
-      icon: '📄',
+      icon: 'file',
       description: 'Direto ao ponto',
       color: '#64748b'
     }
@@ -127,16 +128,19 @@ const ProposalGeneratorScreen = () => {
   };
 
   const downloadPDF = () => {
-    alert('🎉 Funcionalidade de download de PDF será implementada em breve!\n\nPor enquanto, você pode usar Ctrl+P para imprimir a proposta.');
+    alert('Funcionalidade de download de PDF será implementada em breve!\n\nPor enquanto, você pode usar Ctrl+P para imprimir a proposta.');
   };
 
   const sendEmail = () => {
-    alert('📧 Funcionalidade de envio por email será implementada em breve!');
+    alert('Funcionalidade de envio por email será implementada em breve!');
   };
 
   const renderStep1 = () => (
     <div style={{ display: 'grid', gap: '20px' }}>
-      <h2 style={{ margin: 0, color: colors.textMain, fontSize: '22px' }}>👤 Dados do Cliente</h2>
+      <h2 style={{ margin: 0, color: colors.textMain, fontSize: '22px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+        <MonoIcon name="user" size={18} />
+        Dados do Cliente
+      </h2>
       
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '15px' }}>
         <div>
@@ -244,7 +248,10 @@ const ProposalGeneratorScreen = () => {
 
   const renderStep2 = () => (
     <div style={{ display: 'grid', gap: '20px' }}>
-      <h2 style={{ margin: 0, color: colors.textMain, fontSize: '22px' }}>🏠 Dados do Imóvel</h2>
+      <h2 style={{ margin: 0, color: colors.textMain, fontSize: '22px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+        <MonoIcon name="home" size={18} />
+        Dados do Imóvel
+      </h2>
       
       <div style={{ display: 'grid', gap: '15px' }}>
         <div>
@@ -374,7 +381,10 @@ const ProposalGeneratorScreen = () => {
 
   const renderStep3 = () => (
     <div style={{ display: 'grid', gap: '20px' }}>
-      <h2 style={{ margin: 0, color: colors.textMain, fontSize: '22px' }}>💰 Condições Financeiras e Template</h2>
+      <h2 style={{ margin: 0, color: colors.textMain, fontSize: '22px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+        <MonoIcon name="money" size={18} />
+        Condições Financeiras e Template
+      </h2>
       
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '15px' }}>
         <div>
@@ -491,7 +501,9 @@ const ProposalGeneratorScreen = () => {
                 background: formData.template === template.id ? template.color + '10' : colors.surface
               }}
             >
-              <div style={{ fontSize: '32px', marginBottom: '8px' }}>{template.icon}</div>
+              <div style={{ fontSize: '32px', marginBottom: '8px', display: 'flex', justifyContent: 'center' }}>
+                <MonoIcon name={template.icon} size={24} />
+              </div>
               <div style={{ fontWeight: '700', fontSize: '14px', color: colors.textMain }}>{template.name}</div>
               <div style={{ fontSize: '11px', color: colors.textSecondary, marginTop: '4px' }}>{template.description}</div>
             </div>
@@ -532,7 +544,17 @@ const ProposalGeneratorScreen = () => {
             cursor: loading || !formData.downPayment ? 'not-allowed' : 'pointer'
           }}
         >
-          {loading ? '⏳ Gerando proposta...' : '✨ Gerar Proposta'}
+          {loading ? (
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+              <MonoIcon name="clock" size={14} />
+              Gerando proposta...
+            </span>
+          ) : (
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+              <MonoIcon name="star" size={14} />
+              Gerar Proposta
+            </span>
+          )}
         </button>
       </div>
     </div>
@@ -557,8 +579,9 @@ const ProposalGeneratorScreen = () => {
           color: colors.surface
         }}>
           <div>
-            <h2 style={{ margin: 0, fontSize: '20px', fontWeight: '700' }}>
-              ✅ Proposta Gerada com Sucesso!
+            <h2 style={{ margin: 0, fontSize: '20px', fontWeight: '700', display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <MonoIcon name="check" size={16} />
+              Proposta Gerada com Sucesso!
             </h2>
             <p style={{ margin: '4px 0 0 0', fontSize: '13px', opacity: 0.9 }}>
               Proposta #{generatedProposal.proposalNumber}
@@ -577,7 +600,10 @@ const ProposalGeneratorScreen = () => {
                 cursor: 'pointer'
               }}
             >
-              📥 Download PDF
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+                <MonoIcon name="file" size={14} />
+                Download PDF
+              </span>
             </button>
             <button
               onClick={sendEmail}
@@ -591,7 +617,10 @@ const ProposalGeneratorScreen = () => {
                 cursor: 'pointer'
               }}
             >
-              📧 Enviar por Email
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+                <MonoIcon name="info" size={14} />
+                Enviar por Email
+              </span>
             </button>
             <button
               onClick={() => {
@@ -608,7 +637,10 @@ const ProposalGeneratorScreen = () => {
                 cursor: 'pointer'
               }}
             >
-              ✨ Nova Proposta
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+                <MonoIcon name="star" size={14} />
+                Nova Proposta
+              </span>
             </button>
           </div>
         </div>
@@ -628,7 +660,9 @@ const ProposalGeneratorScreen = () => {
             borderBottom: `3px solid ${selectedTemplate.color}`,
             marginBottom: '30px'
           }}>
-            <div style={{ fontSize: '48px', marginBottom: '10px' }}>{selectedTemplate.icon}</div>
+            <div style={{ fontSize: '48px', marginBottom: '10px', display: 'flex', justifyContent: 'center' }}>
+              <MonoIcon name={selectedTemplate.icon} size={32} />
+            </div>
             <h1 style={{ margin: '0 0 10px 0', color: selectedTemplate.color, fontSize: '32px' }}>
               PROPOSTA COMERCIAL
             </h1>
@@ -642,8 +676,9 @@ const ProposalGeneratorScreen = () => {
 
           {/* Dados do Cliente */}
           <div style={{ marginBottom: '30px' }}>
-            <h2 style={{ color: selectedTemplate.color, fontSize: '20px', marginBottom: '15px', borderBottom: `2px solid ${selectedTemplate.color}20`, paddingBottom: '8px' }}>
-              👤 Dados do Cliente
+            <h2 style={{ color: selectedTemplate.color, fontSize: '20px', marginBottom: '15px', borderBottom: `2px solid ${selectedTemplate.color}20`, paddingBottom: '8px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <MonoIcon name="user" size={16} />
+              Dados do Cliente
             </h2>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px', fontSize: '15px' }}>
               <div><strong>Nome:</strong> {generatedProposal.clientName}</div>
@@ -655,8 +690,9 @@ const ProposalGeneratorScreen = () => {
 
           {/* Dados do Imóvel */}
           <div style={{ marginBottom: '30px' }}>
-            <h2 style={{ color: selectedTemplate.color, fontSize: '20px', marginBottom: '15px', borderBottom: `2px solid ${selectedTemplate.color}20`, paddingBottom: '8px' }}>
-              🏠 Dados do Imóvel
+            <h2 style={{ color: selectedTemplate.color, fontSize: '20px', marginBottom: '15px', borderBottom: `2px solid ${selectedTemplate.color}20`, paddingBottom: '8px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <MonoIcon name="home" size={16} />
+              Dados do Imóvel
             </h2>
             <div style={{ fontSize: '15px' }}>
               <div style={{ marginBottom: '10px' }}>
@@ -675,8 +711,9 @@ const ProposalGeneratorScreen = () => {
 
           {/* Condições Comerciais */}
           <div style={{ marginBottom: '30px' }}>
-            <h2 style={{ color: selectedTemplate.color, fontSize: '20px', marginBottom: '15px', borderBottom: `2px solid ${selectedTemplate.color}20`, paddingBottom: '8px' }}>
-              💰 Condições Comerciais
+            <h2 style={{ color: selectedTemplate.color, fontSize: '20px', marginBottom: '15px', borderBottom: `2px solid ${selectedTemplate.color}20`, paddingBottom: '8px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <MonoIcon name="money" size={16} />
+              Condições Comerciais
             </h2>
             <div style={{
               background: `${selectedTemplate.color}10`,
@@ -743,7 +780,10 @@ const ProposalGeneratorScreen = () => {
               textAlign: 'center',
               marginTop: '30px'
             }}>
-              <strong>⏰ Proposta válida até:</strong> {new Date(generatedProposal.validUntil).toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' })}
+              <strong style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                <MonoIcon name="clock" size={14} />
+                Proposta válida até:
+              </strong> {new Date(generatedProposal.validUntil).toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' })}
             </div>
           )}
 
@@ -769,10 +809,10 @@ const ProposalGeneratorScreen = () => {
   };
 
   const steps = [
-    { number: 1, label: 'Cliente', icon: '👤' },
-    { number: 2, label: 'Imóvel', icon: '🏠' },
-    { number: 3, label: 'Condições', icon: '💰' },
-    { number: 4, label: 'Proposta', icon: '📄' }
+    { number: 1, label: 'Cliente', icon: 'user' },
+    { number: 2, label: 'Imóvel', icon: 'home' },
+    { number: 3, label: 'Condições', icon: 'money' },
+    { number: 4, label: 'Proposta', icon: 'file' }
   ];
 
   return (
@@ -800,8 +840,9 @@ const ProposalGeneratorScreen = () => {
             >
               ← Voltar
             </button>
-            <h1 style={{ margin: 0, fontSize: '24px', fontWeight: '700' }}>
-              📝 Gerador de Propostas
+            <h1 style={{ margin: 0, fontSize: '24px', fontWeight: '700', display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <MonoIcon name="clipboard" size={18} />
+              Gerador de Propostas
             </h1>
           </div>
         </div>
@@ -841,7 +882,7 @@ const ProposalGeneratorScreen = () => {
                     fontWeight: '700',
                     boxShadow: step >= s.number ? '0 4px 12px rgba(16, 185, 129, 0.3)' : 'none'
                   }}>
-                    {step > s.number ? '✓' : s.icon}
+                    <MonoIcon name={step > s.number ? 'check' : s.icon} size={18} />
                   </div>
                   <span style={{
                     fontSize: '13px',
@@ -882,3 +923,4 @@ const ProposalGeneratorScreen = () => {
 };
 
 export default ProposalGeneratorScreen;
+

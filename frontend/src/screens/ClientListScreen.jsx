@@ -4,6 +4,7 @@ import LeadScoreBadge from '../components/LeadScoreBadge';
 import { getApiBaseUrl } from '../config/api.config';
 import { translateError } from '../utils/errorTranslator';
 import { colors, spacing, typography, shadows, borderRadius, transitions } from '../config/designSystem';
+import MonoIcon from '../components/MonoIcon';
 const ClientListScreen = () => {
   const [clients, setClients] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -157,7 +158,10 @@ const ClientListScreen = () => {
       }}>
         <div style={{ maxWidth: '1200px', margin: '0 auto', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <button onClick={() => navigate('/dashboard')} style={{ background: 'none', border: 'none', color: colors.surface, fontSize: '18px', cursor: 'pointer', fontWeight: 600 }}>← Voltar</button>
-          <h1 style={{ margin: 0, flex: 1, textAlign: 'center', ...typography.headline2, color: colors.surface }}>👥 Meus Clientes</h1>
+          <h1 style={{ margin: 0, flex: 1, textAlign: 'center', ...typography.headline2, color: colors.surface, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
+            <MonoIcon name="team" size={18} />
+            Meus Clientes
+          </h1>
           <button onClick={() => window.location.href = '/login'} style={{ padding: spacing.sm, background: 'rgba(255,255,255,0.2)', color: colors.surface, border: `1px solid ${colors.surface}`, borderRadius, cursor: 'pointer', fontWeight: 600 }}>Sair</button>
         </div>
       </header>
@@ -228,7 +232,7 @@ const ClientListScreen = () => {
             marginBottom: spacing.md,
             border: `1px solid ${colors.error}`,
           }}>
-            ❌ {error}
+            {error}
           </div>
         )}
         {loading && (
@@ -292,8 +296,8 @@ const ClientListScreen = () => {
                       {(client.preferences?.neighborhoods || []).slice(0, 3).join(', ') || '—'}
                     </td>
                     <td style={{ padding: '15px', textAlign: 'center' }}>
-                      <button style={{ marginRight: '8px', padding: '6px 10px', background: '#e3f2fd', border: `1px solid ${colors.primary}`, borderRadius: '4px', cursor: 'pointer' }}>📞</button>
-                      <button style={{ padding: '6px 10px', background: '#e3f2fd', border: `1px solid ${colors.primary}`, borderRadius: '4px', cursor: 'pointer' }}>📧</button>
+                      <button style={{ marginRight: '8px', padding: '6px 10px', background: '#e3f2fd', border: `1px solid ${colors.primary}`, borderRadius: '4px', cursor: 'pointer' }}>Ligar</button>
+                      <button style={{ padding: '6px 10px', background: '#e3f2fd', border: `1px solid ${colors.primary}`, borderRadius: '4px', cursor: 'pointer' }}>Email</button>
                     </td>
                   </tr>
                 ))
@@ -333,7 +337,7 @@ const ClientListScreen = () => {
             </div>
 
             {importError && (
-              <div style={{ background: '#fee', color: colors.error, padding: '10px 12px', borderRadius }}>❌ {importError}</div>
+              <div style={{ background: '#fee', color: colors.error, padding: '10px 12px', borderRadius }}>{importError}</div>
             )}
             {importSuccess && (
               <div style={{ background: '#e8f5e9', color: '#2e7d32', padding: '10px 12px', borderRadius }}>✓ {importSuccess}</div>

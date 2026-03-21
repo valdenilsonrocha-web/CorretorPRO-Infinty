@@ -3,6 +3,7 @@ import { translateError } from '../utils/errorTranslator';
 import { useNavigate } from 'react-router-dom';
 import { getApiBaseUrl } from '../config/api.config';
 import { colors, spacing, typography, shadows, borderRadius, transitions } from '../config/designSystem';
+import MonoIcon from '../components/MonoIcon';
 
 const tabs = [
   { id: 'estoque', label: 'Estoque Vivo' },
@@ -200,12 +201,15 @@ const EnterpriseSuiteScreen = () => {
               border: 'none',
               borderRadius,
               padding: '10px 14px',
-              color: colors.surface',
+              color: colors.surface,
               cursor: 'pointer',
               fontSize: '18px'
             }}>←</button>
             <div>
-              <h1 style={{ margin: 0, color: colors.surface', fontSize: '28px', fontWeight: '800' }}>🏗️ Construtora Suite</h1>
+              <h1 style={{ margin: 0, color: colors.surface, fontSize: '28px', fontWeight: '800', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <MonoIcon name="construction" size={22} />
+                Construtora Suite
+              </h1>
               <p style={{ margin: '6px 0 0 0', color: 'rgba(255,255,255,0.8)', fontSize: '14px' }}>Estoque vivo, reservas digitais e BI em um só lugar</p>
             </div>
           </div>
@@ -216,8 +220,8 @@ const EnterpriseSuiteScreen = () => {
                 padding: '10px 18px', 
                 borderRadius, 
                 border: 'none', 
-                background: `linear-gradient(135deg, #2ecc71 0%, ${colors.success 100%)}`,
-                color: colors.surface', 
+                background: `linear-gradient(135deg, #2ecc71 0%, ${colors.success} 100%)`,
+                color: colors.surface, 
                 cursor: 'pointer', 
                 fontWeight: '700',
                 display: 'flex',
@@ -235,7 +239,10 @@ const EnterpriseSuiteScreen = () => {
                 e.target.style.boxShadow = '0 4px 12px rgba(46, 204, 113, 0.3)';
               }}
             >
-              🏗️ Novo Empreendimento
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+                <MonoIcon name="construction" size={16} />
+                Novo Empreendimento
+              </span>
             </button>
             <select value={period} onChange={(e) => setPeriod(e.target.value)} style={{
               padding: '10px 14px', borderRadius, border: 'none', fontWeight: '700'
@@ -244,7 +251,7 @@ const EnterpriseSuiteScreen = () => {
                 <option key={p.value} value={p.value}>{p.label}</option>
               ))}
             </select>
-            <button onClick={fetchOverview} style={{ padding: '10px 14px', borderRadius, border: 'none', background: 'rgba(255,255,255,0.16)', color: colors.surface', cursor: 'pointer', fontWeight: '700' }}>Atualizar</button>
+            <button onClick={fetchOverview} style={{ padding: '10px 14px', borderRadius, border: 'none', background: 'rgba(255,255,255,0.16)', color: colors.surface, cursor: 'pointer', fontWeight: '700' }}>Atualizar</button>
           </div>
         </div>
 
@@ -258,8 +265,8 @@ const EnterpriseSuiteScreen = () => {
                 borderRadius,
                 border: 'none',
                 cursor: 'pointer',
-                background: activeTab === tab.id ? colors.surface' : 'rgba(255,255,255,0.12)',
-                color: activeTab === tab.id ? colors.primary' : colors.surface',
+                background: activeTab === tab.id ? colors.surface : 'rgba(255,255,255,0.12)',
+                color: activeTab === tab.id ? colors.primary : colors.surface,
                 fontWeight: '800',
                 letterSpacing: '0.2px'
               }}
@@ -272,8 +279,8 @@ const EnterpriseSuiteScreen = () => {
 
       <div style={{ maxWidth: '1400px', margin: '0 auto', padding: '0 24px 32px 24px', display: 'grid', gap: '20px' }}>
         {error && (
-          <div style={{ background: '#fee', color: colors.error', padding: '12px 14px', borderRadius, border: '1px solid #f5c6cb' }}>
-            ❌ {error}
+          <div style={{ background: '#fee', color: colors.error, padding: '12px 14px', borderRadius, border: '1px solid #f5c6cb' }}>
+            {error}
           </div>
         )}
         {success && (
@@ -282,11 +289,11 @@ const EnterpriseSuiteScreen = () => {
           </div>
         )}
         {loading && (
-          <div style={{ color: colors.surface', textAlign: 'center', padding: spacing.md }}>Carregando dados...</div>
+          <div style={{ color: colors.surface, textAlign: 'center', padding: spacing.md }}>Carregando dados...</div>
         )}
 
         {!loading && activeTab === 'estoque' && (
-          <div style={{ background: colors.surface', borderRadius: '18px', padding: spacing.md, boxShadow: '0 8px 24px rgba(0,0,0,0.12)' }}>
+          <div style={{ background: colors.surface, borderRadius: '18px', padding: spacing.md, boxShadow: '0 8px 24px rgba(0,0,0,0.12)' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '18px', flexWrap: 'wrap', gap: '12px' }}>
               <div>
                 <h3 style={{ margin: 0, color: '#2c3e50', fontSize: '20px', fontWeight: '800' }}>Estoque Vivo</h3>
@@ -295,7 +302,7 @@ const EnterpriseSuiteScreen = () => {
               <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
                 <button 
                   onClick={() => navigate('/empreendimento/novo')}
-                  style={{ padding: '12px 18px', borderRadius, border: 'none', background: `linear-gradient(135deg, #2ecc71 0%, ${colors.success 100%)}`, color: colors.surface', fontWeight: '800', cursor: 'pointer' }}
+                  style={{ padding: '12px 18px', borderRadius, border: 'none', background: `linear-gradient(135deg, #2ecc71 0%, ${colors.success} 100%)`, color: colors.surface, fontWeight: '800', cursor: 'pointer' }}
                 >
                   + Novo Empreendimento
                 </button>
@@ -308,11 +315,11 @@ const EnterpriseSuiteScreen = () => {
                     }
                     navigate(`/empreendimento/${empId}/unidades`);
                   }}
-                  style={{ padding: '12px 18px', borderRadius, border: 'none', background: `linear-gradient(135deg, ${colors.primary 0%, colors.primary 100%)}`, color: colors.surface', fontWeight: '800', cursor: 'pointer' }}
+                    style={{ padding: '12px 18px', borderRadius, border: 'none', background: `linear-gradient(135deg, ${colors.primary} 0%, ${colors.primary} 100%)`, color: colors.surface, fontWeight: '800', cursor: 'pointer' }}
                 >
                   + Adicionar Unidades
                 </button>
-                <button style={{ padding: '12px 18px', borderRadius, border: 'none', background: `linear-gradient(135deg, ${colors.warning 0%, colors.warning 100%)}`, color: colors.surface', fontWeight: '800', cursor: 'pointer' }}>
+                <button style={{ padding: '12px 18px', borderRadius, border: 'none', background: `linear-gradient(135deg, ${colors.warning} 0%, ${colors.warning} 100%)`, color: colors.surface, fontWeight: '800', cursor: 'pointer' }}>
                   + Criar Campanha
                 </button>
               </div>
@@ -323,12 +330,12 @@ const EnterpriseSuiteScreen = () => {
                   border: '1px solid #ecf0f1', borderRadius: '14px', padding: spacing.sm, background: '#fdfdfd'
                 }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
-                    <strong style={{ color: colors.primary' }}>{u.unidade}</strong>
+                    <strong style={{ color: colors.primary }}>{u.unidade}</strong>
                     <span style={{
                       padding: '4px 10px',
                       borderRadius,
-                      background: u.status === 'disponivel' ? '#2ecc71' : u.status === 'reservado' ? colors.warning' : colors.error',
-                      color: colors.surface',
+                      background: u.status === 'disponivel' ? '#2ecc71' : u.status === 'reservado' ? colors.warning : colors.error,
+                      color: colors.surface,
                       fontSize: '12px',
                       fontWeight: '700'
                     }}>
@@ -339,10 +346,10 @@ const EnterpriseSuiteScreen = () => {
                   <div style={{ color: '#7f8c8d', fontSize: '13px', marginBottom: '8px' }}>Vista {u.vista} • {u.andar}º • Torre {u.torre}</div>
                   <div style={{ color: colors.primary, fontSize: '18px', fontWeight: '800', marginBottom: '10px' }}>{formatCurrency(u.preco)}</div>
                   <div style={{ display: 'flex', gap: '8px' }}>
-                    <button onClick={() => { setSelectedUnit(u); setShowReservaModal(true); }} style={{ flex: 1, padding: '10px', borderRadius, border: 'none', background: `linear-gradient(135deg, ${colors.primary 0%, colors.primary 100%)}`, color: colors.surface', fontWeight: '700', cursor: 'pointer' }}>
+                    <button onClick={() => { setSelectedUnit(u); setShowReservaModal(true); }} style={{ flex: 1, padding: '10px', borderRadius, border: 'none', background: `linear-gradient(135deg, ${colors.primary} 0%, ${colors.primary} 100%)`, color: colors.surface, fontWeight: '700', cursor: 'pointer' }}>
                       Reservar
                     </button>
-                    <button onClick={() => { setSelectedUnit(u); handleGerarProposta(); }} style={{ flex: 1, padding: '10px', borderRadius, border: '1px solid #dfe6e9', background: colors.surface', color: '#2c3e50', fontWeight: '700', cursor: 'pointer' }}>
+                    <button onClick={() => { setSelectedUnit(u); handleGerarProposta(); }} style={{ flex: 1, padding: '10px', borderRadius, border: '1px solid #dfe6e9', background: colors.surface, color: '#2c3e50', fontWeight: '700', cursor: 'pointer' }}>
                       Proposta
                     </button>
                   </div>
@@ -353,10 +360,10 @@ const EnterpriseSuiteScreen = () => {
         )}
 
         {!loading && activeTab === 'pipeline' && (
-          <div style={{ background: colors.surface', borderRadius: '18px', padding: spacing.md, boxShadow: '0 8px 24px rgba(0,0,0,0.12)' }}>
+          <div style={{ background: colors.surface, borderRadius: '18px', padding: spacing.md, boxShadow: '0 8px 24px rgba(0,0,0,0.12)' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
               <h3 style={{ margin: 0, color: '#2c3e50', fontSize: '20px', fontWeight: '800' }}>Pipeline por Empreendimento</h3>
-              <button onClick={handlePipelineSave} disabled={savingPipeline} style={{ padding: '10px 14px', borderRadius, border: 'none', background: savingPipeline ? '#ccc' : 'linear-gradient(135deg, colors.success 0%, colors.success 100%)', color: colors.surface', fontWeight: '800', cursor: savingPipeline ? 'not-allowed' : 'pointer' }}>
+              <button onClick={handlePipelineSave} disabled={savingPipeline} style={{ padding: '10px 14px', borderRadius, border: 'none', background: savingPipeline ? '#ccc' : `linear-gradient(135deg, ${colors.success} 0%, ${colors.success} 100%)`, color: colors.surface, fontWeight: '800', cursor: savingPipeline ? 'not-allowed' : 'pointer' }}>
                 {savingPipeline ? 'Salvando...' : 'Salvar pipeline'}
               </button>
             </div>
@@ -376,10 +383,10 @@ const EnterpriseSuiteScreen = () => {
             </div>
             <div style={{ marginTop: '18px', display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
               {data.campanhas.map((camp) => (
-                <div key={camp.id} style={{ flex: '1 1 260px', borderRadius: '14px', padding: spacing.sm, border: '1px solid #ecf0f1', background: colors.surface', boxShadow: '0 4px 10px rgba(0,0,0,0.05)' }}>
+                <div key={camp.id} style={{ flex: '1 1 260px', borderRadius: '14px', padding: spacing.sm, border: '1px solid #ecf0f1', background: colors.surface, boxShadow: '0 4px 10px rgba(0,0,0,0.05)' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '6px' }}>
                     <strong style={{ color: '#2c3e50' }}>{camp.nome}</strong>
-                    <span style={{ color: camp.status === 'ativa' ? '#2ecc71' : colors.warning', fontWeight: '700', fontSize: '12px' }}>{camp.status}</span>
+                    <span style={{ color: camp.status === 'ativa' ? '#2ecc71' : colors.warning, fontWeight: '700', fontSize: '12px' }}>{camp.status}</span>
                   </div>
                   <div style={{ color: '#7f8c8d', fontSize: '13px', marginBottom: '8px' }}>{camp.canal}</div>
                   <div style={{ display: 'flex', gap: '12px', color: '#2c3e50', fontWeight: '700', fontSize: '13px' }}>
@@ -394,7 +401,7 @@ const EnterpriseSuiteScreen = () => {
         )}
 
         {!loading && activeTab === 'simulador' && (
-          <div style={{ background: colors.surface', borderRadius: '18px', padding: spacing.md, boxShadow: '0 8px 24px rgba(0,0,0,0.12)', display: 'grid', gap: '16px' }}>
+          <div style={{ background: colors.surface, borderRadius: '18px', padding: spacing.md, boxShadow: '0 8px 24px rgba(0,0,0,0.12)', display: 'grid', gap: '16px' }}>
             <h3 style={{ margin: 0, color: '#2c3e50', fontSize: '20px', fontWeight: '800' }}>Simulador Corporativo</h3>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '12px' }}>
               <div>
@@ -424,17 +431,17 @@ const EnterpriseSuiteScreen = () => {
               </div>
             </div>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '12px' }}>
-              <div style={{ background: `linear-gradient(135deg, ${colors.primary 0%, colors.primary 100%)}`, borderRadius: '14px', padding: spacing.sm, color: colors.surface' }}>
+              <div style={{ background: `linear-gradient(135deg, ${colors.primary} 0%, ${colors.primary} 100%)`, borderRadius: '14px', padding: spacing.sm, color: colors.surface }}>
                 <div style={{ fontSize: '12px', opacity: 0.8 }}>Parcela estimada</div>
                 <div style={{ fontSize: '24px', fontWeight: '800' }}>{simResult ? formatCurrency(simResult.parcela) : '—'}</div>
                 <div style={{ fontSize: '13px', opacity: 0.9 }}>Sistema PRICE • CET 8.3% a.a.</div>
               </div>
-              <div style={{ background: `linear-gradient(135deg, #2ecc71 0%, ${colors.success 100%)}`, borderRadius: '14px', padding: spacing.sm, color: colors.surface' }}>
+              <div style={{ background: `linear-gradient(135deg, #2ecc71 0%, ${colors.success} 100%)`, borderRadius: '14px', padding: spacing.sm, color: colors.surface }}>
                 <div style={{ fontSize: '12px', opacity: 0.8 }}>Valor financiado</div>
                 <div style={{ fontSize: '24px', fontWeight: '800' }}>{simResult ? formatCurrency(simResult.valorFinanciado) : '—'}</div>
                 <div style={{ fontSize: '13px', opacity: 0.9 }}>Entrada + subsídio aplicados</div>
               </div>
-              <div style={{ background: `linear-gradient(135deg, ${colors.warning 0%, colors.warning 100%)}`, borderRadius: '14px', padding: spacing.sm, color: colors.surface' }}>
+              <div style={{ background: `linear-gradient(135deg, ${colors.warning} 0%, ${colors.warning} 100%)`, borderRadius: '14px', padding: spacing.sm, color: colors.surface }}>
                 <div style={{ fontSize: '12px', opacity: 0.8 }}>Melhor programa</div>
                 <div style={{ fontSize: '24px', fontWeight: '800' }}>{simResult ? simResult.programa : simInputs.programa}</div>
                 <div style={{ fontSize: '13px', opacity: 0.9 }}>Subsídio sugerido {formatCurrency(simResult ? simResult.subsidioConsiderado : simInputs.subsidio)}</div>
@@ -447,7 +454,7 @@ const EnterpriseSuiteScreen = () => {
                 borderRadius,
                 border: 'none',
                 background: 'linear-gradient(135deg, #8e44ad 0%, #9b59b6 100%)',
-                color: colors.surface',
+                color: colors.surface,
                 fontWeight: '800',
                 cursor: 'pointer'
               }}>
@@ -457,7 +464,7 @@ const EnterpriseSuiteScreen = () => {
                 padding: '14px',
                 borderRadius,
                 border: '1px solid #dfe6e9',
-                background: colors.surface',
+                background: colors.surface,
                 color: '#2c3e50',
                 fontWeight: '800',
                 cursor: 'pointer'
@@ -469,7 +476,7 @@ const EnterpriseSuiteScreen = () => {
         )}
 
         {!loading && activeTab === 'reservas' && (
-          <div style={{ background: colors.surface', borderRadius: '18px', padding: spacing.md, boxShadow: '0 8px 24px rgba(0,0,0,0.12)' }}>
+          <div style={{ background: colors.surface, borderRadius: '18px', padding: spacing.md, boxShadow: '0 8px 24px rgba(0,0,0,0.12)' }}>
             <h3 style={{ margin: 0, color: '#2c3e50', fontSize: '20px', fontWeight: '800', marginBottom: '14px' }}>Reservas e Dossiês</h3>
             <div style={{ overflowX: 'auto' }}>
               <table style={{ width: '100%', borderCollapse: 'separate', borderSpacing: '0 10px' }}>
@@ -486,7 +493,7 @@ const EnterpriseSuiteScreen = () => {
                       <td style={{ padding: '12px 8px', fontWeight: '700', color: '#2c3e50' }}>{r.unidade}</td>
                       <td style={{ padding: '12px 8px', color: '#2c3e50' }}>{r.cliente}</td>
                       <td style={{ padding: '12px 8px', color: '#2c3e50' }}>{r.status}</td>
-                      <td style={{ padding: '12px 8px', color: colors.warning', fontWeight: '700' }}>{r.expira}</td>
+                      <td style={{ padding: '12px 8px', color: colors.warning, fontWeight: '700' }}>{r.expira}</td>
                       <td style={{ padding: '12px 8px', color: '#2c3e50' }}>{r.documentos}</td>
                     </tr>
                   ))}
@@ -497,10 +504,10 @@ const EnterpriseSuiteScreen = () => {
         )}
 
         {!loading && activeTab === 'materiais' && (
-          <div style={{ background: colors.surface', borderRadius: '18px', padding: spacing.md, boxShadow: '0 8px 24px rgba(0,0,0,0.12)' }}>
+          <div style={{ background: colors.surface, borderRadius: '18px', padding: spacing.md, boxShadow: '0 8px 24px rgba(0,0,0,0.12)' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px', flexWrap: 'wrap', gap: '10px' }}>
               <h3 style={{ margin: 0, color: '#2c3e50', fontSize: '20px', fontWeight: '800' }}>Materiais de Venda</h3>
-              <button onClick={handleUploadMaterial} disabled={uploadingMaterial} style={{ padding: '10px 16px', borderRadius, border: '1px solid #dfe6e9', background: uploadingMaterial ? colors.border' : colors.surface', cursor: uploadingMaterial ? 'not-allowed' : 'pointer', fontWeight: '700' }}>{uploadingMaterial ? 'Enviando...' : 'Upload'}</button>
+              <button onClick={handleUploadMaterial} disabled={uploadingMaterial} style={{ padding: '10px 16px', borderRadius, border: '1px solid #dfe6e9', background: uploadingMaterial ? colors.border : colors.surface, cursor: uploadingMaterial ? 'not-allowed' : 'pointer', fontWeight: '700' }}>{uploadingMaterial ? 'Enviando...' : 'Upload'}</button>
             </div>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '12px' }}>
               {data.materiais.map((m) => (
@@ -509,8 +516,8 @@ const EnterpriseSuiteScreen = () => {
                   <div style={{ color: '#2c3e50', fontWeight: '700', marginBottom: '4px' }}>{m.nome}</div>
                   <div style={{ color: '#7f8c8d', fontSize: '13px' }}>Versão {m.versao} • {m.tamanho}</div>
                   <div style={{ marginTop: '10px', display: 'flex', gap: '8px' }}>
-                    <button style={{ flex: 1, padding: '10px', borderRadius, border: 'none', background: `linear-gradient(135deg, ${colors.primary 0%, colors.primary 100%)}`, color: colors.surface', fontWeight: '700', cursor: 'pointer' }}>Copiar link</button>
-                    <button style={{ flex: 1, padding: '10px', borderRadius, border: '1px solid #dfe6e9', background: colors.surface', color: '#2c3e50', fontWeight: '700', cursor: 'pointer' }}>Download</button>
+                    <button style={{ flex: 1, padding: '10px', borderRadius, border: 'none', background: `linear-gradient(135deg, ${colors.primary} 0%, ${colors.primary} 100%)`, color: colors.surface, fontWeight: '700', cursor: 'pointer' }}>Copiar link</button>
+                    <button style={{ flex: 1, padding: '10px', borderRadius, border: '1px solid #dfe6e9', background: colors.surface, color: '#2c3e50', fontWeight: '700', cursor: 'pointer' }}>Download</button>
                   </div>
                 </div>
               ))}
@@ -519,20 +526,20 @@ const EnterpriseSuiteScreen = () => {
         )}
 
         {!loading && activeTab === 'bi' && (
-          <div style={{ background: colors.surface', borderRadius: '18px', padding: spacing.md, boxShadow: '0 8px 24px rgba(0,0,0,0.12)' }}>
+          <div style={{ background: colors.surface, borderRadius: '18px', padding: spacing.md, boxShadow: '0 8px 24px rgba(0,0,0,0.12)' }}>
             <h3 style={{ margin: 0, color: '#2c3e50', fontSize: '20px', fontWeight: '800', marginBottom: '14px' }}>BI Vendas e VGV</h3>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '12px', marginBottom: '12px' }}>
-              <div style={{ background: `linear-gradient(135deg, #2ecc71 0%, ${colors.success 100%)}`, borderRadius: '14px', padding: spacing.sm, color: colors.surface' }}>
+              <div style={{ background: `linear-gradient(135deg, #2ecc71 0%, ${colors.success} 100%)`, borderRadius: '14px', padding: spacing.sm, color: colors.surface }}>
                 <div style={{ fontSize: '12px', opacity: 0.8 }}>VGV Acumulado</div>
                 <div style={{ fontSize: '26px', fontWeight: '800' }}>{formatCurrency(data.bi.vgvTotal)}</div>
                 <div style={{ fontSize: '13px', opacity: 0.9 }}>Meta {formatCurrency(data.bi.vgvMeta)}</div>
               </div>
-              <div style={{ background: `linear-gradient(135deg, ${colors.primary 0%, colors.primary 100%)}`, borderRadius: '14px', padding: spacing.sm, color: colors.surface' }}>
+              <div style={{ background: `linear-gradient(135deg, ${colors.primary} 0%, ${colors.primary} 100%)`, borderRadius: '14px', padding: spacing.sm, color: colors.surface }}>
                 <div style={{ fontSize: '12px', opacity: 0.8 }}>VSO (meses)</div>
                 <div style={{ fontSize: '26px', fontWeight: '800' }}>{data.bi.vso} m</div>
                 <div style={{ fontSize: '13px', opacity: 0.9 }}>Absorção {data.bi.absorcao}%</div>
               </div>
-              <div style={{ background: `linear-gradient(135deg, ${colors.warning 0%, colors.warning 100%)}`, borderRadius: '14px', padding: spacing.sm, color: colors.surface' }}>
+              <div style={{ background: `linear-gradient(135deg, ${colors.warning} 0%, ${colors.warning} 100%)`, borderRadius: '14px', padding: spacing.sm, color: colors.surface }}>
                 <div style={{ fontSize: '12px', opacity: 0.8 }}>CAC Médio</div>
                 <div style={{ fontSize: '26px', fontWeight: '800' }}>{formatCurrency(data.bi.cac)}</div>
                 <div style={{ fontSize: '13px', opacity: 0.9 }}>Por lead convertido</div>
@@ -556,7 +563,7 @@ const EnterpriseSuiteScreen = () => {
 
       {showReservaModal && selectedUnit && (
         <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000, padding: spacing.md }}>
-          <div style={{ background: colors.surface', padding: spacing.md, borderRadius: '14px', maxWidth: '480px', width: '100%', boxShadow: '0 10px 30px rgba(0,0,0,0.2)', display: 'grid', gap: '12px' }}>
+          <div style={{ background: colors.surface, padding: spacing.md, borderRadius: '14px', maxWidth: '480px', width: '100%', boxShadow: '0 10px 30px rgba(0,0,0,0.2)', display: 'grid', gap: '12px' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <h3 style={{ margin: 0, color: '#2c3e50' }}>Reservar {selectedUnit.unidade}</h3>
               <button onClick={() => setShowReservaModal(false)} style={{ background: 'none', border: 'none', fontSize: '18px', cursor: 'pointer' }}>✕</button>
@@ -582,8 +589,8 @@ const EnterpriseSuiteScreen = () => {
               </select>
             </div>
             <div style={{ display: 'flex', gap: '10px', marginTop: '6px' }}>
-              <button onClick={handleReservaSubmit} style={{ flex: 1, padding: '12px', borderRadius, border: 'none', background: `linear-gradient(135deg, ${colors.primary 0%, colors.primary 100%)}`, color: colors.surface', fontWeight: '800', cursor: 'pointer' }}>Confirmar reserva</button>
-              <button onClick={() => setShowReservaModal(false)} style={{ padding: '12px', borderRadius, border: '1px solid #dfe6e9', background: colors.surface', color: '#2c3e50', fontWeight: '700', cursor: 'pointer' }}>Cancelar</button>
+              <button onClick={handleReservaSubmit} style={{ flex: 1, padding: '12px', borderRadius, border: 'none', background: `linear-gradient(135deg, ${colors.primary} 0%, ${colors.primary} 100%)`, color: colors.surface, fontWeight: '800', cursor: 'pointer' }}>Confirmar reserva</button>
+              <button onClick={() => setShowReservaModal(false)} style={{ padding: '12px', borderRadius, border: '1px solid #dfe6e9', background: colors.surface, color: '#2c3e50', fontWeight: '700', cursor: 'pointer' }}>Cancelar</button>
             </div>
           </div>
         </div>
@@ -593,3 +600,4 @@ const EnterpriseSuiteScreen = () => {
 };
 
 export default EnterpriseSuiteScreen;
+

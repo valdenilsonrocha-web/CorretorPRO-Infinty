@@ -522,7 +522,7 @@ const PropertyDetailScreen = () => {
                         paddingTop: '8px', 
                         borderTop: '1px solid rgba(0,0,0,0.1)',
                         fontSize: '9px',
-                        color: colors.textSecondary',
+                        color: colors.textSecondary,
                         fontStyle: 'italic',
                         textAlign: 'center'
                       }}>
@@ -954,3 +954,4 @@ const PropertyDetailScreen = () => {
 };
 
 export default PropertyDetailScreen;
+

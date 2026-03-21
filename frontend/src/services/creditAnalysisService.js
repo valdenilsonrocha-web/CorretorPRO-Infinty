@@ -176,38 +176,38 @@ const analyzeEstabilidadeFinanceira = (tempoEmprego, tipoVinculo, renda) => {
   // Tipo de vínculo
   if (tipoVinculo === 'CLT') {
     pontos += 50;
-    observacoes.push('✅ Vínculo CLT é muito positivo para financiamento');
+    observacoes.push('Vínculo CLT é muito positivo para financiamento');
   } else if (tipoVinculo === 'Servidor Público') {
     pontos += 70;
-    observacoes.push('✅ Servidor público tem excelente aceitação nos bancos');
+    observacoes.push('Servidor público tem excelente aceitação nos bancos');
   } else if (tipoVinculo === 'Empresário') {
     pontos += 30;
-    observacoes.push('⚠️ Empresários precisam comprovar faturamento constante');
+    observacoes.push('Empresários precisam comprovar faturamento constante');
   } else if (tipoVinculo === 'Autônomo') {
     pontos += 20;
-    observacoes.push('⚠️ Autônomos enfrentam mais restrições bancárias');
+    observacoes.push('Autônomos enfrentam mais restrições bancárias');
   }
   
   // Tempo de emprego
   if (tempoEmprego >= 60) {
     pontos += 40;
-    observacoes.push('✅ Mais de 5 anos no emprego demonstra estabilidade');
+    observacoes.push('Mais de 5 anos no emprego demonstra estabilidade');
   } else if (tempoEmprego >= 24) {
     pontos += 25;
-    observacoes.push('✅ Tempo no emprego adequado');
+    observacoes.push('Tempo no emprego adequado');
   } else if (tempoEmprego < 12) {
     pontos += 5;
-    observacoes.push('⚠️ Menos de 1 ano no emprego pode dificultar aprovação');
+    observacoes.push('Menos de 1 ano no emprego pode dificultar aprovação');
   }
   
   // Renda
   if (renda >= 15000) {
     pontos += 30;
-    observacoes.push('✅ Renda elevada facilita muito a aprovação');
+    observacoes.push('Renda elevada facilita muito a aprovação');
   } else if (renda >= 8000) {
     pontos += 20;
   } else if (renda < 3000) {
-    observacoes.push('⚠️ Renda limitada pode restringir valor financiado');
+    observacoes.push('Renda limitada pode restringir valor financiado');
   }
   
   return {
@@ -246,52 +246,52 @@ export const performCreditAnalysis = (buyerData) => {
   if (score < 500) {
     riscoGeral = 'alto';
     probabilidadeAprovacao -= 40;
-    recomendacoes.push('🚨 Score muito baixo - é essencial aumentá-lo antes de solicitar financiamento');
+    recomendacoes.push('Score muito baixo - é essencial aumentá-lo antes de solicitar financiamento');
   } else if (score < 700) {
     probabilidadeAprovacao -= 15;
-    recomendacoes.push('⚠️ Score pode ser melhorado para obter melhores condições');
+    recomendacoes.push('Score pode ser melhorado para obter melhores condições');
   }
   
   if (restricoes.status === 'com_restricao') {
     riscoGeral = 'alto';
     probabilidadeAprovacao -= 50;
-    recomendacoes.push('🚨 CRÍTICO: Regularize as restrições em seu CPF antes de solicitar financiamento');
+    recomendacoes.push('CRÍTICO: Regularize as restrições em seu CPF antes de solicitar financiamento');
   }
   
   if (dividas.comprometimentoRenda > 50) {
     riscoGeral = 'alto';
     probabilidadeAprovacao -= 30;
-    recomendacoes.push('🚨 Comprometimento de renda muito alto - renegocie suas dívidas');
+    recomendacoes.push('Comprometimento de renda muito alto - renegocie suas dívidas');
   } else if (dividas.comprometimentoRenda > 30) {
     probabilidadeAprovacao -= 15;
-    recomendacoes.push('⚠️ Reduza o comprometimento da renda para melhorar aprovação');
+    recomendacoes.push('Reduza o comprometimento da renda para melhorar aprovação');
   }
   
   if (processos.risco === 'alto') {
     probabilidadeAprovacao -= 25;
-    recomendacoes.push('⚠️ Processos judiciais em andamento podem dificultar aprovação');
+    recomendacoes.push('Processos judiciais em andamento podem dificultar aprovação');
   }
   
   if (estabilidade.nivel === 'insuficiente') {
     probabilidadeAprovacao -= 20;
-    recomendacoes.push('⚠️ Melhore sua estabilidade profissional');
+    recomendacoes.push('Melhore sua estabilidade profissional');
   }
   
   // Fatores positivos
   if (score > 800) {
-    recomendacoes.push('✅ Excelente score! Você tem alta chance de aprovação com boas taxas');
+    recomendacoes.push('Excelente score! Você tem alta chance de aprovação com boas taxas');
   }
   
   if (restricoes.status === 'limpo') {
-    recomendacoes.push('✅ CPF sem restrições é fundamental para aprovação');
+    recomendacoes.push('CPF sem restrições é fundamental para aprovação');
   }
   
   if (dividas.comprometimentoRenda < 20) {
-    recomendacoes.push('✅ Baixo comprometimento de renda é muito positivo');
+    recomendacoes.push('Baixo comprometimento de renda é muito positivo');
   }
   
   if (estabilidade.nivel === 'excelente') {
-    recomendacoes.push('✅ Excelente estabilidade profissional');
+    recomendacoes.push('Excelente estabilidade profissional');
   }
   
   // Ajusta risco geral

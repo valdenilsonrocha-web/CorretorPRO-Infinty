@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { getApiBaseUrl } from '../config/api.config';
 import { translateError } from '../utils/errorTranslator';
+import MonoIcon from '../components/MonoIcon';
 
 const parseList = (value) => {
   if (!value) return [];
@@ -270,7 +271,10 @@ const AddClientScreen = () => {
       <header style={{ background: colors.primary, color: colors.surface, padding: '18px 20px', boxShadow: '0 2px 8px rgba(0,0,0,0.1)' }}>
         <div style={{ maxWidth: '1200px', margin: '0 auto', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <button onClick={() => navigate('/clients')} style={{ background: 'none', border: 'none', color: colors.surface, fontSize: '18px', cursor: 'pointer' }}>← Voltar</button>
-          <h1 style={{ margin: 0, flex: 1, textAlign: 'center' }}>📝 Novo Cliente</h1>
+          <h1 style={{ margin: 0, flex: 1, textAlign: 'center', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
+            <MonoIcon name="clipboard" size={18} />
+            Novo Cliente
+          </h1>
           <div style={{ width: '60px' }} />
         </div>
       </header>
@@ -667,3 +671,4 @@ const AddClientScreen = () => {
 };
 
 export default AddClientScreen;
+
