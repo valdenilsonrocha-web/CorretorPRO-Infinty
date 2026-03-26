@@ -23,9 +23,25 @@
     "test:properties:matches:smoke": "node scripts/test-properties-matches-smoke.js",
     "test:smoke:api": "npm run test:campaigns:smoke && npm run test:properties:matches:smoke",
     "test:smoke:all": "node scripts/run-smoke-all.js",
+    "test:smoke:safe": "node scripts/run-smoke-tests-safe.js",
+    "test:stripe:complete": "node -r ./backend/node_modules/dotenv/config ./backend/scripts/testStripeComplete.js dotenv_config_path=backend/.env.test",
+    "test:email": "node -r ./backend/node_modules/dotenv/config ./backend/scripts/testEmail.js dotenv_config_path=backend/.env.test",
+    "test:zapimovel": "node -r ./backend/node_modules/dotenv/config ./backend/scripts/testIntegrationsMock.js --mock dotenv_config_path=backend/.env.test",
+    "test:vivareal": "node -r ./backend/node_modules/dotenv/config ./backend/scripts/testIntegrationsMock.js --mock dotenv_config_path=backend/.env.test",
+    "test:vivareal:real": "node -r ./backend/node_modules/dotenv/config ./backend/scripts/testIntegrationsMock.js --real dotenv_config_path=backend/.env.test",
+    "test:portals:mock": "node -r ./backend/node_modules/dotenv/config ./backend/scripts/testIntegrationsMock.js --mock dotenv_config_path=backend/.env.test",
     "test:analytics": "node scripts/test-analytics-endpoint.js",
     "test:integrations:csv": "npm run test:integrations:universal:csv --prefix backend",
-    "health:check": "node scripts/health-check.js"
+    "health:check": "node scripts/health-check.js",
+    "validate:fixes": "node scripts/validate-fixes.js",
+    "validate:stripe": "node scripts/validate-stripe-config.js",
+    "validate:email": "node scripts/validate-email-config.js",
+    "validate:zapimovel": "node scripts/validate-zapimovel-config.js",
+    "validate:vivareal": "node scripts/validate-vivareal-config.js",
+    "validate:integrations": "npm run validate:stripe && npm run validate:email && npm run validate:zapimovel && npm run validate:vivareal",
+    "smoke:pre-release": "npm run validate:fixes && npm run validate:integrations && npm run test:stripe:complete && npm run test:email && npm run test:portals:mock",
+    "smoke:quick": "npm run validate:fixes && npm run validate:integrations && npm run test:email && npm run test:portals:mock",
+    "smoke:daily": "npm run validate:fixes && npm run validate:integrations"
   },
   "dependencies": {
     "mongodb": "^7.1.0"
