@@ -1,8 +1,10 @@
-# 🏢 CorretorPRO - Sistema Completo de Gestão Imobiliária
+﻿# ­ƒÅó CorretorPRO - Sistema Completo de Gest├úo Imobili├íria
+
+[![CI Smoke Pipeline](https://github.com/valdenilsonrocha-web/CorretorPRO-Infinty/actions/workflows/ci-smoke.yml/badge.svg)](https://github.com/valdenilsonrocha-web/CorretorPRO-Infinty/actions/workflows/ci-smoke.yml)
 
 Sistema profissional para corretores e construtoras com IA integrada.
 
-## 🚀 Quick Start
+## ­ƒÜÇ Quick Start
 
 ### Backend
 ```bash
@@ -23,54 +25,54 @@ npm run dev  # Porta 5173
 - Email: `admin@corretorpro.com`
 - Senha: `Master@2026`
 
-## 📁 Estrutura Limpa
+## ­ƒôü Estrutura Limpa
 
 ```
 CorretorPRO/
-├── backend/           # Node.js + Express + MongoDB
-│   ├── controllers/   # Lógica de negócio
-│   ├── models/        # Schemas MongoDB
-│   ├── middleware/    # Auth, security, validation
-│   ├── routes/        # API endpoints
-│   └── server.js      # Entry point
-│
-├── frontend/          # React + Vite
-│   ├── src/
-│   │   ├── screens/   # 22 páginas principais
-│   │   ├── components/ # Componentes reutilizáveis
-│   │   ├── context/   # State management
-│   │   ├── config/    # Configurações
-│   │   └── utils/     # Performance helpers
-│   └── public/        # Assets (michele.png, etc)
-│
-├── README.md          # Este arquivo
-└── OTIMIZACOES_COMPLETAS.md  # Documentação técnica
+Ôö£ÔöÇÔöÇ backend/           # Node.js + Express + MongoDB
+Ôöé   Ôö£ÔöÇÔöÇ controllers/   # L├│gica de neg├│cio
+Ôöé   Ôö£ÔöÇÔöÇ models/        # Schemas MongoDB
+Ôöé   Ôö£ÔöÇÔöÇ middleware/    # Auth, security, validation
+Ôöé   Ôö£ÔöÇÔöÇ routes/        # API endpoints
+Ôöé   ÔööÔöÇÔöÇ server.js      # Entry point
+Ôöé
+Ôö£ÔöÇÔöÇ frontend/          # React + Vite
+Ôöé   Ôö£ÔöÇÔöÇ src/
+Ôöé   Ôöé   Ôö£ÔöÇÔöÇ screens/   # 22 p├íginas principais
+Ôöé   Ôöé   Ôö£ÔöÇÔöÇ components/ # Componentes reutiliz├íveis
+Ôöé   Ôöé   Ôö£ÔöÇÔöÇ context/   # State management
+Ôöé   Ôöé   Ôö£ÔöÇÔöÇ config/    # Configura├º├Áes
+Ôöé   Ôöé   ÔööÔöÇÔöÇ utils/     # Performance helpers
+Ôöé   ÔööÔöÇÔöÇ public/        # Assets (michele.png, etc)
+Ôöé
+Ôö£ÔöÇÔöÇ README.md          # Este arquivo
+ÔööÔöÇÔöÇ OTIMIZACOES_COMPLETAS.md  # Documenta├º├úo t├®cnica
 ```
 
-## 🎯 Funcionalidades
+## ­ƒÄ» Funcionalidades
 
 ### Core System
-- ✅ Gestão de Imóveis
-- ✅ CRM de Clientes  
-- ✅ Pipeline de Vendas
-- ✅ Gerador de Propostas
-- ✅ Tarefas e Metas
-- ✅ Analytics e Relatórios
+- Ô£à Gest├úo de Im├│veis
+- Ô£à CRM de Clientes  
+- Ô£à Pipeline de Vendas
+- Ô£à Gerador de Propostas
+- Ô£à Tarefas e Metas
+- Ô£à Analytics e Relat├│rios
 
-### Features Avançadas
-- 🤖 Michele - Assistente IA 24/7
-- 📊 Dashboard em Tempo Real
-- 💰 Simulador de Financiamento
-- 🏆 Sistema de Gamificação
-- 👥 Gestão de Equipe
-- 🎓 Treinamentos
+### Features Avan├ºadas
+- ­ƒñû Michele - Assistente IA 24/7
+- ­ƒôè Dashboard em Tempo Real
+- ­ƒÆ░ Simulador de Financiamento
+- ­ƒÅå Sistema de Gamifica├º├úo
+- ­ƒæÑ Gest├úo de Equipe
+- ­ƒÄô Treinamentos
 
 ### Suite Construtora
-- 🏗️ Gestão de Empreendimentos
-- 📐 Controle de Unidades
-- 💼 Enterprise Features
+- ­ƒÅù´©Å Gest├úo de Empreendimentos
+- ­ƒôÉ Controle de Unidades
+- ­ƒÆ╝ Enterprise Features
 
-## 🔧 Stack Tecnológico
+## ­ƒöº Stack Tecnol├│gico
 
 ### Backend
 - Node.js 20+ / Express 5
@@ -84,35 +86,35 @@ CorretorPRO/
 - CSS Optimizado
 - Lazy Loading
 
-## ⚡ Performance
+## ÔÜí Performance
 
-Todas as otimizações implementadas:
-- ✅ Build em ~10s (esbuild)
-- ✅ CSS: 426→220 linhas (-50%)
-- ✅ Bundle: <500KB gzipped
-- ✅ Context memoization
-- ✅ API cache com TTL
-- ✅ Lazy loading de imagens
+Todas as otimiza├º├Áes implementadas:
+- Ô£à Build em ~10s (esbuild)
+- Ô£à CSS: 426ÔåÆ220 linhas (-50%)
+- Ô£à Bundle: <500KB gzipped
+- Ô£à Context memoization
+- Ô£à API cache com TTL
+- Ô£à Lazy loading de imagens
 
 **Lighthouse Score**: 85-95 Performance
 
-## 🔐 Segurança
+## ­ƒöÉ Seguran├ºa
 
 - JWT com refresh tokens (15min/7d)
 - Bcrypt password hashing
 - Rate limiting: 100 req/15min
-- Input validation e sanitização
-- CSRF protection (produção)
+- Input validation e sanitiza├º├úo
+- CSRF protection (produ├º├úo)
 - Helmet.js security headers
 
-## 📱 Responsivo
+## ­ƒô▒ Responsivo
 
 - Mobile-first design
 - Touch targets 44px (Apple)
 - Safe areas (notch/island)
 - Font-size 16px (no iOS zoom)
 
-## 🚀 Deploy
+## ­ƒÜÇ Deploy
 
 ### Backend (Porta 5000)
 ```bash
@@ -129,7 +131,7 @@ npm run build
 npm run preview
 ```
 
-## 📊 APIs Principais
+## ­ƒôè APIs Principais
 
 ### Auth
 ```
@@ -146,15 +148,15 @@ GET/POST    /api/proposals
 GET/POST    /api/tasks
 ```
 
-## 🤖 Michele - Assistente IA
+## ­ƒñû Michele - Assistente IA
 
 Assistente virtual integrada com:
 - Chat widget (canto inferior direito)
 - Respostas em tempo real
 - Base de conhecimento completa
-- Disponível 24/7
+- Dispon├¡vel 24/7
 
-## 📝 Comandos Úteis
+## ­ƒôØ Comandos ├Üteis
 
 ### Desenvolvimento
 ```bash
@@ -186,7 +188,7 @@ cd backend && npm install
 cd frontend && npm install
 ```
 
-## 🎨 Design System
+## ­ƒÄ¿ Design System
 
 **Cores**
 - Primary: #0A60FF (Azul)
@@ -200,19 +202,19 @@ cd frontend && npm install
 
 **Spacing**
 - Base: 8px
-- Múltiplos: 8, 16, 24, 32px
+- M├║ltiplos: 8, 16, 24, 32px
 
-## 📄 Documentação
+## ­ƒôä Documenta├º├úo
 
-- [OTIMIZACOES_COMPLETAS.md](OTIMIZACOES_COMPLETAS.md) - Detalhes técnicos
+- [OTIMIZACOES_COMPLETAS.md](OTIMIZACOES_COMPLETAS.md) - Detalhes t├®cnicos
 
-## 📞 Suporte
+## ­ƒô× Suporte
 
 Fale com Michele diretamente no app (widget azul no canto inferior direito).
 
 ---
 
-**Status**: ✅ Produção Ready  
-**Versão**: 2.0 Optimized  
-**Última atualização**: 30/01/2026  
-**© 2026 VALDENILSON ROCHA - Todos os direitos reservados**
+**Status**: Ô£à Produ├º├úo Ready  
+**Vers├úo**: 2.0 Optimized  
+**├Ültima atualiza├º├úo**: 30/01/2026  
+**┬® 2026 VALDENILSON ROCHA - Todos os direitos reservados**
