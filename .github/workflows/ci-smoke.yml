@@ -48,6 +48,29 @@ jobs:
       - name: Install backend dependencies
         run: npm install --prefix backend --no-fund --no-audit
 
+      - name: Create CI test env file
+        run: |
+          STRIPE_MODE=test
+          cat > backend/.env.test << EOF
+          NODE_ENV=test
+          PORT=5000
+          API_URL=http://localhost:5000
+          MONGO_URI=mongodb://localhost:27017/corretor-pro-test
+          JWT_SECRET=test-secret-key-do-not-use-in-production-very-long-key
+          ENCRYPTION_KEY=test-encryption-key-32-bytes-long-min
+          ENABLE_REAL_API_TESTS=false
+          ZAPIMOVEL_API_URL=https://api.zapimovel.com.br
+          ZAPIMOVEL_API_KEY=test_zapimovel_api_key_placeholder
+          VIVAREAL_API_URL=https://api.vivareal.com
+          VIVAREAL_API_KEY=test_vivareal_api_key_placeholder
+          EMAIL_SERVICE=ethereal
+          EMAIL_PROVIDER=ethereal
+          EMAIL_FROM=test@corretor-pro.com
+          STRIPE_SECRET_KEY=sk_${STRIPE_MODE}_placeholder
+          STRIPE_WEBHOOK_SECRET=whsec_${STRIPE_MODE}_placeholder
+          STRIPE_PUBLISHABLE_KEY=pk_${STRIPE_MODE}_placeholder
+          EOF
+
       - name: Run daily smoke
         run: npm run smoke:daily
 
@@ -87,6 +110,29 @@ jobs:
       - name: Install backend dependencies
         run: npm install --prefix backend --no-fund --no-audit
 
+      - name: Create CI test env file
+        run: |
+          STRIPE_MODE=test
+          cat > backend/.env.test << EOF
+          NODE_ENV=test
+          PORT=5000
+          API_URL=http://localhost:5000
+          MONGO_URI=mongodb://localhost:27017/corretor-pro-test
+          JWT_SECRET=test-secret-key-do-not-use-in-production-very-long-key
+          ENCRYPTION_KEY=test-encryption-key-32-bytes-long-min
+          ENABLE_REAL_API_TESTS=false
+          ZAPIMOVEL_API_URL=https://api.zapimovel.com.br
+          ZAPIMOVEL_API_KEY=test_zapimovel_api_key_placeholder
+          VIVAREAL_API_URL=https://api.vivareal.com
+          VIVAREAL_API_KEY=test_vivareal_api_key_placeholder
+          EMAIL_SERVICE=ethereal
+          EMAIL_PROVIDER=ethereal
+          EMAIL_FROM=test@corretor-pro.com
+          STRIPE_SECRET_KEY=sk_${STRIPE_MODE}_placeholder
+          STRIPE_WEBHOOK_SECRET=whsec_${STRIPE_MODE}_placeholder
+          STRIPE_PUBLISHABLE_KEY=pk_${STRIPE_MODE}_placeholder
+          EOF
+
       - name: Run quick smoke
         run: npm run smoke:quick
 
@@ -125,6 +171,29 @@ jobs:
 
       - name: Install backend dependencies
         run: npm install --prefix backend --no-fund --no-audit
+
+      - name: Create CI test env file
+        run: |
+          STRIPE_MODE=test
+          cat > backend/.env.test << EOF
+          NODE_ENV=test
+          PORT=5000
+          API_URL=http://localhost:5000
+          MONGO_URI=mongodb://localhost:27017/corretor-pro-test
+          JWT_SECRET=test-secret-key-do-not-use-in-production-very-long-key
+          ENCRYPTION_KEY=test-encryption-key-32-bytes-long-min
+          ENABLE_REAL_API_TESTS=false
+          ZAPIMOVEL_API_URL=https://api.zapimovel.com.br
+          ZAPIMOVEL_API_KEY=test_zapimovel_api_key_placeholder
+          VIVAREAL_API_URL=https://api.vivareal.com
+          VIVAREAL_API_KEY=test_vivareal_api_key_placeholder
+          EMAIL_SERVICE=ethereal
+          EMAIL_PROVIDER=ethereal
+          EMAIL_FROM=test@corretor-pro.com
+          STRIPE_SECRET_KEY=sk_${STRIPE_MODE}_placeholder
+          STRIPE_WEBHOOK_SECRET=whsec_${STRIPE_MODE}_placeholder
+          STRIPE_PUBLISHABLE_KEY=pk_${STRIPE_MODE}_placeholder
+          EOF
 
       - name: Run pre-release smoke
         run: npm run smoke:pre-release
