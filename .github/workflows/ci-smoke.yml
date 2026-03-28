@@ -43,7 +43,7 @@ jobs:
             frontend/package-lock.json
 
       - name: Install root dependencies
-        run: npm ci
+        run: npm install --no-fund --no-audit
 
       - name: Install backend dependencies
         run: npm install --prefix backend --no-fund --no-audit
@@ -105,7 +105,7 @@ jobs:
             frontend/package-lock.json
 
       - name: Install root dependencies
-        run: npm ci
+        run: npm install --no-fund --no-audit
 
       - name: Install backend dependencies
         run: npm install --prefix backend --no-fund --no-audit
@@ -167,7 +167,7 @@ jobs:
             frontend/package-lock.json
 
       - name: Install root dependencies
-        run: npm ci
+        run: npm install --no-fund --no-audit
 
       - name: Install backend dependencies
         run: npm install --prefix backend --no-fund --no-audit
