@@ -1,0 +1,176 @@
+name: CI Pipeline — CorretorPRO
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+env:
+  NODE_VERSION: '20'
+
+jobs:
+  # -------------------------------------------------------------------
+  # JOB 1: Lint e Verificações Estáticas
+  # -------------------------------------------------------------------
+  lint:
+    name: 🔍 Lint & Static Analysis
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+          cache-dependency-path: |
+            backend/package-lock.json
+            frontend/package-lock.json
+
+      - name: Install backend dependencies
+        run: cd backend && npm ci
+
+      - name: Install frontend dependencies
+        run: cd frontend && npm ci
+
+      - name: Lint frontend
+        run: cd frontend && npm run lint
+
+      - name: Audit import casing
+        run: npm run audit:imports:casing
+
+  # -------------------------------------------------------------------
+  # JOB 2: Testes Unitários e de Integração
+  # -------------------------------------------------------------------
+  test:
+    name: 🧪 Tests
+    runs-on: ubuntu-latest
+    needs: lint
+
+    services:
+      mongodb:
+        image: mongo:7
+        ports:
+          - 27017:27017
+        options: >-
+          --health-cmd "mongosh --eval 'db.adminCommand({ping: 1})'"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+          cache-dependency-path: backend/package-lock.json
+
+      - name: Install backend dependencies
+        run: cd backend && npm ci
+
+      - name: Run unit tests
+        env:
+          NODE_ENV: test
+          MONGODB_URI: mongodb://localhost:27017/corretorpro_test
+          JWT_SECRET: test-secret-key-ci
+        run: cd backend && npm test -- --coverage --forceExit
+
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@v4
+        with:
+          directory: backend/coverage
+          token: ${{ secrets.CODECOV_TOKEN }}
+          fail_ci_if_error: false
+
+  # -------------------------------------------------------------------
+  # JOB 3: Build do Frontend
+  # -------------------------------------------------------------------
+  build-frontend:
+    name: 🏗️ Build Frontend
+    runs-on: ubuntu-latest
+    needs: lint
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install frontend dependencies
+        run: cd frontend && npm ci
+
+      - name: Build frontend
+        env:
+          VITE_API_URL: ${{ secrets.VITE_API_URL || 'https://api.corretorpro.app' }}
+        run: cd frontend && npm run build
+
+      - name: Check bundle size
+        run: |
+          BUNDLE_SIZE=$(du -sh frontend/dist 2>/dev/null | cut -f1)
+          echo "📦 Bundle size: $BUNDLE_SIZE"
+          # Falhar se bundle > 50MB
+          BUNDLE_BYTES=$(du -sb frontend/dist 2>/dev/null | cut -f1)
+          MAX_BYTES=52428800  # 50MB
+          if [ "$BUNDLE_BYTES" -gt "$MAX_BYTES" ]; then
+            echo "❌ Bundle muito grande: ${BUNDLE_SIZE} (máx 50MB)"
+            exit 1
+          fi
+          echo "✅ Bundle dentro do limite"
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: frontend-dist
+          path: frontend/dist
+          retention-days: 3
+
+  # -------------------------------------------------------------------
+  # JOB 4: Smoke Tests (apenas em push para main)
+  # -------------------------------------------------------------------
+  smoke:
+    name: 💨 Smoke Tests
+    runs-on: ubuntu-latest
+    needs: [test, build-frontend]
+    if: github.ref == 'refs/heads/main'
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Install dependencies
+        run: npm ci && cd backend && npm ci
+
+      - name: Run smoke tests
+        env:
+          MONGODB_URI: ${{ secrets.MONGODB_URI_TEST }}
+          JWT_SECRET: ${{ secrets.JWT_SECRET }}
+        run: npm run test:smoke:safe
+
+  # -------------------------------------------------------------------
+  # JOB 5: Security Audit
+  # -------------------------------------------------------------------
+  security:
+    name: 🔒 Security Audit
+    runs-on: ubuntu-latest
+    needs: lint
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Backend security audit
+        run: cd backend && npm audit --audit-level=high
+
+      - name: Frontend security audit
+        run: cd frontend && npm audit --audit-level=high
